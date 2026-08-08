@@ -1,0 +1,102 @@
+RussianMission v. 0.80
+Release: February 16/3, 2015. St Nicholas of Japan.
+
+Some minor edits to the RussianMission font. Added vertical metrics and fixed horizontal metrics.
+
+Initial version: RussianMission v. 0.75
+Release: September 23, 2014
+
+This is a revision of the RussianMission font, taking into account the fact that the Russian Mission CJK characters have now been accepted for encoding in the Unicode Standard. The new codepoints reflect the provisional positions of the characters as per the document "Draft additional repertoire Amendment 2 to ISO/IEC 10646:2014 (4th edition)".
+
+Note that the sort order is different from the sort order of the initial proposal. 
+
+Since, as of the time of this writing, the characters are still in the pipeline, their final codepoints MAY change (but probably will not). Please keep this in mind and check http://www.ponomar.net/ for updates.
+
+------------------------------+----------------------------------------------------------------------------------------
+CODEPOINT	|	OLD PUA CDPT	|	U-Source ID	| 	 Name
+------------------------------+----------------------------------------------------------------------------------------
+U+9FD6		|	U+E012		|	UTC-01197	| CJK SLAVONIC IDEOGRAPH CHRIST
+U+9FD7		|	U+E013		|	UTC-01198	| CJK SLAVONIC IDEOGRAPH JESUS
+U+9FD8		|	U+E011		| 	UTC-01196	| CJK SLAVONIC IDEOGRAPH KHI
+U+9FD9		|	U+E004		| 	UTC-01183	| CJK SLAVONIC IDEOGRAPH KI
+U+9FDA		|	U+E002		| 	UTC-01181	| CJK SLAVONIC IDEOGRAPH GI
+U+9FDB		|	U+E00C		| 	UTC-01191	| CJK SLAVONIC IDEOGRAPH RIN
+U+9FDC		|	U+E005		| 	UTC-01184	| CJK SLAVONIC IDEOGRAPH RA
+U+9FDD		|	U+E008		| 	UTC-01187	| CJK SLAVONIC IDEOGRAPH REN
+U+9FDE		| 	U+E007		| 	UTC-01186	| CJK SLAVONIC IDEOGRAPH RE
+U+9FDF		|	U+E00B		|	UTC-01190	| CJK SLAVONIC IDEOGRAPH SIMPLIFIED RI
+U+9FE0		|	U+E00A		| 	UTC-01189	| CJK SLAVONIC IDEOGRAPH RI
+U+9FE1		|	U+E00D		| 	UTC-01192	| CJK SLAVONIC IDEOGRAPH RO
+U+9FE2		|	U+E010		| 	UTC-01195	| CJK SLAVONIC IDEOGRAPH KHE
+U+9FE3		|	U+E003		| 	UTC-01182	| CJK SLAVONIC IDEOGRAPH KE
+U+9FE4		|	U+E001		| 	UTC-01180	| CJK SLAVONIC IDEOGRAPH GE
+U+9FE5		|	U+E006		| 	UTC-01185	| CJK SLAVONIC IDEOGRAPH RAN
+U+9FE6		|	U+E000		|	UTC-01179	| CJK SLAVONIC IDEOGRAPH VIN
+U+9FE7		|	U+E00E		| 	UTC-01193	| CJK SLAVONIC IDEOGRAPH RON
+U+9FE8		|	U+E009		| 	UTC-01188	| CJK SLAVONIC IDEOGRAPH REIA
+U+9FE9		|	U+E00F		| 	UTC-01194	| CJK SLAVONIC IDEOGRAPH RU
+-----------------------------+--------------------------------------------------------------------------------------
+
+
+RussianMission v. 0.5
+
+Created by GlyphWiki (http://en.glyphwiki.org/wiki/Group:kamichi_russian-mission) based on original work of Yuri Shardt and Nelson Mitrophan Chin. Edited and reencoded by Aleksandr Andreev for the Ponomar Project's Slavonic Encoding Initiative, in cooperation with the Fellowship of All Saints of China. See http://www.ponomar.net/cu_support.html for more information.
+
+RussianMission font Copyright 2014 Aleksandr Andreev
+
+NOTICE OF RELEASE INTO THE PUBLIC DOMAIN
+To the extent possible under law, Aleksandr Andreev has waived all copyright and related or neighboring rights to RussianMission. 
+
+Permission is hereby granted to use, modify or distribute RussianMission, and any derived software, for any purpose allowed under law and without any restrictions or conditions. While RussianMission is provided with the hope that it will be useful, it comes with ABSOLUTELY NO WARRANTY, not even the implied warranties of merchantability or fitness for a purpose.
+
+本俄罗斯传教团字体库为中华正教会所有，可在公众领域自由使用、复制及分发。库中字体尚待确定编码，欢迎字体供应商添加到自有字库及协助编码事宜。如有任何咨询建议，欢迎联系
+hall.john@live.cn 。
+
+CONTENTS OF ARCHIVE
+	- README: This file
+	- RussianMission.sfd: FontForge source
+	- RussianMission.otf: OpenType CFF font (PostScript outlines, cubic splines)
+	- RussianMission.ttf: TrueType font (quadratic splines)
+	- RussianMission.woff: Web Open Font Format (WOFF) - for embedding in webpages for most browsers
+	- RussianMission.eot: Embedded OpenType format - for embedding in webpages in Internet Explorer
+	- RussianMission.svg: SVG format - for embedding in webpages for use with Apple products
+	- sample.css: Sample CSS code for embedding this font into webpages
+
+CODEPOINTS: THIS INFORMATION IS NOW OBSOLETE. PLEASE SEE THE INFORMATION ABOVE
+
+The 20 characters in this font have been proposed for encoding in the Unicode standard. They are used in liturgical and theological texts translated into Chinese or Japanese by the Russian Mission in China and the Russian Mission in Japan to transliterate Church Slavonic syllables. See L2/13-009; IRG N1954 for details (http://www.ponomar.net/files/sinographs.pdf)
+
+Because codepoints in Unicode are not yet available, the characters have been temporarily located in the Private Use Area (PUA) as follows:
+-------------+----------------------------------------------------------------------------------------
+CODEPOINT	|	U-Source ID		| 	IDS		| 	Name
+-------------+----------------------------------------------------------------------------------------
+U+E000		| UTC-01179			| ⿰英微		| CJK SLAVONIC IDEOGRAPH VIN
+U+E001		| UTC-01180			| ⿰耶格		| CJK SLAVONIC IDEOGRAPH GE
+U+E002		| UTC-01181			| ⿰伊格		| CJK SLAVONIC IDEOGRAPH GI
+U+E003		| UTC-01182			| ⿰耶克		| CJK SLAVONIC IDEOGRAPH KE
+U+E004		| UTC-01183			| ⿰伊克		| CJK SLAVONIC IDEOGRAPH KI
+U+E005		| UTC-01184			| ⿰拉爾		| CJK SLAVONIC IDEOGRAPH RA
+U+E006		| UTC-01185			| ⿰郎爾		| CJK SLAVONIC IDEOGRAPH RAN
+U+E007		| UTC-01186			| ⿰列爾		| CJK SLAVONIC IDEOGRAPH RE
+U+E008		| UTC-01187			| ⿰楞爾		| CJK SLAVONIC IDEOGRAPH REN
+U+E009		| UTC-01188			| ⿰雷爾		| CJK SLAVONIC IDEOGRAPH REIA
+U+E00A		| UTC-01189			| ⿰利爾		| CJK SLAVONIC IDEOGRAPH RI
+U+E00B		| UTC-01190			| ⿰利尔		| CJK SLAVONIC IDEOGRAPH SIMPLIFIED RI
+U+E00C		| UTC-01191			| ⿰凌爾		| CJK SLAVONIC IDEOGRAPH RIN
+U+E00D		| UTC-01192			| ⿰羅爾		| CJK SLAVONIC IDEOGRAPH RO
+U+E00E		| UTC-01193			| ⿰隆爾		| CJK SLAVONIC IDEOGRAPH RON
+U+E00F		| UTC-01194			| ⿰魯爾		| CJK SLAVONIC IDEOGRAPH RU
+U+E010		| UTC-01195			| ⿰耶合		| CJK SLAVONIC IDEOGRAPH KHE
+U+E011		| UTC-01196			| ⿰伊合		| CJK SLAVONIC IDEOGRAPH KHI
+U+E012		| UTC-01197			| ⿱合一		| CJK SLAVONIC IDEOGRAPH CHRIST
+U+E013		| UTC-01198			| ⿳人伊一	| CJK SLAVONIC IDEOGRAPH JESUS
+-------------+--------------------------------------------------------------------------------------
+
+BUGS
+
+For all bug reports contact Aleksandr Andreev <aleksandr.andreev@gmail.com>
+
+SEE ALSO
+
+http://orthodox.cn/localchurch/translation_en.htm
+

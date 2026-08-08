@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="cu">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link rel="icon" href="data:," />
+    <title>Пустыньникъ — пещера Климента</title>
+    <style>
+      @font-face {
+        font-family: "Ponomar";
+        src: url("./fonts/Ponomar-Regular.otf")
+          format("opentype");
+        font-display: swap;
+      }
+
+      :root {
+        color-scheme: dark;
+        background: #0b0907;
+        color: #d8ccb2;
+        font-family: "Ponomar", Georgia, serif;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        background:
+          radial-gradient(circle at 50% -10%, #3b2b17 0, transparent 36rem),
+          #0b0907;
+      }
+
+      main {
+        width: min(100% - 1.5rem, 60rem);
+        margin: 0 auto 4rem;
+      }
+
+      .game-shell {
+        width: min(100%, 85rem);
+        margin: 0 auto;
+        border-bottom: 1px solid #594728;
+        box-shadow: 0 1rem 4rem #000b;
+      }
+
+      .game-frame {
+        position: relative;
+        width: 100%;
+        height: min(760px, 100dvh);
+        min-height: min(480px, 100dvh);
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-right: env(safe-area-inset-right, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        padding-left: env(safe-area-inset-left, 0px);
+        overflow: hidden;
+        background: #000;
+      }
+
+      #pustynnik {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+        touch-action: none;
+        outline: 1px solid #40341f;
+        background: #000;
+      }
+
+      #pustynnik:focus {
+        outline-color: #a4864e;
+      }
+
+      #status {
+        margin: 1rem 0 2.5rem;
+        color: #ac9873;
+        text-align: center;
+      }
+
+      section {
+        margin: 2rem 0;
+        line-height: 1.75;
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: #ead8b3;
+        font-weight: 400;
+      }
+
+      h1 {
+        margin: 3rem 0 0.25rem;
+        font-size: clamp(2.5rem, 9vw, 5.75rem);
+        line-height: 1;
+        text-align: center;
+      }
+
+      .subtitle {
+        margin: 0;
+        color: #ac9873;
+        font-size: 1.1rem;
+        letter-spacing: 0.13em;
+        text-align: center;
+      }
+
+      h2 {
+        margin: 0 0 0.75rem;
+        padding-bottom: 0.35rem;
+        border-bottom: 1px solid #493a22;
+        font-size: 1.5rem;
+      }
+
+      h3 {
+        margin: 2rem 0 0.5rem;
+        font-size: 1.15rem;
+      }
+
+      p {
+        margin: 0.8rem 0;
+        font-size: 1.05rem;
+      }
+
+      .pilgrimage {
+        padding: 1.15rem 1.35rem;
+        border: 1px solid #493a22;
+        background: #17120cdd;
+      }
+
+      ol,
+      ul {
+        padding-left: 1.4rem;
+      }
+
+      li {
+        margin: 0.55rem 0;
+      }
+
+      .commands {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .commands td {
+        padding: 0.45rem 0.6rem 0.45rem 0;
+        border-bottom: 1px solid #261e13;
+        vertical-align: top;
+      }
+
+      .commands td:first-child {
+        width: 9.5rem;
+        white-space: nowrap;
+      }
+
+      kbd {
+        padding: 0.05rem 0.35rem;
+        border: 1px solid #6d5935;
+        border-radius: 3px;
+        background: #17120c;
+        color: #f0dfba;
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 0.86em;
+      }
+
+      .action {
+        color: #efd9a8;
+      }
+
+      .note {
+        color: #9f8e70;
+        font-size: 0.95rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="game-shell">
+      <div class="game-frame">
+        <canvas
+          id="pustynnik"
+          tabindex="0"
+          autofocus
+          aria-label="Игра Пустыньникъ"
+        ></canvas>
+      </div>
+    </div>
+
+    <main>
+      <p id="status">Игра начинаѥтъ сѧ…</p>
+
+      <header>
+        <h1>Пустыньникъ</h1>
+        <p class="subtitle">ПЕЩЕРА · КРЬСТЪ · ВЪЗВРАЩЕНИѤ</p>
+      </header>
+
+      <section class="pilgrimage" aria-labelledby="pilgrimage-heading">
+        <h2 id="pilgrimage-heading">О ПѫТИ</h2>
+        <p>
+          Ты ѥси пустыньникъ. Оставивъ обитель, низходиши въ пещерѫ,
+          измѣнѧѭщѫ сѧ въ всѧкоѥ страньствиѥ. Въ глубинѣ лежитъ
+          <strong>Крьстъ Климента</strong>. Обрѣсти свѧтынѭ недостатъчно:
+          подобаѥтъ вынести ѭ къ свѣтоу дьньноумоу.
+        </p>
+        <p>
+          Бѣси, змии, китовраси, вилы, ѹпири и навии страждѫтъ въ тъмѣ.
+          Просфора крѣпитъ тѣло; зелиѥ, хартиꙗ, пръстень и жезлъ таѧтъ
+          силѫ, дондеже испытаѥши ѭ.
+        </p>
+      </section>
+
+      <section aria-labelledby="touch-heading">
+        <h2 id="touch-heading">БЕЗЪ КЛАВИАТѸРЫ</h2>
+        <ol>
+          <li>
+            Косни сѧ знамени <kbd>@</kbd> или строки состоянья, да отверзеши
+            дѣи пустыньника.
+          </li>
+          <li>
+            Косни сѧ мѣста на чертѣ пещеры, да видиши безопасныя дѣи того
+            мѣста. Избраноѥ мѣсто означаѥтъ сѧ рамкою.
+          </li>
+          <li>
+            <span class="action">Идти тамо</span> ведетъ къ вѣдомоу мѣстоу;
+            <span class="action">Испытати тамо</span> ищетъ пѫть къ невѣдомоу.
+          </li>
+          <li>
+            Раздвини два пръста, да увеличиши чертѫ; влачи единѣмъ пръстомъ,
+            да движеши увеличеннѫѭ чертѫ.
+          </li>
+          <li>
+            Косни сѧ внѣ листа или употреби <kbd>Escape</kbd>, да възвратиши
+            сѧ. <span class="action">Повелѣния…</span> показуѥтъ всѧ дѣи.
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="how-heading">
+        <h2 id="how-heading">КАКО ИГРАТИ</h2>
+        <p>
+          Знамениѥ <kbd>@</kbd> ѥсть пустыньникъ. Всѧко твоѥ движениѥ
+          движетъ и насельникы пещеры. Боуквы означаѭтъ тварей; ины знакы —
+          двьри, сѣти, златицы и вещи. Съмръть коньчна, пещера же въ новоѥ
+          страньствиѥ инако съзидаѥтъ сѧ.
+        </p>
+
+        <h3>Кратъкыи чинъ повелѣнии</h3>
+        <table class="commands">
+          <tbody>
+            <tr>
+              <td><kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd></td>
+              <td>лѣво · долоу · горѣ · десно</td>
+            </tr>
+            <tr>
+              <td><kbd>y</kbd> <kbd>u</kbd> <kbd>b</kbd> <kbd>n</kbd></td>
+              <td>четыри косыя страны</td>
+            </tr>
+            <tr>
+              <td><kbd>&gt;</kbd> <kbd>&lt;</kbd></td>
+              <td>низъходити · възходити</td>
+            </tr>
+            <tr><td><kbd>s</kbd></td><td>искати таины и сѣти</td></tr>
+            <tr><td><kbd>x</kbd></td><td>испытати пещерѫ</td></tr>
+            <tr><td><kbd>.</kbd></td><td>ждати единъ ходъ</td></tr>
+            <tr><td><kbd>,</kbd></td><td>възѧти вещь</td></tr>
+            <tr><td><kbd>i</kbd></td><td>показати мѣхъ</td></tr>
+            <tr><td><kbd>q</kbd></td><td>пити зелиѥ</td></tr>
+            <tr><td><kbd>r</kbd></td><td>чисти хартиѭ</td></tr>
+            <tr><td><kbd>e</kbd></td><td>ѧсти просфорѫ</td></tr>
+            <tr><td><kbd>w</kbd></td><td>дръжати орѫжиѥ</td></tr>
+            <tr><td><kbd>W</kbd> <kbd>T</kbd></td><td>облещи · съвлещи брънѭ</td></tr>
+            <tr><td><kbd>P</kbd> <kbd>R</kbd></td><td>възложити · сънѧти пръстень</td></tr>
+            <tr><td><kbd>d</kbd></td><td>оставити вещь</td></tr>
+            <tr><td><kbd>t</kbd></td><td>врѣщи вещь</td></tr>
+            <tr><td><kbd>z</kbd></td><td>употребити жезлъ</td></tr>
+            <tr><td><kbd>S</kbd></td><td>съхранити страньствиѥ</td></tr>
+            <tr><td><kbd>Q</kbd></td><td>оставити игрѫ</td></tr>
+            <tr><td><kbd>o</kbd></td><td>отверсти устроѥниꙗ и избрати писмѧ</td></tr>
+            <tr><td><kbd>?</kbd></td><td>показати всѧ повелѣниꙗ</td></tr>
+          </tbody>
+        </table>
+        <p class="note">
+          Число прѣдъ повелѣниѥмъ повторѧѥтъ ѥ. Въ листѣ помощи
+          <kbd>?</kbd> сѫтъ всѧ клавиши Rogue 5.4.5.
+        </p>
+
+        <h3>Побѣда</h3>
+        <p>
+          Низъходи до двадесять шестаго мѣста, обрѧщи Крьстъ Климента,
+          таже възврати сѧ тѣмьже пѫтьмь. Егда изыдеши къ свѣтоу,
+          страньствиѥ съвръшено ѥсть.
+        </p>
+      </section>
+    </main>
+
+    <script type="module">
+      // __BUILD__ is replaced with the commit SHA at deploy time so cached
+      // JavaScript and WASM files always belong to the same build.
+      const build = "__BUILD__";
+      const { default: init } = await import(`./pkg/pustynnik.js?v=${build}`);
+
+      const canvas = document.querySelector("#pustynnik");
+      const status = document.querySelector("#status");
+      canvas.addEventListener("pointerdown", () => canvas.focus());
+      canvas.focus();
+
+      try {
+        await init({ module_or_path: `./pkg/pustynnik_bg.wasm?v=${build}` });
+        canvas.focus();
+        status.textContent =
+          "Игра начѧтъ сѧ. Помощь ѥсть ниже; всѧ повелѣниꙗ: ?";
+      } catch (error) {
+        status.textContent = `Игра не начѧтъ сѧ: ${error}`;
+        throw error;
+      }
+    </script>
+  </body>
+</html>

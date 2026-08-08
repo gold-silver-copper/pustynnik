@@ -1,0 +1,7 @@
+/target/
+/web/pkg/
+/web/fonts/
+**/*.rs.bk
+*.pdb
+.DS_Store
+steen-legacy/
