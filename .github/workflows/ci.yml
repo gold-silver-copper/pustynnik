@@ -10,6 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: gold-silver-copper/church-slavonic
+          ref: 253e66c3849672b16e0a3f202365a9c40be280d8
+          path: .tools/church-slavonic
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy, rustfmt
@@ -21,6 +26,16 @@ jobs:
             libwayland-dev \
             libxkbcommon-dev
       - uses: Swatinem/rust-cache@v2
+      - name: Build the pinned-data OCS dictionary tool
+        run: >-
+          cargo build
+          --manifest-path .tools/church-slavonic/Cargo.toml
+          -p old-church-slavonic-dictionary
+          --bin ocs-dict
+      - name: Check source-backed game vocabulary and rendered language
+        run: ./scripts/check_lang.sh
+        env:
+          OCS_DICT: ${{ github.workspace }}/.tools/church-slavonic/target/debug/ocs-dict
       - run: cargo fmt --all -- --check
       - run: cargo clippy --all-targets --all-features -- -D warnings
       - run: cargo test --all-targets --all-features

@@ -107,14 +107,11 @@ abbreviations**. Four labels change:
 full words and do not change.
 
 `zdråvje` and `izkušeńje` need registry entries in `reg()` in `src/lang.rs`,
-both `Neuter, Inanimate` — they follow the systematic `-je`/`-ńje` neuter
-pattern already documented there. Adding them regenerates `game-lexicon.tsv`
-via the `regenerate_project_lexicon` golden test (commit the regenerated TSV),
-which is also what makes `check-text` recognize them. Ensure the corpus writer
-in `lang::corpus` emits the status labels so the gate actually covers them.
+both `Neuter, Inanimate`. Ensure the corpus writer in `lang::corpus` emits the
+status labels so the language gate actually covers them.
 
-Spell them exactly as above — `lint_spelling.py` is the fold-blind gate closer
-and will reject `zdravje` or `iskustvo`.
+Spell them exactly as above and verify the rendered forms with
+`scripts/check_lang.sh`.
 
 **These labels do not fit the stacked 80-column row.** Spelled out with
 worst-case values the row needs roughly 100 columns against the 80 available.
@@ -352,8 +349,8 @@ Safari and Android Chrome. Report device and browser versions.
 - `web/index.html` — the mobile walkthrough describes the current one-column
   interface and does not mention pinch or pan. Any wording change there goes
   through the language gate; if new vocabulary is needed for the gesture
-  controls, look it up with `slovowiki en --json` and follow
-  `INTERSLAVIC_TRANSLATION_GUIDANCE.md` §4 rather than coining.
+  controls, look it up with `ocs-dict search`, record the selected sense in
+  `game-vocabulary.tsv`, and follow `GLOSSARY.md` rather than coining.
 - `CHANGELOG.md` — add an entry.
 
 ## Report back

@@ -1,4 +1,4 @@
-# Task: Pointer controls and a full command bar for Пустыньникъ (one build, all platforms)
+# Task: Pointer controls and a full command bar for Поустиньникъ (one build, all platforms)
 
 You are working in `/Users/kisaczka/Desktop/code/rogue-rs/pustynnik`, deployed to
 https://grift.rs/pustynnik/ on every merge to `main`. Today the game is
@@ -7,7 +7,7 @@ on phones, mouse on desktop and native — implemented **entirely inside the
 Bevy app**. One identical build: no DOM overlays, no web-only UI, no
 `cfg(target_arch)` differences beyond the existing canvas/window setup. A
 mouse user on the native build gets exactly the same clickable UI as a phone
-user on the web build. Read `WEBPAGE_PROMPT.md` (language gate) and
+user on the web build. Read `GLOSSARY.md` (language gate) and
 `FEATURE_PARITY.md` (what is verified today) first.
 
 ## Design (owner-specified)
@@ -66,9 +66,8 @@ user on the web build. Read `WEBPAGE_PROMPT.md` (language gate) and
 - **Bar entries carry their command**, not a copy of its text: the bar is
   built from `HELP_ENTRIES` at startup, so adding a command later updates
   the help screen, the bar, and the gate corpus together. Any genuinely new
-  visible word (group headers, a cancel label — check `otměna` against
-  slovowiki first) goes through the WEBPAGE_PROMPT.md vocabulary process and
-  GLOSSARY.
+  visible word goes through the source-backed `ocs-dict` search and
+  `game-vocabulary.tsv` review process documented in `GLOSSARY.md`.
 - **Travel lives in the game core** (`game.rs`), not in the UI layer:
   pathfind (BFS is fine) over *player-known* tiles only — remembered map, no
   information leaks — and execute as ordinary one-step moves so monsters,
@@ -91,7 +90,7 @@ user on the web build. Read `WEBPAGE_PROMPT.md` (language gate) and
 
 ## Verification
 
-1. `cargo test --all-targets`, fmt, clippy, and all five stages of
+1. `cargo test --all-targets`, fmt, clippy, and the complete
    `scripts/check_lang.sh` pass. The bar adds no new static page text (its
    strings are the already-gated help wording); anything new is gated.
 2. Native run: play a few floors entirely with the mouse — travel, attack,

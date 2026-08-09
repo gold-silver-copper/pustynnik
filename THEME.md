@@ -16,45 +16,43 @@ regional nature, and the wider medieval Slavic imagination.
 | Amulet of Yendor | Крьстъ Климента — Cross of Saint Clement |
 | dungeon | пещера — cave |
 | potion | зелиѥ — herb/remedy |
-| scroll | хартиꙗ — charter/parchment |
-| food ration | просфора трапеза — prosphora provision |
-| gold piece | златица — gold coin |
-| wand / staff | жезлъ / посохъ |
+| scroll | писмѧ — writing |
+| food ration | опрѣснъкъ — unleavened loaf |
+| gold piece | златикъ — gold coin |
+| wand / staff | жьзлъ / палица |
 | generic monster | бѣсъ — demon |
-| ordinary fantasy monsters | creatures such as водьникъ, китоврасъ, змии, грифъ, вила, ѹпирь, навь, лѣшь |
+| ordinary fantasy monsters | source-backed creatures such as к҄итъ, пътица, змии, орьлъ, медвѣдь, исполинъ, еднорогъ, and влькъ |
 
 Weapons, armor, gemstones, metals, woods, traps, body parts, terrain terms, and
 other high-frequency nouns receive the same treatment in `src/lang.rs`.
 
 ## Runtime language layers
 
-The first version intentionally distinguishes three levels of confidence:
+The runtime distinguishes three evidence layers:
 
 1. **Dictionary-backed cells.** Curated entries carry an OCS citation form.
    Nouns, adjectives, numerals, and supported verbs are requested from the
    `old-church-slavonic` crate at runtime. Tests pin representative real-data
    cells such as `бѣсъ → бѣса`, `крьстъ → крьста`, and
    `орѫжиѥ → орѫжиꙗ`.
-2. **Productive conservative forms.** When a curated word is absent from the
-   imported dictionary, the project applies a small, explicit hard-stem
-   fallback. These forms are useful game language, not a claim of manuscript
-   attestation.
-3. **Inherited sentence scaffolding.** The upstream Interslavic template system
-   still supplies much of the connective prose and unsupported verbal grammar.
-   Immediately before presentation, `church_slavonic_surface` projects this
-   layer into historical Cyrillic while protecting command keys, paths, URLs,
-   quoted option keys, and font family names.
+2. **Source-audited thematic substitutions.** Modern materials and fantasy
+   beings without an OCS dictionary entry are replaced with attested words.
+   `game-vocabulary.tsv` distinguishes direct senses from thematic choices.
+3. **Reviewed presentation vocabulary.** Templates and lexical keys are direct
+   Cyrillic OCS source text. Modern UI and fantasy concepts use audited thematic
+   replacements; command keys, paths, URLs, and font family names remain
+   protected as interface data rather than vocabulary.
 
-This architecture makes incomplete coverage visible in the code and lets the
-curated OCS layer grow without inventing dictionary evidence. A later language
-pass should replace the inherited sentence scaffolding with independently
-specified OCS syntax and productive verb classes.
+The game has no later-language morphology dependency, display transliterator,
+or runtime lexical fallback. Unmapped words remain visible to the source-backed
+gate and fail CI. The terminal row fitter pads or truncates rendered rows to
+preserve Rogue's 80-column buffer contract.
 
 ## Data checks
 
-`examples/ocs_lexicon_probe.rs` queries the installed dictionary directly and
-prints the cells used by the core theme. Unit tests also exercise those cells,
-numeral government, fallback behavior, surface projection, and font catalogue
-navigation. `game-lexicon.tsv` and the older Interslavic prompt documents remain
-as records of the upstream translation machinery rather than as authority for
-the new OCS vocabulary.
+`examples/ocs_lexicon_probe.rs` queries the installed morphology directly.
+`scripts/check_lang.sh` validates `game-vocabulary.tsv` with the pinned
+Wiktionary-backed `ocs-dict`, audits every curated code headword, and classifies
+the complete rendered game and webpage corpora. Generated forms and exact
+tokens from pinned source examples have distinct evidence statuses. See
+`GLOSSARY.md` for the source contract and thematic reconstruction policy.

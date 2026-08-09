@@ -1,6 +1,6 @@
 # Upstream and derivation
 
-Пустыньникъ is derived from
+Поустиньникъ is derived from
 [`gold-silver-copper/mrzavec`](https://github.com/gold-silver-copper/mrzavec),
 using commit `7f541753024392d4a055f04f44f72e2bc9a2faa9` as its starting point.
 That project declares the BSD-3-Clause license in its Cargo package metadata.
@@ -12,11 +12,11 @@ font system, documentation, package metadata, and storage namespace.
 
 Substantial changes in this derivative include:
 
-- the Пустыньникъ identity and hermit/cave/relic narrative;
+- the Поустиньникъ identity and hermit/cave/relic narrative;
 - the Cross of Saint Clement as the quest object;
 - an Old Church Slavonic-themed item, material, monster, and environment lexicon;
 - runtime use of the `old-church-slavonic` inflection engine for curated forms;
-- a historical-Cyrillic display projection for inherited sentence templates;
+- direct Cyrillic OCS templates and dictionary-backed inflection-marker lemmas;
 - sixteen selectable Church Slavonic font families; and
 - separate `.pustynnik` native paths and `pustynnik` browser storage keys.
 

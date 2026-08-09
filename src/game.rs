@@ -11,15 +11,15 @@ use crate::{
     player::Player,
     rng::GameRng,
 };
-use interslavic::Case;
+use old_church_slavonic::Case;
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet, VecDeque};
 
 fn trap_name(trap: Trap) -> String {
     crate::lang::phrase(
         &crate::lang::TRAP_LEX[trap_index(trap)],
-        Case::Nom,
-        interslavic::Number::Singular,
+        Case::Nominative,
+        old_church_slavonic::Number::Singular,
     )
 }
 
@@ -92,20 +92,70 @@ pub struct Appearances {
 
 impl Appearances {
     fn new(rng: &mut GameRng) -> Self {
-        // Slavic-flavored gibberish syllables for scroll titles (magic
-        // language, deliberately not lexicon words).
+        // OCS-flavored fragments for scroll titles (magic language,
+        // deliberately not complete lexicon words).
         const SYLLABLES: &[&str] = &[
-            "a", "ba", "bez", "blě", "bo", "brě", "bry", "bųd", "va", "vel", "vih", "vlk", "vod",
-            "voz", "vy", "gla", "glų", "gně", "go", "gord", "grom", "gų", "da", "dvo", "dob",
-            "dol", "drě", "dug", "dy", "đu", "e", "ě", "ęz", "ža", "žel", "živ", "žu", "za", "zvě",
-            "zim", "zlo", "zna", "zra", "i", "iz", "ju", "jed", "jęt", "ka", "kam", "kli", "kně",
-            "ko", "kra", "krů", "kry", "ku", "kva", "ky", "la", "lěs", "li", "lo", "lų", "ly",
-            "ma", "mě", "mir", "mlå", "mo", "mų", "my", "na", "ne", "něg", "ni", "no", "nų", "o",
-            "ob", "ogn", "od", "op", "ora", "ost", "pa", "per", "pě", "pi", "plå", "po", "pra",
-            "prě", "prų", "pŕst", "pu", "ra", "rěč", "ri", "ro", "rů", "ry", "sa", "svě", "se",
-            "sě", "si", "skri", "sla", "slo", "sně", "so", "sta", "stra", "su", "sų", "sy", "ta",
-            "tvo", "te", "tě", "ti", "tma", "to", "tri", "tu", "ty", "u", "us", "hlå", "ho", "hra",
-            "cvě", "ce", "ci", "ča", "če", "či", "čud", "ša", "še", "ši", "šum", "yr", "ųt",
+            "аз",
+            "аминь",
+            "ангел",
+            "благ",
+            "бог",
+            "бꙑ",
+            "въз",
+            "вода",
+            "врат",
+            "глас",
+            "гнѣв",
+            "гроб",
+            "да",
+            "добр",
+            "доух",
+            "дьнь",
+            "жив",
+            "жьзл",
+            "злат",
+            "змии",
+            "из",
+            "ити",
+            "кам",
+            "клѣт",
+            "крьст",
+            "лов",
+            "меч",
+            "мир",
+            "мраз",
+            "на",
+            "небо",
+            "нощ",
+            "огнь",
+            "от",
+            "пещер",
+            "писм",
+            "по",
+            "побѣд",
+            "поуст",
+            "прах",
+            "прѣ",
+            "свѧт",
+            "свѣт",
+            "сила",
+            "слово",
+            "слꙑш",
+            "съмрьт",
+            "сѣть",
+            "твор",
+            "тьм",
+            "хотѣ",
+            "чар",
+            "щит",
+            "ꙗд",
+            "ѧти",
+            "ѿ",
+            "ѫз",
+            "ѣ",
+            "ѥдин",
+            "ѩт",
+            "ѭ",
         ];
         // Startup calls `init_names`, `init_colors`, `init_stones`, then
         // `init_materials`; preserve that RNG ordering as well as each table's
@@ -176,7 +226,7 @@ fn choose_unique_indices(rng: &mut GameRng, len: usize, count: usize) -> Vec<usi
 fn uppercase_first(value: &str) -> String {
     let mut chars = value.chars();
     match chars.next() {
-        // Unicode-aware: Interslavic initials (ž, č, š…) must capitalize too.
+        // Unicode-aware: historical Cyrillic initials and combining forms must capitalize too.
         Some(first) => first.to_uppercase().collect::<String>() + chars.as_str(),
         None => String::new(),
     }
@@ -508,11 +558,11 @@ impl Game {
             monsters: vec![],
             floor_items: vec![],
             messages: vec![
-                "dobro ⟨lp:dojdti:m:pl⟩ v ⟨n:temnica:acc:pl:U⟩ ⟨n:pohibel:gen:U⟩".into(),
-                "⟨vim:dotykati⟩ @ za ⟨n:možnosť:acc:pl⟩; ⟨vim:dotykati⟩ ⟨n:karta:acc⟩ za ⟨n:možnosť:acc:pl⟩ ⟨n:pozicija:gen⟩".into(),
+                "добро ⟨lp:доити:m:pl⟩ въ ⟨n:пещера:acc:pl:U⟩ ⟨n:съмрьть:gen:U⟩".into(),
+                "⟨vim:ѩти⟩ @ за ⟨n:сила:acc:pl⟩; ⟨vim:ѩти⟩ ⟨n:образъ:acc⟩ за ⟨n:сила:acc:pl⟩ ⟨n:мѣсто:gen⟩".into(),
             ],
             message_serial: 2,
-            recall_message: "⟨vim:dotykati⟩ @ za ⟨n:možnosť:acc:pl⟩; ⟨vim:dotykati⟩ ⟨n:karta:acc⟩ za ⟨n:možnosť:acc:pl⟩ ⟨n:pozicija:gen⟩".into(),
+            recall_message: "⟨vim:ѩти⟩ @ за ⟨n:сила:acc:pl⟩; ⟨vim:ѩти⟩ ⟨n:образъ:acc⟩ за ⟨n:сила:acc:pl⟩ ⟨n:мѣсто:gen⟩".into(),
             turn: 0,
             end: EndState::Playing,
             death_cause: None,
@@ -960,7 +1010,7 @@ impl Game {
     fn start_exploration(&mut self, mode: TravelMode) -> bool {
         self.cancel_travel();
         if !self.exploration_start_is_safe() {
-            self.message("ne ⟨v2:mogti⟩ nyně izslědovati");
+            self.message("не ⟨v2:достоꙗти⟩ нꙑнѣ оузьрѣти");
             return false;
         }
         let plan = self.exploration_plan(mode, &HashSet::new());
@@ -1475,10 +1525,10 @@ impl Game {
         match completion {
             ExplorationCompletion::TargetReached => {}
             ExplorationCompletion::CannotGetCloser => {
-                self.message("ne ⟨v2:mogti⟩ izslědovati bliže");
+                self.message("не ⟨v2:достоꙗти⟩ паче оузьрѣти");
             }
             ExplorationCompletion::NoFrontier => {
-                self.message("ne ⟨v2:mogti⟩ dalje izslědovati");
+                self.message("не ⟨v2:достоꙗти⟩ пѫть оузьрѣти");
             }
         }
     }
@@ -1512,7 +1562,7 @@ impl Game {
             self.player.conditions.asleep_turns -= 1;
             if self.player.conditions.asleep_turns == 0 {
                 self.player_is_running = true;
-                self.message("⟨v2:mogti⟩ opęť dvigati sę");
+                self.message("⟨v2:достоꙗти⟩ опѧть ити сѧ");
             }
             self.advance_player_turn();
             return CommandResult::TURN;
@@ -1568,7 +1618,7 @@ impl Game {
                     self.wizard_command(wizard_command)
                 } else {
                     self.message_without_recall(format!(
-                        "⟨a:nepraviľny:komanda:nom⟩ ⟨n:komanda:nom⟩ '{}'",
+                        "⟨a:зълъ:заповѣдь:nom⟩ ⟨n:заповѣдь:nom⟩ '{}'",
                         command_label(wizard_command_char(wizard_command))
                     ))
                 }
@@ -1581,7 +1631,7 @@ impl Game {
             Command::Save | Command::Cancel => CommandResult::FREE,
             Command::Unknown(ch) => {
                 self.message_without_recall(format!(
-                    "⟨a:nepraviľny:komanda:nom⟩ ⟨n:komanda:nom⟩ '{}'",
+                    "⟨a:зълъ:заповѣдь:nom⟩ ⟨n:заповѣдь:nom⟩ '{}'",
                     command_label(ch)
                 ));
                 CommandResult::FREE
@@ -1598,12 +1648,12 @@ impl Game {
         self.end = EndState::Dead;
     }
 
-    /// Death cause in the genitive (rendered after "od" on the end screens).
+    /// Death cause in the genitive (rendered after the OCS ablative preposition).
     fn monster_killer(kind: u8) -> String {
         crate::lang::phrase(
             &crate::lang::MONSTER_LEX[kind as usize],
-            Case::Gen,
-            interslavic::Number::Singular,
+            Case::Genitive,
+            old_church_slavonic::Number::Singular,
         )
     }
 
@@ -1613,9 +1663,9 @@ impl Game {
         };
         if item.kind != ItemKind::Food {
             self.message(if self.options.terse {
-                "to ne jest ⟨adv:jedlivy⟩!"
+                "то не ѥстъ ⟨adv:сладъкъ⟩!"
             } else {
-                "fuj, od ⟨toj:gen:n⟩ ⟨lp:byti:n⟩ by ⟨ty:dat⟩ nedobro"
+                "отъ ⟨тъ:gen:n⟩ ⟨lp:бꙑти:n⟩ бꙑ ⟨ты:dat⟩ ⟨adv:зълъ⟩"
             });
             return CommandResult::TURN;
         }
@@ -1628,18 +1678,18 @@ impl Game {
         self.player.food_left = (self.player.food_left + 1100 + self.rng.rnd(400) as i32).min(2000);
         self.hungry_state = 0;
         if fruit {
-            self.message(format!("mmm, {}... kako ⟨adv:vkųsny⟩!", self.options.fruit));
+            self.message(format!("{}... како ⟨adv:сладъкъ⟩!", self.options.fruit));
         } else if self.rng.rnd(100) > 70 {
             self.player.stats.experience += 1;
             self.message(
-                "fuj, ⟨toj:nom:f⟩ ⟨n:jeda:nom⟩ ⟨v3:imati⟩ ⟨a:užasny:vkųs:acc⟩ ⟨n:vkųs:acc⟩",
+                "⟨тъ:nom:f⟩ ⟨n:пищꙗ:nom⟩ ⟨v3:приѩти⟩ ⟨a:лютъ:чоувьство:acc⟩ ⟨n:чоувьство:acc⟩",
             );
             self.check_experience();
         } else {
             self.message(if self.player.conditions.hallucinating {
-                "o, hura, to ⟨lp:byti:n⟩ ⟨adv:vkųsny⟩"
+                "⟨n:радость:nom:U⟩! то ⟨lp:бꙑти:n⟩ ⟨adv:сладъкъ⟩"
             } else {
-                "mmm, to ⟨lp:byti:n⟩ ⟨adv:vkųsny⟩"
+                "то ⟨lp:бꙑти:n⟩ ⟨adv:сладъкъ⟩"
             });
         }
         CommandResult::TURN
@@ -1651,9 +1701,9 @@ impl Game {
         };
         if item.kind != ItemKind::Potion {
             self.message(if self.options.terse {
-                "to ne jest ⟨adv:pitny⟩"
+                "то не ѥстъ ⟨adv:сладъкъ⟩"
             } else {
-                "fuj! Začto ⟨v2:hotěti⟩ piti to?"
+                "Въскѫѭ ⟨v2:хотѣти⟩ пити то?"
             });
             return CommandResult::TURN;
         }
@@ -1671,9 +1721,9 @@ impl Game {
                 self.scheduler
                     .add_or_lengthen(Effect::Confusion, self.rng.spread(20));
                 self.message(if hallucinating {
-                    "kako ⟨a:divny:čuťje:nom⟩ ⟨n:čuťje:nom⟩!"
+                    "како ⟨a:страньнъ:чоувьство:nom⟩ ⟨n:чоувьство:nom⟩!"
                 } else {
-                    "⟨vim:počekati⟩, čto tu ⟨v3h:stajati:staje⟩ sę. A? Čto? Kto?"
+                    "⟨vim:стоꙗти⟩, чьто ту ⟨v3:стоꙗти⟩ сѧ. И? Чьто? Кто?"
                 })
             }
             1 => {
@@ -1685,20 +1735,20 @@ impl Game {
                 self.scheduler
                     .add_or_lengthen(Effect::Hallucination, self.rng.spread(850));
                 self.refresh_hallucination_visuals();
-                self.message("o, hura!  Vse ⟨v3:izględati⟩ tako ⟨adv:kosmičny⟩!")
+                self.message("⟨n:радость:nom:U⟩!  Вьсь ⟨v3:оузьрѣти⟩ тако ⟨adv:небесьнъ⟩!")
             }
             2 => {
                 identified = true;
                 if self.wears_ring(2) {
-                    self.message("na moment jest ⟨ty:dat⟩ nedobro");
+                    self.message("на ⟨n:часъ:acc⟩ ѥстъ ⟨ты:dat⟩ ⟨adv:зълъ⟩");
                 } else {
                     self.player.stats.strength =
                         (self.player.stats.strength - self.rng.rnd(3) as i32 - 1).max(3);
-                    self.message("sejčas jest ⟨ty:dat⟩ mnogo nedobro");
+                    self.message("нꙑнѣ ѥстъ ⟨ты:dat⟩ много ⟨adv:зълъ⟩");
                     if self.player.conditions.hallucinating {
                         self.player.conditions.hallucinating = false;
                         self.scheduler.cancel(Effect::Hallucination);
-                        self.message("vse sejčas ⟨v3:izględati⟩ TAKO ⟨adv:nudny⟩.");
+                        self.message("вьсь нꙑнѣ ⟨v3:оузьрѣти⟩ тако ⟨adv:тѧжькъ⟩.");
                     }
                 }
             }
@@ -1707,7 +1757,9 @@ impl Game {
                 self.player.stats.strength = (self.player.stats.strength + 1).min(31);
                 let base_strength = self.player.stats.strength - self.ring_strength_bonus();
                 self.player.max_strength = self.player.max_strength.max(base_strength.clamp(3, 31));
-                self.message("⟨v2:čuti⟩ sę ⟨cav:siľny⟩.  ⟨a:kaky:myšca:nom:pl:U⟩ ⟨n:myšca:nom:pl⟩!")
+                self.message(
+                    "⟨v2:оузьрѣти⟩ сѧ ⟨cav:крѣпъкъ⟩.  ⟨a:кꙑи:мꙑшьца:nom:pl:U⟩ ⟨n:мꙑшьца:nom:pl⟩!",
+                )
             }
             4 => {
                 let was_blind = self.player.conditions.blind;
@@ -1717,18 +1769,18 @@ impl Game {
                 self.scheduler
                     .add_or_lengthen(Effect::SeeInvisible, self.rng.spread(850));
                 self.message(format!(
-                    "⟨toj:nom⟩ napitȯk ⟨v3:imati⟩ ⟨n:vkųs:acc⟩ ⟨n:sok:gen⟩ iz {}",
+                    "⟨тъ:nom⟩ зелиѥ ⟨v3:приѩти⟩ ⟨n:чоувьство:acc⟩ ⟨n:вода:gen⟩ из {}",
                     crate::lang::decl_guess(
                         &self.options.fruit,
-                        Case::Gen,
-                        interslavic::Number::Singular
+                        Case::Genitive,
+                        old_church_slavonic::Number::Singular
                     )
                 ));
                 if was_blind {
                     self.message(if self.player.conditions.hallucinating {
-                        "hura!  Vse opęť jest ⟨adv:kosmičny⟩"
+                        "⟨n:радость:nom:U⟩!  Вьсь опѧть ѥстъ ⟨adv:небесьнъ⟩"
                     } else {
-                        "⟨n:zavěsa:nom⟩ ⟨n:ťma:gen⟩ ⟨v3:izčezati⟩"
+                        "⟨n:риза:nom⟩ ⟨n:тьма:gen⟩ ⟨v3:прѣити⟩"
                     });
                 }
             }
@@ -1743,12 +1795,12 @@ impl Game {
                     self.player.conditions.blind = false;
                     self.scheduler.cancel(Effect::Blindness);
                     self.message(if self.player.conditions.hallucinating {
-                        "hura!  Vse opęť jest ⟨adv:kosmičny⟩"
+                        "⟨n:радость:nom:U⟩!  Вьсь опѧть ѥстъ ⟨adv:небесьнъ⟩"
                     } else {
-                        "⟨n:zavěsa:nom⟩ ⟨n:ťma:gen⟩ ⟨v3:izčezati⟩"
+                        "⟨n:риза:nom⟩ ⟨n:тьма:gen⟩ ⟨v3:прѣити⟩"
                     });
                 }
-                self.message("⟨v2:načinati⟩ čuti sę ⟨cav:dobry⟩")
+                self.message("⟨v2:начѧти⟩ чоути сѧ ⟨cav:добръ⟩")
             }
             6 => {
                 identified = self
@@ -1759,26 +1811,26 @@ impl Game {
                     .add_fuse(Effect::MonsterDetection, self.rng.spread(20));
                 self.set_monster_detection(true);
                 self.message(if identified {
-                    "⟨v2:čuti⟩ ⟨n:blizkosť:acc⟩ ⟨n:čudovišče:gen:pl⟩"
+                    "⟨v2:оузьрѣти⟩ ⟨n:чоувьство:acc⟩ ⟨n:бѣсъ:gen:pl⟩"
                 } else if self.player.conditions.hallucinating {
-                    "na moment ⟨v2:čuti⟩ sę normaľno, potom to ⟨v3:prěhoditi⟩"
+                    "на ⟨n:часъ:acc⟩ ⟨v2:оузьрѣти⟩ сѧ ⟨adv:добръ⟩, потом то ⟨v3:ити⟩"
                 } else {
-                    "na moment ⟨v2:čuti⟩ sę ⟨adv:divny⟩, potom to ⟨v3:prěhoditi⟩"
+                    "на ⟨n:часъ:acc⟩ ⟨v2:оузьрѣти⟩ сѧ ⟨adv:страньнъ⟩, потом то ⟨v3:ити⟩"
                 })
             }
             7 => {
                 identified = !self.magic_positions().is_empty();
                 self.message(if identified {
-                    "⟨v2:čuti⟩ ⟨n:blizkosť:acc⟩ ⟨n:čar:gen:pl⟩ na ⟨toj:loc⟩ ⟨n:stųpenj:loc⟩"
+                    "⟨v2:оузьрѣти⟩ ⟨n:чоувьство:acc⟩ ⟨n:знамениѥ:gen:pl⟩ на ⟨тъ:loc⟩ ⟨n:чинъ:loc⟩"
                 } else if self.player.conditions.hallucinating {
-                    "na moment ⟨v2:čuti⟩ sę normaľno, potom to ⟨v3:prěhoditi⟩"
+                    "на ⟨n:часъ:acc⟩ ⟨v2:оузьрѣти⟩ сѧ ⟨adv:добръ⟩, потом то ⟨v3:ити⟩"
                 } else {
-                    "na moment ⟨v2:čuti⟩ sę ⟨adv:divny⟩, potom to ⟨v3:prěhoditi⟩"
+                    "на ⟨n:часъ:acc⟩ ⟨v2:оузьрѣти⟩ сѧ ⟨adv:страньнъ⟩, потом то ⟨v3:ити⟩"
                 })
             }
             8 => {
                 identified = true;
-                self.message("naglo vse ⟨v2:dělati⟩ mnogo bolje umělo");
+                self.message("абиѥ вьсь ⟨v2:творити⟩ паче ⟨adv:добръ⟩");
                 self.player.stats.experience = crate::player::EXPERIENCE_LEVELS
                     .get((self.player.stats.level - 1) as usize)
                     .copied()
@@ -1801,17 +1853,17 @@ impl Game {
                     self.player.conditions.blind = false;
                     self.scheduler.cancel(Effect::Blindness);
                     self.message(if self.player.conditions.hallucinating {
-                        "hura!  Vse opęť jest ⟨adv:kosmičny⟩"
+                        "⟨n:радость:nom:U⟩!  Вьсь опѧть ѥстъ ⟨adv:небесьнъ⟩"
                     } else {
-                        "⟨n:zavěsa:nom⟩ ⟨n:ťma:gen⟩ ⟨v3:izčezati⟩"
+                        "⟨n:риза:nom⟩ ⟨n:тьма:gen⟩ ⟨v3:прѣити⟩"
                     });
                 }
                 if self.player.conditions.hallucinating {
                     self.player.conditions.hallucinating = false;
                     self.scheduler.cancel(Effect::Hallucination);
-                    self.message("vse sejčas ⟨v3:izględati⟩ TAKO ⟨adv:nudny⟩.");
+                    self.message("вьсь нꙑнѣ ⟨v3:оузьрѣти⟩ тако ⟨adv:тѧжькъ⟩.");
                 }
-                self.message("⟨v2:načinati⟩ čuti sę mnogo ⟨cav:dobry⟩")
+                self.message("⟨v2:начѧти⟩ чоути сѧ много ⟨cav:добръ⟩")
             }
             10 => {
                 identified = true;
@@ -1822,18 +1874,18 @@ impl Game {
                     self.player.conditions.hasted = false;
                     self.haste_phase = false;
                     self.scheduler.cancel(Effect::Haste);
-                    self.message("⟨v2:omlěvati⟩")
+                    self.message("⟨v2:болѣти⟩")
                 } else {
                     self.player.conditions.hasted = true;
                     self.scheduler
                         .add_or_lengthen(Effect::Haste, self.rng.rnd(4) as i32 + 4);
-                    self.message("⟨v2:čuti⟩, že ⟨v2:dvigati⟩ sę mnogo ⟨cav:bystry⟩")
+                    self.message("⟨v2:оузьрѣти⟩, же ⟨v2:ити⟩ сѧ много ⟨cav:бꙑстръ⟩")
                 }
             }
             11 => {
                 self.player.stats.strength =
                     (self.player.max_strength + self.ring_strength_bonus()).clamp(3, 31);
-                self.message("hej, to jest mnogo ⟨adv:vkųsny⟩.  ⟨v2:čuti:U⟩ ⟨n:teplo:acc⟩ po ⟨a:veś:tělo:loc⟩ ⟨n:tělo:loc⟩")
+                self.message("то ѥстъ много ⟨adv:сладъкъ⟩.  ⟨v2:оузьрѣти:U⟩ ⟨n:огнь:acc⟩ по ⟨a:вьсь:тѣло:loc⟩ ⟨n:тѣло:loc⟩")
             }
             12 => {
                 identified = true;
@@ -1841,9 +1893,9 @@ impl Game {
                 self.scheduler
                     .add_or_lengthen(Effect::Blindness, self.rng.spread(850));
                 self.message(if self.player.conditions.hallucinating {
-                    "o ne!  Vse jest ⟨adv:temny⟩!  Pomoć!"
+                    "о не!  Вьсь ѥстъ ⟨adv:несвѣтьлъ⟩!  Помощь!"
                 } else {
-                    "⟨n:plašč:nom⟩ ⟨n:ťma:gen⟩ ⟨v3:padati⟩ okolo ⟨ty:gen:f⟩"
+                    "⟨n:риза:nom⟩ ⟨n:тьма:gen⟩ ⟨v3:ѿпасти⟩ окрьстъ ⟨ты:gen:f⟩"
                 })
             }
             13 => {
@@ -1852,9 +1904,9 @@ impl Game {
                 self.scheduler
                     .add_or_lengthen(Effect::Levitation, self.rng.spread(30));
                 self.message(if self.player.conditions.hallucinating {
-                    "o, hura!  ⟨v2:letěti:U⟩ v ⟨n:vȯzduh:loc⟩!"
+                    "⟨n:радость:nom:U⟩!  ⟨v2:летѣти:U⟩ въ ⟨n:доухъ:loc⟩!"
                 } else {
-                    "⟨v2:načinati⟩ letěti v ⟨n:vȯzduh:loc⟩"
+                    "⟨v2:начѧти⟩ летѣти въ ⟨n:доухъ:loc⟩"
                 })
             }
             _ => unreachable!(),
@@ -1915,9 +1967,9 @@ impl Game {
         };
         if item.kind != ItemKind::Scroll {
             self.message(if self.options.terse {
-                "ne ⟨v2:imati⟩ ⟨čto:gen⟩ čitati"
+                "не ⟨v2:приѩти⟩ ⟨чьто:gen⟩ чьсти"
             } else {
-                "na ⟨toj:loc⟩ ničto ne jest ⟨pp:napisati:n⟩"
+                "на ⟨тъ:loc⟩ ⟨ничьтоже:gen⟩ не ѥстъ ⟨pp:сътворити:n⟩"
             });
             return CommandResult::TURN;
         }
@@ -1930,9 +1982,9 @@ impl Game {
         match which {
             0 => {
                 self.player.conditions.can_confuse_monster = true;
-                let color = self.pick_color("črveny");
+                let color = self.pick_color("чрьвл҄енъ");
                 self.message(format!(
-                    "⟨a:tvoj:rųka:nom:pl⟩ ⟨n:rųka:nom:pl⟩ ⟨v3p:načinati⟩ světiti sę {}",
+                    "⟨a:твои:рѫка:nom:pl⟩ ⟨n:рѫка:nom:pl⟩ ⟨v3p:начѧти⟩ свѣтити сѧ {}",
                     crate::lang::color_adv(color)
                 ))
             }
@@ -1955,7 +2007,7 @@ impl Game {
                         }
                     }
                 }
-                self.message("o, sejčas na ⟨toj:loc⟩ ⟨n:svitȯk:loc⟩ jest karta")
+                self.message("нꙑнѣ на ⟨тъ:loc⟩ ⟨n:писмѧ:loc⟩ ѥстъ образъ")
             }
             2 => {
                 let mut held = 0;
@@ -1970,11 +2022,11 @@ impl Game {
                     }
                 }
                 self.message(if held > 1 {
-                    "⟨n:čudovišče:nom:pl⟩ okolo ⟨ty:gen:f⟩ ne ⟨v3p:mogti⟩ dvigati sę"
+                    "⟨n:бѣсъ:nom:pl⟩ окрьстъ ⟨ты:gen:f⟩ не ⟨v3p:достоꙗти⟩ ити сѧ"
                 } else if held == 1 {
-                    "⟨n:čudovišče:nom⟩ ne ⟨v3:mogti⟩ dvigati sę"
+                    "⟨n:бѣсъ:nom⟩ не ⟨v3:достоꙗти⟩ ити сѧ"
                 } else {
-                    "⟨v2:imati⟩ ⟨a:divny:čuťje:acc⟩ ⟨n:čuťje:acc⟩ ⟨n:utrata:gen⟩"
+                    "⟨v2:приѩти⟩ ⟨a:страньнъ:чоувьство:acc⟩ ⟨n:чоувьство:acc⟩ ⟨n:бѣда:gen⟩"
                 });
                 identified = held > 0;
             }
@@ -1982,7 +2034,7 @@ impl Game {
                 identified = true;
                 self.player.conditions.asleep_turns += self.rng.rnd(5) + 4;
                 self.player_is_running = false;
-                self.message("⟨v2:usnųti⟩")
+                self.message("⟨v2:съпати⟩")
             }
             4 => {
                 if let Some(a) = self
@@ -1992,9 +2044,9 @@ impl Game {
                 {
                     a.armor_class = a.armor_class.map(|v| v - 1);
                     a.cursed = false;
-                    let color = self.pick_color("srěbrny");
+                    let color = self.pick_color("свѣтьлъ");
                     self.message(format!(
-                        "⟨a:tvoj:brȯnja:nom⟩ ⟨n:brȯnja:nom⟩ na moment ⟨v3:světiti⟩ sę {}",
+                        "⟨a:твои:одежда:nom⟩ ⟨n:одежда:nom⟩ на ⟨n:часъ:acc⟩ ⟨v3:цвисти⟩ сѧ {}",
                         crate::lang::color_adv(color)
                     ))
                 }
@@ -2009,17 +2061,17 @@ impl Game {
                     _ => IdentifyKind::RingOrStick,
                 });
                 self.message(format!(
-                    "toj svitȯk jest svitȯk {}",
+                    "тои писмѧ ѥстъ писмѧ {}",
                     crate::lang::scroll_effect_gen(which as usize)
                 ))
             }
-            10 => self.message("⟨v2:slyšati⟩ daleko ⟨a:bezumny:směh:acc⟩ ⟨n:směh:acc⟩"),
+            10 => self.message("⟨v2:слꙑшати⟩ ⟨a:глоупъ:радость:acc⟩ ⟨n:радость:acc⟩"),
             11 => {
                 identified = self.floor_items.iter().any(|i| i.kind == ItemKind::Food);
                 self.message(if identified {
-                    "⟨a:tvoj:nos:nom⟩ ⟨n:nos:nom⟩ ⟨v3:svŕběti⟩ i ⟨v2:čuti⟩ ⟨n:zapah:acc⟩ ⟨n:jeda:gen⟩"
+                    "⟨a:твои:носъ:nom⟩ ⟨n:носъ:nom⟩ ⟨v3:напасти⟩ и ⟨v2:оузьрѣти⟩ ⟨n:чоувьство:acc⟩ ⟨n:пищꙗ:gen⟩"
                 } else {
-                    "⟨a:tvoj:nos:nom⟩ ⟨n:nos:nom⟩ ⟨v3:svŕběti⟩"
+                    "⟨a:твои:носъ:nom⟩ ⟨n:носъ:nom⟩ ⟨v3:напасти⟩"
                 })
             }
             12 => {
@@ -2042,16 +2094,18 @@ impl Game {
                     }
                     let name = crate::lang::phrase(
                         &crate::lang::WEAPON_LEX[w.which as usize],
-                        Case::Nom,
-                        interslavic::Number::Singular,
+                        Case::Nominative,
+                        old_church_slavonic::Number::Singular,
                     );
-                    let color = self.pick_color("modry");
+                    let color = self.pick_color("син҄ь");
                     self.message(format!(
-                        "{name} na moment ⟨v3:světiti⟩ sę {}",
+                        "{name} на ⟨n:часъ:acc⟩ ⟨v3:цвисти⟩ сѧ {}",
                         crate::lang::color_adv(color)
                     ))
                 } else {
-                    self.message("⟨v2:imati⟩ ⟨a:divny:čuťje:acc⟩ ⟨n:čuťje:acc⟩ ⟨n:utrata:gen⟩")
+                    self.message(
+                        "⟨v2:приѩти⟩ ⟨a:страньнъ:чоувьство:acc⟩ ⟨n:чоувьство:acc⟩ ⟨n:бѣда:gen⟩",
+                    )
                 }
             }
             14 => {
@@ -2084,9 +2138,7 @@ impl Game {
                     let monster = self.make_monster(kind, pos, self.depth, false, false);
                     self.monsters.insert(0, monster);
                 } else {
-                    self.message(
-                        "⟨v2:slyšati⟩ daleko ⟨a:slaby:krik:acc⟩ ⟨n:krik:acc⟩ ⟨n:bolj:gen⟩",
-                    );
+                    self.message("⟨v2:слꙑшати⟩ ⟨a:слабъ:гласъ:acc⟩ ⟨n:гласъ:acc⟩ ⟨n:рана:gen⟩");
                 }
             }
             15 => {
@@ -2104,14 +2156,14 @@ impl Game {
                     }
                 }
                 self.message(if self.player.conditions.hallucinating {
-                    "⟨v2:čuti⟩ ⟨n:jedinstvo:acc⟩ s ⟨n:vsemir:ins:U⟩"
+                    "⟨v2:оузьрѣти⟩ ⟨n:миръ:acc⟩ съ ⟨n:миръ:ins:U⟩"
                 } else {
-                    "⟨v2:čuti⟩, že někto ⟨ty:acc⟩ ⟨v3:strěgti⟩"
+                    "⟨v2:оузьрѣти⟩, же къто ⟨ты:acc⟩ ⟨v3:подъѩти⟩"
                 })
             }
             16 => {
                 self.aggravate_monsters();
-                self.message("⟨v2:slyšati⟩ ⟨a:vysoky:zvųk:acc⟩ ⟨n:zvųk:acc⟩")
+                self.message("⟨v2:слꙑшати⟩ ⟨a:вꙑсокъ:гласъ:acc⟩ ⟨n:гласъ:acc⟩")
             }
             17 => {
                 if let Some(a) = self
@@ -2120,13 +2172,15 @@ impl Game {
                     .and_then(|id| self.player.inventory.iter_mut().find(|i| i.id == id))
                 {
                     a.protected = true;
-                    let color = self.pick_color("zlåty");
+                    let color = self.pick_color("златьнъ");
                     self.message(format!(
-                        "⟨a:tvoj:brȯnja:acc⟩ ⟨n:brȯnja:acc⟩ ⟨v3:pokryvati⟩ ⟨ap:migati:ščit:nom⟩ {} ⟨n:ščit:nom⟩",
+                        "⟨a:твои:одежда:acc⟩ ⟨n:одежда:acc⟩ ⟨v3:съплести⟩ ⟨ap:цвисти:щитъ:nom⟩ {} ⟨n:щитъ:nom⟩",
                         crate::lang::color_masc_nom(color)
                     ))
                 } else {
-                    self.message("⟨v2:imati⟩ ⟨a:divny:čuťje:acc⟩ ⟨n:čuťje:acc⟩ ⟨n:utrata:gen⟩")
+                    self.message(
+                        "⟨v2:приѩти⟩ ⟨a:страньнъ:чоувьство:acc⟩ ⟨n:чоувьство:acc⟩ ⟨n:бѣда:gen⟩",
+                    )
                 }
             }
             _ => unreachable!(),
@@ -2147,25 +2201,25 @@ impl Game {
             return CommandResult::FREE;
         };
         if item.kind == ItemKind::Armor {
-            self.message("ne ⟨v2:mogti⟩ dŕžati ⟨n:brȯnja:acc⟩ kako orųžje");
+            self.message("не ⟨v2:достоꙗти⟩ подъѩти ⟨n:одежда:acc⟩ како орѫжиѥ");
             return CommandResult::FREE;
         }
         if self.player.weapon == Some(id) {
-            self.message("to uže ⟨v2:koristati⟩");
+            self.message("то оуже ⟨v2:приѩти⟩");
             return CommandResult::FREE;
         }
         if self.player.armor == Some(id) || self.player.rings.contains(&Some(id)) {
-            self.message("to uže ⟨v2:koristati⟩");
+            self.message("то оуже ⟨v2:приѩти⟩");
             return CommandResult::FREE;
         }
         let letter = item.pack_letter.unwrap_or('?');
         self.player.weapon = Some(id);
         self.message(if self.options.terse {
-            format!("orųžje: {} ({letter})", self.inventory_name(item, true))
+            format!("орѫжиѥ: {} ({letter})", self.inventory_name(item, true))
         } else {
             format!(
-                "sejčas ⟨v2:dŕžati⟩ {} ({letter})",
-                self.inventory_name_case(item, true, Case::Acc)
+                "нꙑнѣ ⟨v2:подъѩти⟩ {} ({letter})",
+                self.inventory_name_case(item, true, Case::Accusative)
             )
         });
         CommandResult::TURN
@@ -2173,9 +2227,9 @@ impl Game {
     pub fn wear(&mut self, id: u64) -> CommandResult {
         if self.player.armor.is_some() {
             self.message(if self.options.terse {
-                "uže ⟨v2:nositi⟩ ⟨n:brȯnja:acc⟩"
+                "оуже ⟨v2:нести⟩ ⟨n:одежда:acc⟩"
             } else {
-                "uže ⟨v2:nositi⟩ ⟨n:brȯnja:acc⟩.  Pŕvo ⟨v2:musěti⟩ sjęti ⟨ona:acc⟩"
+                "оуже ⟨v2:нести⟩ ⟨n:одежда:acc⟩.  Прѣжде ⟨v2:любити⟩ отѧти ⟨она:acc⟩"
             });
             return CommandResult::FREE;
         }
@@ -2185,7 +2239,7 @@ impl Game {
             .iter()
             .any(|i| i.id == id && i.kind == ItemKind::Armor)
         {
-            self.message("ne ⟨v2:mogti⟩ nositi to");
+            self.message("не ⟨v2:достоꙗти⟩ нести то");
             return CommandResult::TURN;
         }
         self.after_turn();
@@ -2203,18 +2257,18 @@ impl Game {
             .find(|item| item.id == id)
             .unwrap();
         self.message(if self.options.terse {
-            format!("⟨v2:nositi⟩ sejčas: {}", self.inventory_name(armor, true))
+            format!("⟨v2:нести⟩ нꙑнѣ: {}", self.inventory_name(armor, true))
         } else {
             format!(
-                "⟨v2:naděvati⟩ {}",
-                self.inventory_name_case(armor, true, Case::Acc)
+                "⟨v2:нести⟩ {}",
+                self.inventory_name_case(armor, true, Case::Accusative)
             )
         });
         CommandResult::TURN
     }
     pub fn take_off(&mut self) -> CommandResult {
         let Some(id) = self.player.armor else {
-            self.message("ne ⟨v2:nositi⟩ ⟨n:brȯnja:acc⟩");
+            self.message("не ⟨v2:нести⟩ ⟨n:одежда:acc⟩");
             return CommandResult::FREE;
         };
         let item = self
@@ -2224,16 +2278,16 @@ impl Game {
             .find(|item| item.id == id)
             .unwrap();
         let name = self.inventory_name(item, true);
-        let name_acc = self.inventory_name_case(item, true, Case::Acc);
+        let name_acc = self.inventory_name_case(item, true, Case::Accusative);
         let letter = item.pack_letter.unwrap_or('?');
         if !self.dropcheck_item(id) {
             return CommandResult::TURN;
         }
         self.player.armor = None;
         self.message(if self.options.terse {
-            format!("uže ne ⟨v2:nositi⟩: {letter}) {name}")
+            format!("оуже не ⟨v2:нести⟩: {letter}) {name}")
         } else {
-            format!("⟨v2:snimati⟩ {name_acc} ({letter})")
+            format!("⟨v2:възѧти⟩ {name_acc} ({letter})")
         });
         CommandResult::TURN
     }
@@ -2245,9 +2299,9 @@ impl Game {
             .any(|i| i.id == id && i.kind == ItemKind::Ring)
         {
             self.message(if self.options.terse {
-                "to ne jest pŕstenj"
+                "то не ѥстъ прьстꙑ"
             } else {
-                "⟨adv:trudny⟩ ⟨lp:byti:n⟩ by naděti to na pŕst"
+                "⟨adv:троудьнъ⟩ ⟨lp:бꙑти:n⟩ бꙑ нести то на прьстъ"
             });
             return CommandResult::TURN;
         }
@@ -2255,14 +2309,14 @@ impl Game {
             || self.player.armor == Some(id)
             || self.player.rings.contains(&Some(id))
         {
-            self.message("to uže ⟨v2:koristati⟩");
+            self.message("то оуже ⟨v2:приѩти⟩");
             return CommandResult::TURN;
         }
         if hand > 1 || self.player.rings[hand].is_some() {
             self.message(if self.options.terse {
-                "uže ⟨v2:nositi⟩ dva ⟨n:pŕstenj:nom:pl⟩"
+                "оуже ⟨v2:нести⟩ два ⟨n:прьстꙑ:nom:pl⟩"
             } else {
-                "uže ⟨v2:imati⟩ pŕstenj na ⟨a:každy:rųka:loc⟩ ⟨n:rųka:loc⟩"
+                "оуже ⟨v2:приѩти⟩ прьстꙑ на ⟨a:вьсѣкъ:рѫка:loc⟩ ⟨n:рѫка:loc⟩"
             });
             return CommandResult::TURN;
         }
@@ -2292,17 +2346,17 @@ impl Game {
             .unwrap();
         let name = self.inventory_name(ring, true);
         let letter = ring.pack_letter.unwrap_or('?');
-        let name_acc = self.inventory_name_case(ring, true, Case::Acc);
+        let name_acc = self.inventory_name_case(ring, true, Case::Accusative);
         self.message(if self.options.terse {
             format!("{name} ({letter})")
         } else {
-            format!("⟨v2:naděvati⟩ {name_acc} ({letter})")
+            format!("⟨v2:нести⟩ {name_acc} ({letter})")
         });
         CommandResult::TURN
     }
     pub fn remove_ring(&mut self, hand: usize) -> CommandResult {
         let Some(id) = self.player.rings.get(hand).copied().flatten() else {
-            self.message("ne ⟨v2:nositi⟩ ⟨taky:acc⟩ ⟨n:pŕstenj:acc⟩");
+            self.message("не ⟨v2:нести⟩ ⟨тъ:acc⟩ ⟨n:прьстꙑ:acc⟩");
             return CommandResult::FREE;
         };
         let ring = self
@@ -2316,7 +2370,7 @@ impl Game {
         if !self.dropcheck_item(id) {
             return CommandResult::TURN;
         }
-        self.message(format!("⟨v2:snimati⟩ {name}({letter})"));
+        self.message(format!("⟨v2:възѧти⟩ {name}({letter})"));
         CommandResult::TURN
     }
 
@@ -2331,7 +2385,7 @@ impl Game {
             return true;
         }
         if item.cursed {
-            self.message("ne ⟨v2:mogti⟩.  ⟨v3:izględati:U⟩, že to jest ⟨pp:proklęti:n⟩");
+            self.message("не ⟨v2:достоꙗти⟩.  ⟨v3:оузьрѣти:U⟩, же то ѥстъ ⟨pp:съмѧсти:n⟩");
             return false;
         }
         if self.player.weapon == Some(id) {
@@ -2360,7 +2414,7 @@ impl Game {
             .iter()
             .any(|i| i.pos == Some(self.player.pos))
         {
-            self.message("tam uže něčto jest");
+            self.message("тоу оуже чьто ѥстъ");
             return CommandResult::FREE;
         }
         let Some(index) = self.player.inventory.iter().position(|i| i.id == id) else {
@@ -2391,12 +2445,12 @@ impl Game {
             self.has_amulet = false;
         }
         let dropped_terse = self.inventory_name(&item, true);
-        let dropped_name = self.inventory_name_case(&item, true, Case::Acc);
+        let dropped_name = self.inventory_name_case(&item, true, Case::Accusative);
         self.floor_items.push(item);
         self.message(if self.options.terse {
-            format!("⟨pp:ostaviti:n⟩: {dropped_terse}")
+            format!("⟨pp:оставити:n⟩: {dropped_terse}")
         } else {
-            format!("⟨v2:ostavjati⟩ {dropped_name}")
+            format!("⟨v2:оставити⟩ {dropped_name}")
         });
         CommandResult::TURN
     }
@@ -2423,13 +2477,13 @@ impl Game {
         });
         if !allowed {
             let required = match required.expect("unrestricted identification accepts all items") {
-                IdentifyKind::Potion => "⟨n:napitȯk:acc⟩",
-                IdentifyKind::Scroll => "⟨n:svitȯk:acc⟩",
-                IdentifyKind::Weapon => "⟨n:orųžje:acc⟩",
-                IdentifyKind::Armor => "⟨n:brȯnja:acc⟩",
-                IdentifyKind::RingOrStick => "⟨n:pŕstenj:acc⟩, ⟨n:žezlo:acc⟩ ili ⟨n:posoh:acc⟩",
+                IdentifyKind::Potion => "⟨n:зелиѥ:acc⟩",
+                IdentifyKind::Scroll => "⟨n:писмѧ:acc⟩",
+                IdentifyKind::Weapon => "⟨n:орѫжиѥ:acc⟩",
+                IdentifyKind::Armor => "⟨n:одежда:acc⟩",
+                IdentifyKind::RingOrStick => "⟨n:прьстꙑ:acc⟩, ⟨n:жьзлъ:acc⟩ или ⟨n:палица:acc⟩",
             };
-            self.message(format!("⟨v2:musěti⟩ opoznati {required}"));
+            self.message(format!("⟨v2:любити⟩ оузьрѣти {required}"));
             return CommandResult::FREE;
         }
         let item = &mut self.player.inventory[index];
@@ -2452,7 +2506,7 @@ impl Game {
         };
         let item = &self.player.inventory[index];
         if item.kind == ItemKind::Food {
-            self.message("ne ⟨v2:mogti⟩ to nikako nazvati");
+            self.message("не ⟨v2:достоꙗти⟩ то зъвати");
             return CommandResult::FREE;
         }
         let known = match item.kind {
@@ -2463,7 +2517,7 @@ impl Game {
             _ => false,
         };
         if known {
-            self.message("to uže jest ⟨pp:opoznati:n⟩");
+            self.message("то оуже ѥстъ ⟨pp:оузьрѣти:n⟩");
             return CommandResult::FREE;
         }
         let value = Some(label);
@@ -2534,15 +2588,16 @@ impl Game {
     /// Prose item name in the nominative (the common sentence-subject /
     /// listing form). Case-governed slots use `item_name_case`.
     pub fn item_name(&self, item: &Item) -> String {
-        self.item_name_case(item, Case::Nom)
+        self.item_name_case(item, Case::Nominative)
     }
 
     /// Prose item name declined to the case its sentence governs. The
-    /// magic-effect genitive ("napitȯk lěčeńja") is invariant; only the
+    /// The magic-effect genitive (for example, `зелиѥ цѣлѥниꙗ`) is invariant;
+    /// only the
     /// head noun and any agreeing adjective decline.
     pub fn item_name_case(&self, item: &Item, case: Case) -> String {
         use crate::lang::{self, adj_for, decl, material_of, phrase};
-        use interslavic::Number::Singular;
+        use old_church_slavonic::Number::Singular;
         let called = || {
             self.item_guess(item)
                 .or(item.label.as_deref())
@@ -2625,7 +2680,7 @@ impl Game {
             ),
             ItemKind::Weapon => phrase(&lang::WEAPON_LEX[item.which as usize], case, Singular),
             ItemKind::Armor if item.known => format!(
-                "{} [ohråna {}]",
+                "{} [щитъ {}]",
                 phrase(&lang::ARMOR_LEX[item.which as usize], case, Singular),
                 10 - item.armor_class.unwrap_or(10)
             ),
@@ -2633,17 +2688,13 @@ impl Game {
             ItemKind::Food if item.which == 1 => {
                 lang::decl_guess(&self.options.fruit, case, Singular)
             }
-            ItemKind::Food => format!(
-                "{} {}",
-                decl(&lang::FOOD_PORTION, case, Singular),
-                lang::food_gen()
-            ),
-            ItemKind::Amulet => format!("{} ⟨n:Jendor:gen⟩", decl(&lang::AMULET, case, Singular)),
-            ItemKind::Gold => decl(&lang::GOLD_COIN, case, interslavic::Number::Plural),
+            ItemKind::Food => decl(&lang::FOOD_PORTION, case, Singular),
+            ItemKind::Amulet => format!("{} ⟨n:Климентъ:gen⟩", decl(&lang::AMULET, case, Singular)),
+            ItemKind::Gold => decl(&lang::GOLD_COIN, case, old_church_slavonic::Number::Plural),
             ItemKind::Bizarre(glyph) => {
                 format!(
-                    "něčto {} {}",
-                    crate::lang::color_adv("divny"),
+                    "чьто {} {}",
+                    crate::lang::color_adv("страньнъ"),
                     command_label(glyph)
                 )
             }
@@ -2651,23 +2702,23 @@ impl Game {
     }
 
     pub fn inventory_name(&self, item: &Item, drop: bool) -> String {
-        self.inventory_name_case(item, drop, Case::Nom)
+        self.inventory_name_case(item, drop, Case::Nominative)
     }
 
     /// Count-aware pack name declined for the sentence slot it fills.
     /// Numeral government still overrides for 5+ (genitive plural).
     pub fn inventory_name_case(&self, item: &Item, drop: bool, case: Case) -> String {
         use crate::lang::{self, Phrase, adj_for, decl, material_of, phrase};
-        use interslavic::Number::{Plural, Singular};
+        use old_church_slavonic::Number::{Plural, Singular};
         let count = item.count;
         // Numeral government: 1 → case sg, 2–4 → case pl, 5+ → Gen pl.
         let counted_num =
-            |n: u32| -> interslavic::Number { if n == 1 { Singular } else { Plural } };
+            |n: u32| -> old_church_slavonic::Number { if n == 1 { Singular } else { Plural } };
         let counted_case = |n: u32| -> Case {
             if (2..=4).contains(&n) || n == 1 {
                 case
             } else {
-                Case::Gen
+                Case::Genitive
             }
         };
         let head_of = |n: u32, l: &lang::Lex| -> String {
@@ -2762,7 +2813,7 @@ impl Game {
                         if self.options.terse {
                             format!(" [{}]", item.charges)
                         } else {
-                            format!(" [{} ⟨n:naboj:gen:pl⟩]", item.charges)
+                            format!(" [{} ⟨n:сила:gen:pl⟩]", item.charges)
                         }
                     } else {
                         String::new()
@@ -2789,20 +2840,8 @@ impl Game {
                     format!("{count} {form}")
                 }
             }
-            ItemKind::Food if count == 1 => {
-                format!(
-                    "{} {}",
-                    decl(&lang::FOOD_PORTION, case, Singular),
-                    lang::food_gen()
-                )
-            }
-            ItemKind::Food => {
-                format!(
-                    "{} {}",
-                    head_of(count, &lang::FOOD_PORTION),
-                    lang::food_gen()
-                )
-            }
+            ItemKind::Food if count == 1 => decl(&lang::FOOD_PORTION, case, Singular),
+            ItemKind::Food => head_of(count, &lang::FOOD_PORTION),
             ItemKind::Weapon => {
                 let weapon = &lang::WEAPON_LEX[item.which as usize];
                 let bonus = if item.known {
@@ -2832,7 +2871,7 @@ impl Game {
                     let enchantment = crate::item::ARMOR_CLASS[item.which as usize]
                         - item.armor_class.unwrap_or(10);
                     let protection = 10 - item.armor_class.unwrap_or(10);
-                    let protection_word = if self.options.terse { "" } else { "ohråna " };
+                    let protection_word = if self.options.terse { "" } else { "щитъ " };
                     format!(
                         "{} {} [{protection_word}{protection}]{called}",
                         signed(enchantment),
@@ -2843,8 +2882,8 @@ impl Game {
                 }
             }
             ItemKind::Amulet => format!(
-                "{} ⟨n:Jendor:gen⟩",
-                decl(&lang::AMULET, Case::Nom, Singular)
+                "{} ⟨n:Климентъ:gen⟩",
+                decl(&lang::AMULET, Case::Nominative, Singular)
             ),
             ItemKind::Gold => format!(
                 "{} {}",
@@ -2860,8 +2899,8 @@ impl Game {
             ),
             ItemKind::Bizarre(glyph) => {
                 format!(
-                    "něčto {} {}",
-                    crate::lang::color_adv("divny"),
+                    "чьто {} {}",
+                    crate::lang::color_adv("страньнъ"),
                     command_label(glyph)
                 )
             }
@@ -2883,7 +2922,7 @@ impl Game {
             || self.player.armor == Some(id)
             || self.player.rings.contains(&Some(id))
         {
-            self.message("to uže ⟨v2:koristati⟩");
+            self.message("то оуже ⟨v2:приѩти⟩");
             return CommandResult::TURN;
         }
         let mut projectile = self.player.inventory[index].clone();
@@ -2952,14 +2991,14 @@ impl Game {
             let name = if item.kind == ItemKind::Weapon {
                 crate::lang::phrase(
                     &crate::lang::WEAPON_LEX[item.which as usize],
-                    Case::Nom,
-                    interslavic::Number::Singular,
+                    Case::Nominative,
+                    old_church_slavonic::Number::Singular,
                 )
             } else {
-                "prědmet".to_string()
+                "вещь".to_string()
             };
             self.message(format!(
-                "{name} ⟨v3:izčezati⟩ pri ⟨n:udar:loc⟩ o ⟨n:zemja:acc⟩"
+                "{name} ⟨v3:прѣити⟩ при ⟨n:сърѧщꙗ:loc⟩ о ⟨n:землꙗ:acc⟩"
             ));
         }
     }
@@ -2969,9 +3008,9 @@ impl Game {
         self.runto_monster(index);
         if self.reveal_xeroc(index) {
             self.message(if self.player.conditions.hallucinating {
-                "strašno!  To jest ⟨a:zly:stvorjeńje:nom⟩ ⟨n:stvorjeńje:nom⟩!"
+                "⟨n:боꙗзнь:nom:U⟩!  То ѥстъ ⟨a:зълъ:дѣло:nom⟩ ⟨n:дѣло:nom⟩!"
             } else {
-                "⟨vim:počekati⟩!  To jest kserok!"
+                "⟨vim:стоꙗти⟩!  То ѥстъ ⟨n:хꙑщьникъ:nom⟩!"
             });
         }
         let bow = (item.kind == ItemKind::Weapon && item.which == 3)
@@ -3016,18 +3055,18 @@ impl Game {
             self.monsters[index].awake,
         );
         if !outcome.hit {
-            let defender = self.monster_message_name(index, Case::Gen);
+            let defender = self.monster_message_name(index, Case::Genitive);
             self.message(if item.kind == ItemKind::Weapon {
                 format!(
-                    "{} ⟨v3:letěti⟩ mimo {defender}",
+                    "{} ⟨v3:летѣти⟩ мимо {defender}",
                     crate::lang::phrase(
                         &crate::lang::WEAPON_LEX[item.which as usize],
-                        Case::Nom,
-                        interslavic::Number::Singular
+                        Case::Nominative,
+                        old_church_slavonic::Number::Singular
                     )
                 )
             } else {
-                format!("⟨v2:udarjati⟩ mimo {defender}")
+                format!("⟨v2:напасти⟩ мимо {defender}")
             });
             return false;
         }
@@ -3035,27 +3074,27 @@ impl Game {
         if self.player.conditions.can_confuse_monster {
             self.player.conditions.can_confuse_monster = false;
             self.monsters[index].flags |= monster::CONFUSED;
-            let color = self.pick_color("črveny");
+            let color = self.pick_color("чрьвл҄енъ");
             self.message(format!(
-                "⟨a:tvoj:rųka:nom:pl⟩ ⟨n:rųka:nom:pl⟩ ⟨v3p:prěstavati⟩ světiti sę {}",
+                "⟨a:твои:рѫка:nom:pl⟩ ⟨n:рѫка:nom:pl⟩ ⟨v3p:оставити⟩ свѣтити сѧ {}",
                 crate::lang::color_adv(color)
             ));
         }
         if self.monsters[index].hp <= 0 {
             self.kill_monster(index)
         } else {
-            let defender = self.monster_message_name(index, Case::Acc);
+            let defender = self.monster_message_name(index, Case::Accusative);
             self.message(if item.kind == ItemKind::Weapon {
                 format!(
-                    "{} ⟨v3:udarjati⟩ {defender}",
+                    "{} ⟨v3:напасти⟩ {defender}",
                     crate::lang::phrase(
                         &crate::lang::WEAPON_LEX[item.which as usize],
-                        Case::Nom,
-                        interslavic::Number::Singular
+                        Case::Nominative,
+                        old_church_slavonic::Number::Singular
                     )
                 )
             } else {
-                format!("⟨v2:udarjati⟩ {defender}")
+                format!("⟨v2:напасти⟩ {defender}")
             })
         }
         true
@@ -3068,17 +3107,17 @@ impl Game {
             .iter()
             .position(|i| i.id == id && i.kind == ItemKind::Stick)
         else {
-            self.message("ne ⟨v2:mogti⟩ čarovati s ⟨toj:ins⟩!");
+            self.message("не ⟨v2:достоꙗти⟩ благословити съ ⟨тъ:ins⟩!");
             return CommandResult::FREE;
         };
         if self.player.inventory[index].charges <= 0 {
-            self.message("ničto ne ⟨v3h:stajati:staje⟩ sę");
+            self.message("⟨ничьтоже:gen:U⟩ не ⟨v3:стоꙗти⟩ сѧ");
             return CommandResult::TURN;
         }
         let which = self.player.inventory[index].which;
         let mut identified = matches!(which, 0 | 2 | 3 | 4 | 6);
         if which == 9 && self.player.stats.hp < 2 {
-            self.message("ne ⟨v2:imati⟩ dosť ⟨n:sila:gen⟩ za to");
+            self.message("не ⟨v2:приѩти⟩ ⟨n:сила:gen⟩ за то");
             return CommandResult::TURN;
         }
         let target = self.first_monster(direction, 80);
@@ -3096,7 +3135,7 @@ impl Game {
                     .and_then(|id| self.dungeon.rooms.get(id as usize))
                     .is_none_or(|room| room.gone)
                 {
-                    self.message("koridor ⟨v3:světiti⟩ sę i potom ⟨v3:gasnųti⟩")
+                    self.message("⟨n:пѫть:nom⟩ ⟨v3:цвисти⟩ сѧ и потом ⟨v3:прѣити⟩")
                 } else {
                     if let Some(room) =
                         room_id.and_then(|id| self.dungeon.rooms.get_mut(id as usize))
@@ -3105,10 +3144,10 @@ impl Game {
                     }
                     self.update_visibility();
                     if self.options.terse {
-                        self.message("⟨n:komnata:nom⟩ jest ⟨pp:osvětliti:f⟩")
+                        self.message("⟨n:клѣть:nom⟩ ѥстъ ⟨pp:благословити:f⟩")
                     } else {
-                        let color = self.pick_color("modry");
-                        self.message(format!("⟨n:komnata:nom⟩ jest ⟨pp:osvětliti:f⟩ ⟨ap:migati:světlo:ins⟩ {} ⟨n:světlo:ins⟩", crate::lang::color_ins_n(color)))
+                        let color = self.pick_color("син҄ь");
+                        self.message(format!("⟨n:клѣть:nom⟩ ѥстъ ⟨pp:благословити:f⟩ ⟨ap:цвисти:свѣтило:ins⟩ {} ⟨n:свѣтило:ins⟩", crate::lang::color_ins_n(color)))
                     }
                 }
             }
@@ -3134,9 +3173,9 @@ impl Game {
                 if let Some(i) = target {
                     if self.monster_saves(i, 3) {
                         self.message(if self.options.terse {
-                            "⟨n:strěla:nom⟩ ⟨v3:izčezati⟩"
+                            "⟨n:стрѣла:nom⟩ ⟨v3:прѣити⟩"
                         } else {
-                            "⟨n:strěla:nom⟩ ⟨v3:izčezati⟩ v ⟨n:oblåk:loc⟩ ⟨n:dym:gen⟩"
+                            "⟨n:стрѣла:nom⟩ ⟨v3:прѣити⟩ въ ⟨n:облакъ:loc⟩ ⟨n:дꙑмъ:gen⟩"
                         });
                         self.player.inventory[index].charges -= 1;
                         self.knowledge.sticks[which as usize] = true;
@@ -3164,19 +3203,19 @@ impl Game {
                         self.monsters[i].awake,
                     );
                     self.monsters[i].hp -= outcome.damage;
-                    let target_name = self.monster_message_name(i, Case::Acc);
-                    self.message(format!("⟨v2:udarjati⟩ {target_name}"));
+                    let target_name = self.monster_message_name(i, Case::Accusative);
+                    self.message(format!("⟨v2:напасти⟩ {target_name}"));
                     if outcome.hit && self.player.conditions.can_confuse_monster {
                         self.player.conditions.can_confuse_monster = false;
                         self.monsters[i].flags |= monster::CONFUSED;
-                        let color = self.pick_color("črveny");
+                        let color = self.pick_color("чрьвл҄енъ");
                         self.message(format!(
-                            "⟨a:tvoj:rųka:nom:pl⟩ ⟨n:rųka:nom:pl⟩ ⟨v3p:prěstavati⟩ světiti sę {}",
+                            "⟨a:твои:рѫка:nom:pl⟩ ⟨n:рѫка:nom:pl⟩ ⟨v3p:оставити⟩ свѣтити сѧ {}",
                             crate::lang::color_adv(color)
                         ));
                         if !self.player.conditions.blind {
-                            let confused_name = self.monster_message_name(i, Case::Nom);
-                            self.message(format!("{confused_name} ⟨v3:izględati⟩ ⟨pp:smųtiti:n⟩"));
+                            let confused_name = self.monster_message_name(i, Case::Nominative);
+                            self.message(format!("{confused_name} ⟨v3:оузьрѣти⟩ ⟨pp:съмѧсти:n⟩"));
                         }
                     }
                     if self.monsters[i].hp <= 0 {
@@ -3184,9 +3223,9 @@ impl Game {
                     }
                 } else {
                     self.message(if self.options.terse {
-                        "⟨n:strěla:nom⟩ ⟨v3:izčezati⟩"
+                        "⟨n:стрѣла:nom⟩ ⟨v3:прѣити⟩"
                     } else {
-                        "⟨n:strěla:nom⟩ ⟨v3:izčezati⟩ v ⟨n:oblåk:loc⟩ ⟨n:dym:gen⟩"
+                        "⟨n:стрѣла:nom⟩ ⟨v3:прѣити⟩ въ ⟨n:облакъ:loc⟩ ⟨n:дꙑмъ:gen⟩"
                     })
                 }
             }
@@ -3304,9 +3343,9 @@ impl Game {
         source_kind: Option<u8>,
     ) {
         let name = match which {
-            2 => "mȯlnja",
-            3 => "plåmenj",
-            4 => "led",
+            2 => "блискъ",
+            3 => "пламꙑ",
+            4 => "мразъ",
             _ => unreachable!(),
         };
         let (mut dx, mut dy) = direction.delta();
@@ -3328,7 +3367,7 @@ impl Game {
                 changed = false;
                 dx = -dx;
                 dy = -dy;
-                self.message(format!("{name} ⟨v3:odskočiti⟩"));
+                self.message(format!("{name} ⟨v3:ѿпасти⟩"));
                 continue;
             }
             travelled += 1;
@@ -3340,13 +3379,13 @@ impl Game {
                 if !self.monster_saves(index, 3) {
                     if self.monsters[index].kind == 3 && which == 3 {
                         self.message(if self.options.terse {
-                            "⟨n:plåmenj:nom⟩ ⟨v3:odskočiti⟩"
+                            "⟨n:пламꙑ:nom⟩ ⟨v3:ѿпасти⟩"
                         } else {
-                            "⟨n:plåmenj:nom⟩ ⟨v3:odskočiti⟩ od ⟨n:drakon:gen⟩"
+                            "⟨n:пламꙑ:nom⟩ ⟨v3:ѿпасти⟩ отъ ⟨n:змии:gen⟩"
                         });
                     } else {
                         self.runto_monster(index);
-                        let target = self.monster_message_name(index, Case::Acc);
+                        let target = self.monster_message_name(index, Case::Accusative);
                         let outcome = combat::resolve_outcome(
                             &mut self.rng,
                             Attack {
@@ -3361,7 +3400,7 @@ impl Game {
                         );
                         debug_assert!(outcome.hit);
                         self.monsters[index].hp -= outcome.damage;
-                        self.message(format!("{name} ⟨v3:udarjati⟩ {target}"));
+                        self.message(format!("{name} ⟨v3:напасти⟩ {target}"));
                         if self.monsters[index].hp <= 0 {
                             self.kill_monster(index);
                         }
@@ -3371,11 +3410,11 @@ impl Game {
                 if source_kind.is_none() {
                     self.runto_monster(index);
                 }
-                let target = self.monster_message_name(index, Case::Gen);
+                let target = self.monster_message_name(index, Case::Genitive);
                 self.message(if self.options.terse {
-                    format!("{name} ⟨v3:hybiti⟩")
+                    format!("{name} ⟨v3:ити⟩")
                 } else {
-                    format!("{name} ⟨v3:letěti⟩ mimo {target}")
+                    format!("{name} ⟨v3:летѣти⟩ мимо {target}")
                 });
             } else if hit_player && pos == self.player.pos {
                 hit_player = false;
@@ -3387,14 +3426,14 @@ impl Game {
                         if let Some(kind) = source_kind {
                             self.die(Self::monster_killer(kind));
                         } else {
-                            self.die("⟨a:čarovny:strěla:gen⟩ ⟨n:strěla:gen⟩");
+                            self.die("⟨a:страньнъ:стрѣла:gen⟩ ⟨n:стрѣла:gen⟩");
                         }
                         break;
                     }
-                    self.message(format!("{name} ⟨v3:udarjati⟩ ⟨ty:acc⟩"));
+                    self.message(format!("{name} ⟨v3:напасти⟩ ⟨ты:acc⟩"));
                     break;
                 }
-                self.message(format!("{name} ⟨v3:letěti⟩ mimo ⟨ty:gen:f⟩"));
+                self.message(format!("{name} ⟨v3:летѣти⟩ мимо ⟨ты:gen:f⟩"));
             }
         }
     }
@@ -3425,7 +3464,7 @@ impl Game {
             })
             .collect();
         if targets.is_empty() {
-            self.message("⟨n:koža:nom⟩ ⟨ty:acc⟩ ⟨v3:mråviti⟩");
+            self.message("⟨n:кожа:nom⟩ ⟨ты:acc⟩ ⟨v3:трѧсти⟩");
             return;
         }
         let damage = self.player.stats.hp - self.player.stats.hp / 2;
@@ -3464,9 +3503,9 @@ impl Game {
         let p = self.player.pos.offset(dx, dy);
         let Some(index) = self.monsters.iter().position(|m| m.pos == p) else {
             self.message(if self.options.terse {
-                "tam ne jest ⟨n:čudovišče:gen⟩"
+                "тоу не ѥстъ ⟨n:бѣсъ:gen⟩"
             } else {
-                "ne ⟨v2:viděti⟩ tam ⟨n:čudovišče:acc⟩"
+                "не ⟨v2:оузьрѣти⟩ тоу ⟨n:бѣсъ:acc⟩"
             });
             return CommandResult::FREE;
         };
@@ -3479,9 +3518,9 @@ impl Game {
         }
         if !self.can_see_monster(&self.monsters[index]) && !self.player.conditions.detect_monsters {
             self.message(if self.options.terse {
-                "tam ne jest ⟨n:čudovišče:gen⟩"
+                "тоу не ѥстъ ⟨n:бѣсъ:gen⟩"
             } else {
-                "ne ⟨v2:viděti⟩ tam ⟨n:čudovišče:acc⟩"
+                "не ⟨v2:оузьрѣти⟩ тоу ⟨n:бѣсъ:acc⟩"
             });
             return CommandResult::FREE;
         }
@@ -3514,9 +3553,9 @@ impl Game {
         let p = self.player.pos.offset(dx, dy);
         let Some(cell) = self.dungeon.map.get_mut(p) else {
             self.message(if self.options.terse {
-                "tam ne jest ⟨n:pasť:gen⟩"
+                "тоу не ѥстъ ⟨n:сѣть:gen⟩"
             } else {
-                "ne ⟨v2:nahoditi⟩ tam ⟨n:pasť:acc⟩"
+                "не ⟨v2:оузьрѣти⟩ тоу ⟨n:сѣть:acc⟩"
             });
             return CommandResult::FREE;
         };
@@ -3526,8 +3565,8 @@ impl Game {
             let shown = if self.player.conditions.hallucinating {
                 crate::lang::phrase(
                     &crate::lang::TRAP_LEX[self.rng.rnd(8) as usize],
-                    Case::Nom,
-                    interslavic::Number::Singular,
+                    Case::Nominative,
+                    old_church_slavonic::Number::Singular,
                 )
             } else {
                 trap_name(trap)
@@ -3535,13 +3574,13 @@ impl Game {
             self.message(if self.options.terse {
                 shown.to_string()
             } else {
-                format!("⟨v2:nahoditi:U⟩: {shown}")
+                format!("⟨v2:оузьрѣти:U⟩: {shown}")
             })
         } else {
             self.message(if self.options.terse {
-                "tam ne jest ⟨n:pasť:gen⟩"
+                "тоу не ѥстъ ⟨n:сѣть:gen⟩"
             } else {
-                "ne ⟨v2:nahoditi⟩ tam ⟨n:pasť:acc⟩"
+                "не ⟨v2:оузьрѣти⟩ тоу ⟨n:сѣть:acc⟩"
             })
         }
         CommandResult::FREE
@@ -3551,7 +3590,7 @@ impl Game {
     fn move_player_inner(&mut self, d: Direction, pickup: bool) -> (CommandResult, bool, bool) {
         if self.player.conditions.held_turns > 0 {
             self.player.conditions.held_turns -= 1;
-            self.message("ješče ne ⟨v2:mogti⟩ izlězti iz ⟨a:medvěďji:pasť:gen⟩ ⟨n:pasť:gen⟩");
+            self.message("еще не ⟨v2:достоꙗти⟩ вꙑити из ⟨a:лютъ:сѣть:gen⟩ ⟨n:сѣть:gen⟩");
             return (CommandResult::TURN, false, false);
         }
         let confused_move = self.player.conditions.confused && self.rng.rnd(5) != 0;
@@ -3587,7 +3626,7 @@ impl Game {
                 .find(|monster| monster.pos == to)
                 .is_none_or(|monster| monster.id != holder)
         {
-            self.message("něčto ⟨ty:acc⟩ ⟨v3:dŕžati⟩");
+            self.message("чьто ⟨ты:acc⟩ ⟨v3:подъѩти⟩");
             return (CommandResult::TURN, false, false);
         }
         if dx != 0 && dy != 0 {
@@ -3643,11 +3682,11 @@ impl Game {
                 && let Some(item) = self.floor_items.iter().find(|item| item.pos == Some(to))
             {
                 self.message(if self.options.terse {
-                    format!("tu: {}", self.inventory_name(item, true))
+                    format!("тоу: {}", self.inventory_name(item, true))
                 } else {
                     format!(
-                        "⟨v2:stųpati⟩ na {}",
-                        self.inventory_name_case(item, true, Case::Acc)
+                        "⟨v2:ити⟩ на {}",
+                        self.inventory_name_case(item, true, Case::Accusative)
                     )
                 });
             }
@@ -3859,7 +3898,7 @@ impl Game {
                 self.depth += 1;
                 self.max_depth = self.max_depth.max(self.depth);
                 self.new_level();
-                self.message("⟨v2:padati⟩ v ⟨n:pasť:acc⟩!")
+                self.message("⟨v2:ѿпасти⟩ въ ⟨n:сѣть:acc⟩!")
             }
             Trap::Arrow => {
                 if combat::swing(
@@ -3871,11 +3910,11 @@ impl Game {
                     let damage = self.rng.roll(1, 6);
                     self.damage_player(damage);
                     if self.player.stats.hp <= 0 {
-                        self.die("⟨n:strěla:gen⟩");
-                        self.message("⟨n:strěla:nom⟩ ⟨ty:acc⟩ ⟨lp:ubiti:f⟩");
+                        self.die("⟨n:стрѣла:gen⟩");
+                        self.message("⟨n:стрѣла:nom⟩ ⟨ты:acc⟩ ⟨lp:оубити:f⟩");
                         return;
                     }
-                    self.message("o ne! ⟨n:strěla:nom:U⟩ ⟨ty:acc⟩ ⟨lp:raniti:f⟩")
+                    self.message("о не! ⟨n:стрѣла:nom:U⟩ ⟨ты:acc⟩ ⟨lp:напасти:f⟩")
                 } else {
                     // `init_weapon(ARROW)` randomizes the normal missile stack
                     // before `be_trapped` overwrites its count with one.
@@ -3905,17 +3944,17 @@ impl Game {
                         arrow.pos = Some(destination);
                         self.floor_items.push(arrow);
                     }
-                    self.message("⟨n:strěla:nom⟩ ⟨v3:letěti⟩ mimo ⟨ty:gen:f⟩")
+                    self.message("⟨n:стрѣла:nom⟩ ⟨v3:летѣти⟩ мимо ⟨ты:gen:f⟩")
                 }
             }
             Trap::SleepGas => {
                 self.player.conditions.asleep_turns += self.rng.spread(5) as u32;
                 self.player_is_running = false;
-                self.message("⟨a:divny:mgla:nom⟩ ⟨a:běly:mgla:nom⟩ ⟨n:mgla:nom⟩ ⟨v3:okrųžati⟩ ⟨ty:acc⟩ i ⟨v2:usnųti⟩")
+                self.message("⟨a:страньнъ:тьма:nom⟩ ⟨a:бѣлъ:тьма:nom⟩ ⟨n:тьма:nom⟩ ⟨v3:съплести⟩ ⟨ты:acc⟩ и ⟨v2:съпати⟩")
             }
             Trap::Bear => {
                 self.player.conditions.held_turns += self.rng.spread(3) as u32;
-                self.message("⟨a:medvěďji:pasť:nom⟩ ⟨n:pasť:nom⟩ ⟨ty:acc⟩ ⟨v3:loviti⟩")
+                self.message("⟨a:лютъ:сѣть:nom⟩ ⟨n:сѣть:nom⟩ ⟨ты:acc⟩ ⟨v3:ловити⟩")
             }
             Trap::Teleport => {
                 self.teleport_player();
@@ -3930,67 +3969,67 @@ impl Game {
                     let damage = self.rng.roll(1, 4);
                     self.damage_player(damage);
                     if self.player.stats.hp <= 0 {
-                        self.die("⟨n:drotik:gen⟩");
-                        self.message("⟨a:jadny:drotik:nom⟩ ⟨n:drotik:nom⟩ ⟨ty:acc⟩ ⟨lp:ubiti:m⟩");
+                        self.die("⟨n:дрьколь:gen⟩");
+                        self.message("⟨a:зълъ:дрьколь:nom⟩ ⟨n:дрьколь:nom⟩ ⟨ты:acc⟩ ⟨lp:оубити:m⟩");
                         return;
                     }
                     if !self.wears_ring(2) && !self.player_saves(0) {
                         self.player.stats.strength = (self.player.stats.strength - 1).max(3)
                     }
                     self.message(
-                        "⟨a:maly:drotik:nom⟩ ⟨n:drotik:nom⟩ ⟨v3:udarjati⟩ ⟨ty:acc⟩ v ⟨n:ramę:acc⟩",
+                        "⟨a:малъ:дрьколь:nom⟩ ⟨n:дрьколь:nom⟩ ⟨v3:напасти⟩ ⟨ты:acc⟩ въ ⟨n:рамо:acc⟩",
                     )
                 } else {
-                    self.message("⟨a:maly:drotik:nom⟩ ⟨n:drotik:nom⟩ ⟨v3:letěti⟩ mimo ⟨a:tvoj:uho:gen⟩ ⟨n:uho:gen⟩ i ⟨v3:izčezati⟩")
+                    self.message("⟨a:малъ:дрьколь:nom⟩ ⟨n:дрьколь:nom⟩ ⟨v3:летѣти⟩ мимо ⟨a:твои:оухо:gen⟩ ⟨n:оухо:gen⟩ и ⟨v3:прѣити⟩")
                 }
             }
             Trap::Rust => {
-                self.message("⟨n:struja:nom⟩ ⟨n:voda:gen⟩ ⟨v3:udarjati⟩ ⟨ty:acc⟩ v ⟨n:glåva:acc⟩");
+                self.message("⟨n:вода:nom⟩ ⟨n:вода:gen⟩ ⟨v3:напасти⟩ ⟨ты:acc⟩ въ ⟨n:глава:acc⟩");
                 self.rust_armor()
             }
             Trap::Mysterious => {
                 use crate::lang::{self, adj_for, lex};
-                use interslavic::{Animacy, Gender, Number};
+                use old_church_slavonic::{Animacy, Gender, Number};
                 let random_color =
                     |g: &mut GameRng| lang::COLOR_ADJ[g.rnd(lang::COLOR_ADJ.len() as u32) as usize];
                 let message = match self.rng.rnd(11) {
-                    0 => "naglo ⟨v2:byti⟩ v ⟨a:paraleľny:svět:loc⟩ ⟨n:svět:loc⟩".into(),
+                    0 => "абиѥ ⟨v2:бꙑти⟩ въ ⟨a:страньнъ:миръ:loc⟩ ⟨n:миръ:loc⟩".into(),
                     1 => {
                         let color = random_color(&mut self.rng);
-                        let svetlo = lex("světlo", Gender::Neuter, Animacy::Inanimate);
+                        let svetlo = lex("свѣтъ", Gender::Neuter, Animacy::Inanimate);
                         format!(
-                            "⟨n:světlo:nom⟩ tu naglo ⟨v3:izględati⟩ {}",
-                            adj_for(color, &svetlo, Case::Nom, Number::Singular)
+                            "⟨n:свѣтило:nom⟩ ту абиѥ ⟨v3:оузьрѣти⟩ {}",
+                            adj_for(color, &svetlo, Case::Nominative, Number::Singular)
                         )
                     }
-                    2 => "⟨v2:čuti⟩ ⟨n:ubod:acc⟩ v ⟨n:šija:loc⟩".into(),
-                    3 => "⟨a:pestry:linija:nom:pl⟩ ⟨n:linija:nom:pl⟩ ⟨v3p:tancevati⟩ okolo ⟨ty:gen:f⟩ i ⟨v3p:izčezati⟩".into(),
+                    2 => "⟨v2:оузьрѣти⟩ ⟨n:рана:acc⟩ въ ⟨n:шиꙗ:loc⟩".into(),
+                    3 => "⟨a:чрьвл҄енъ:чрьта:nom:pl⟩ ⟨n:чрьта:nom:pl⟩ ⟨v3p:трѧсти⟩ окрьстъ ⟨ты:gen:f⟩ и ⟨v3p:прѣити⟩".into(),
                     4 => {
                         let color = random_color(&mut self.rng);
-                        let svetlo = lex("světlo", Gender::Neuter, Animacy::Inanimate);
+                        let svetlo = lex("свѣтъ", Gender::Neuter, Animacy::Inanimate);
                         format!(
-                            "{} ⟨n:světlo:nom⟩ ⟨v3:světiti⟩ v ⟨a:tvoj:oko:acc:pl⟩ ⟨n:oko:acc:pl⟩",
-                            adj_for(color, &svetlo, Case::Nom, Number::Singular)
+                            "{} ⟨n:свѣтило:nom⟩ ⟨v3:цвисти⟩ въ ⟨a:твои:око:acc:pl⟩ ⟨n:око:acc:pl⟩",
+                            adj_for(color, &svetlo, Case::Nominative, Number::Singular)
                         )
                     }
-                    5 => "⟨n:strěla:nom⟩ ⟨v3:letěti⟩ mimo ⟨a:tvoj:uho:gen⟩ ⟨n:uho:gen⟩!".into(),
+                    5 => "⟨n:стрѣла:nom⟩ ⟨v3:летѣти⟩ мимо ⟨a:твои:оухо:gen⟩ ⟨n:оухо:gen⟩!".into(),
                     6 => {
                         let color = random_color(&mut self.rng);
-                        let iskra = lex("iskra", Gender::Feminine, Animacy::Inanimate);
+                        let iskra = lex("огнь", Gender::Masculine, Animacy::Inanimate);
                         format!(
-                            "{} ⟨n:iskra:nom:pl⟩ ⟨v3p:tancevati⟩ po ⟨a:tvoj:brȯnja:loc⟩ ⟨n:brȯnja:loc⟩",
-                            adj_for(color, &iskra, Case::Nom, Number::Plural)
+                            "{} ⟨n:огнь:nom:pl⟩ ⟨v3p:трѧсти⟩ по ⟨a:твои:одежда:loc⟩ ⟨n:одежда:loc⟩",
+                            adj_for(color, &iskra, Case::Nominative, Number::Plural)
                         )
                     }
-                    7 => "naglo ⟨v2:čuti⟩ ⟨a:veliky:žęđa:acc⟩ ⟨n:žęđa:acc⟩".into(),
-                    8 => "čas naglo ⟨v3:běgti⟩ ⟨cav:bystry⟩".into(),
-                    9 => "čas sejčas ⟨v3:běgti⟩ pomalo".into(),
+                    7 => "абиѥ ⟨v2:оузьрѣти⟩ ⟨a:великъ:гладъ:acc⟩ ⟨n:гладъ:acc⟩".into(),
+                    8 => "⟨n:врѣмѧ:nom⟩ абиѥ ⟨v3:ити⟩ ⟨cav:бꙑстръ⟩".into(),
+                    9 => "⟨n:врѣмѧ:nom⟩ нꙑнѣ ⟨v3:ити⟩ не ⟨cav:бꙑстръ⟩".into(),
                     _ => {
                         let color = random_color(&mut self.rng);
-                        let torba = lex("torba", Gender::Feminine, Animacy::Inanimate);
+                        let torba = lex("мѣхъ", Gender::Masculine, Animacy::Inanimate);
                         format!(
-                            "⟨a:tvoj:torba:nom⟩ ⟨n:torba:nom⟩ ⟨v3h:stajati:staje⟩ sę {}!",
-                            adj_for(color, &torba, Case::Nom, Number::Singular)
+                            "⟨a:твои:мѣхъ:nom⟩ ⟨n:мѣхъ:nom⟩ ⟨v3:стоꙗти⟩ сѧ {}!",
+                            adj_for(color, &torba, Case::Nominative, Number::Singular)
                         )
                     }
                 };
@@ -3998,7 +4037,7 @@ impl Game {
             }
         }
         if self.player.stats.hp <= 0 {
-            self.die("⟨n:pasť:gen⟩");
+            self.die("⟨n:сѣть:gen⟩");
         }
     }
     fn passable(&self, p: Pos) -> bool {
@@ -4034,20 +4073,20 @@ impl Game {
             .position(|i| i.pos == Some(self.player.pos))
         else {
             self.message(if self.options.terse {
-                "tu ⟨ničto:gen⟩ ne jest"
+                "ту ⟨ничьтоже:gen⟩ не ѥстъ"
             } else {
-                "tu ne jest ⟨ničto:gen⟩, čto ⟨v2:mogti⟩ vzęti"
+                "ту не ѥстъ ⟨ничьтоже:gen⟩, чьто ⟨v2:достоꙗти⟩ възѧти"
             });
             return CommandResult::TURN;
         };
         if self.player.conditions.levitating {
-            self.message("ne ⟨v2:mogti⟩.  ⟨v2:letěti:U⟩ nad ⟨n:zemja:ins⟩!");
+            self.message("не ⟨v2:достоꙗти⟩.  ⟨v2:летѣти:U⟩ над ⟨n:землꙗ:ins⟩!");
             return CommandResult::TURN;
         }
         let mut item = self.floor_items.remove(index);
         if item.kind == ItemKind::Scroll && item.which == 10 && item.dropped_once {
             self.redirect_monsters_from(self.player.pos);
-            self.message("svitȯk ⟨v3:råzpadati⟩ sę v pråh, kȯgda ⟨v2:brati⟩ ⟨on:acc:f⟩");
+            self.message("писмѧ ⟨v3:ѿпасти⟩ сѧ въ ⟨n:прахъ:acc⟩, ѥгда ⟨v2:възѧти⟩ ⟨онъ:acc:f⟩");
             return CommandResult::TURN;
         }
         if item.kind == ItemKind::Gold {
@@ -4069,13 +4108,13 @@ impl Game {
                 format!(
                     "{} {}",
                     item.gold_value,
-                    crate::lang::counted_in(item.gold_value as u64, &coins, Case::Nom)
+                    crate::lang::counted_in(item.gold_value as u64, &coins, Case::Nominative)
                 )
             } else {
                 format!(
-                    "⟨v2:nahoditi⟩ {} {}",
+                    "⟨v2:оузьрѣти⟩ {} {}",
                     item.gold_value,
-                    crate::lang::counted_in(item.gold_value as u64, &coins, Case::Acc)
+                    crate::lang::counted_in(item.gold_value as u64, &coins, Case::Accusative)
                 )
             });
             return CommandResult::TURN;
@@ -4094,16 +4133,16 @@ impl Game {
         if self.pack_count().saturating_add(item_weight) > MAX_PACK {
             let name = self.inventory_name(&item, true);
             self.message(if self.options.terse {
-                "ne jest ⟨n:město:gen⟩"
+                "не ѥстъ ⟨n:мѣсто:gen⟩"
             } else {
-                "v ⟨a:tvoj:torba:loc⟩ ⟨n:torba:loc⟩ ne jest ⟨n:město:gen⟩"
+                "въ ⟨a:твои:мѣхъ:loc⟩ ⟨n:мѣхъ:loc⟩ не ѥстъ ⟨n:мѣсто:gen⟩"
             });
             self.message(if self.options.terse {
-                format!("tu: {name}")
+                format!("тоу: {name}")
             } else {
                 format!(
-                    "⟨v2:stųpati⟩ na {}",
-                    self.inventory_name_case(&item, true, Case::Acc)
+                    "⟨v2:ити⟩ на {}",
+                    self.inventory_name_case(&item, true, Case::Accusative)
                 )
             });
             self.floor_items.push(item);
@@ -4121,12 +4160,12 @@ impl Game {
         {
             self.player.inventory[existing_index].count += item.count;
             let existing = &self.player.inventory[existing_index];
-            let name = self.inventory_name_case(existing, !self.options.terse, Case::Acc);
+            let name = self.inventory_name_case(existing, !self.options.terse, Case::Accusative);
             let letter = existing.pack_letter.unwrap_or('?');
             self.message(if self.options.terse {
                 format!("{name} ({letter})")
             } else {
-                format!("⟨v2:podbirati⟩ {name} ({letter})")
+                format!("⟨v2:възѧти⟩ {name} ({letter})")
             });
             return CommandResult::TURN;
         }
@@ -4138,13 +4177,13 @@ impl Game {
             .iter()
             .rposition(|existing| existing.kind == item.kind)
             .map_or(self.player.inventory.len(), |index| index + 1);
-        let name = self.inventory_name_case(&item, !self.options.terse, Case::Acc);
+        let name = self.inventory_name_case(&item, !self.options.terse, Case::Accusative);
         let letter = item.pack_letter.unwrap_or('?');
         self.player.inventory.insert(insert_at, item);
         self.message(if self.options.terse {
             format!("{name} ({letter})")
         } else {
-            format!("⟨v2:podbirati⟩ {name} ({letter})")
+            format!("⟨v2:възѧти⟩ {name} ({letter})")
         });
         CommandResult::TURN
     }
@@ -4215,11 +4254,19 @@ impl Game {
                         &crate::lang::TRAP_LEX[trap_index(cell.trap.unwrap())]
                     };
                     self.message(if self.options.terse {
-                        crate::lang::phrase(trap_lex, Case::Nom, interslavic::Number::Singular)
+                        crate::lang::phrase(
+                            trap_lex,
+                            Case::Nominative,
+                            old_church_slavonic::Number::Singular,
+                        )
                     } else {
                         format!(
-                            "⟨v2:nahoditi⟩ {}",
-                            crate::lang::phrase(trap_lex, Case::Acc, interslavic::Number::Singular)
+                            "⟨v2:оузьрѣти⟩ {}",
+                            crate::lang::phrase(
+                                trap_lex,
+                                Case::Accusative,
+                                old_church_slavonic::Number::Singular
+                            )
                         )
                     });
                 }
@@ -4228,11 +4275,11 @@ impl Game {
     }
     fn descend(&mut self) -> CommandResult {
         if self.player.conditions.levitating {
-            self.message("ne ⟨v2:mogti⟩.  ⟨v2:letěti:U⟩ nad ⟨n:zemja:ins⟩!");
+            self.message("не ⟨v2:достоꙗти⟩.  ⟨v2:летѣти:U⟩ над ⟨n:землꙗ:ins⟩!");
             return CommandResult::FREE;
         }
         if self.player.pos != self.dungeon.stairs {
-            self.message("ne ⟨v2:viděti⟩ ⟨n:pųť:acc⟩ dolu");
+            self.message("не ⟨v2:оузьрѣти⟩ ⟨n:пѫть:acc⟩ мѣсто");
             return CommandResult::FREE;
         }
         self.depth += 1;
@@ -4242,15 +4289,15 @@ impl Game {
     }
     fn ascend(&mut self) -> CommandResult {
         if self.player.conditions.levitating {
-            self.message("ne ⟨v2:mogti⟩.  ⟨v2:letěti:U⟩ nad ⟨n:zemja:ins⟩!");
+            self.message("не ⟨v2:достоꙗти⟩.  ⟨v2:летѣти:U⟩ над ⟨n:землꙗ:ins⟩!");
             return CommandResult::FREE;
         }
         if self.player.pos != self.dungeon.stairs {
-            self.message("ne ⟨v2:viděti⟩ ⟨n:pųť:acc⟩ gorě");
+            self.message("не ⟨v2:оузьрѣти⟩ ⟨n:пѫть:acc⟩ мѣсто");
             return CommandResult::FREE;
         }
         if !self.has_amulet {
-            self.message("⟨a:tvoj:pųť:nom⟩ ⟨n:pųť:nom⟩ jest ⟨adv:čarovny⟩ ⟨pp:zablokovati:m⟩");
+            self.message("⟨a:твои:пѫть:nom⟩ ⟨n:пѫть:nom⟩ ѥстъ ⟨adv:страньнъ⟩ ⟨pp:благословити:m⟩");
             return CommandResult::FREE;
         }
         if self.depth == 1 {
@@ -4260,7 +4307,7 @@ impl Game {
         }
         self.depth -= 1;
         self.new_level();
-        self.message("⟨v2:čuti⟩ ⟨a:siľny:bolj:acc⟩ ⟨n:bolj:acc⟩ v ⟨n:želųdȯk:loc⟩");
+        self.message("⟨v2:оузьрѣти⟩ ⟨a:крѣпъкъ:рана:acc⟩ ⟨n:рана:acc⟩ въ ⟨n:тѣло:loc⟩");
         CommandResult::FREE
     }
     fn new_level(&mut self) {
@@ -4416,9 +4463,9 @@ impl Game {
         self.runto_monster(index);
         if self.reveal_xeroc(index) {
             self.message(if self.player.conditions.hallucinating {
-                "strašno!  To jest ⟨a:zly:stvorjeńje:nom⟩ ⟨n:stvorjeńje:nom⟩!"
+                "⟨n:боꙗзнь:nom:U⟩!  То ѥстъ ⟨a:зълъ:дѣло:nom⟩ ⟨n:дѣло:nom⟩!"
             } else {
-                "⟨vim:počekati⟩!  To jest kserok!"
+                "⟨vim:стоꙗти⟩!  То ѥстъ ⟨n:хꙑщьникъ:nom⟩!"
             });
             return;
         }
@@ -4474,7 +4521,7 @@ impl Game {
         );
         if !outcome.hit {
             if !suppress_messages {
-                let defender = self.monster_message_name(index, Case::Gen);
+                let defender = self.monster_message_name(index, Case::Genitive);
                 let message = self.attack_miss_message(None, Some(&defender));
                 self.message(message);
             }
@@ -4484,16 +4531,16 @@ impl Game {
         if self.player.conditions.can_confuse_monster {
             self.player.conditions.can_confuse_monster = false;
             self.monsters[index].flags |= monster::CONFUSED;
-            let color = self.pick_color("črveny");
+            let color = self.pick_color("чрьвл҄енъ");
             self.message(format!(
-                "⟨a:tvoj:rųka:nom:pl⟩ ⟨n:rųka:nom:pl⟩ ⟨v3p:prěstavati⟩ světiti sę {}",
+                "⟨a:твои:рѫка:nom:pl⟩ ⟨n:рѫка:nom:pl⟩ ⟨v3p:оставити⟩ свѣтити сѧ {}",
                 crate::lang::color_adv(color)
             ));
         }
         if self.monsters[index].hp <= 0 {
             self.kill_monster(index);
         } else if !suppress_messages {
-            let defender = self.monster_message_name(index, Case::Acc);
+            let defender = self.monster_message_name(index, Case::Accusative);
             let message = self.attack_hit_message(None, Some(&defender));
             self.message(message);
         }
@@ -4501,8 +4548,13 @@ impl Game {
 
     fn monster_message_name(&mut self, index: usize, case: Case) -> String {
         if !self.can_see_monster(&self.monsters[index]) && !self.player.conditions.detect_monsters {
-            // "ono"/"něčto" are invariant across cases.
-            return if self.options.terse { "ono" } else { "něčto" }.into();
+            // The OCS indefinite placeholders are invariant across cases.
+            return if self.options.terse {
+                "оно"
+            } else {
+                "чьто"
+            }
+            .into();
         }
         let kind = if self.player.conditions.hallucinating {
             let glyph = self.glyph_at(self.monsters[index].pos);
@@ -4517,7 +4569,7 @@ impl Game {
         crate::lang::phrase(
             &crate::lang::MONSTER_LEX[kind as usize],
             case,
-            interslavic::Number::Singular,
+            old_church_slavonic::Number::Singular,
         )
     }
 
@@ -4545,32 +4597,32 @@ impl Game {
         true
     }
 
-    /// `attacker`: Nom-case name (None = the player, addressed as "ty").
-    /// `defender`: Acc-case name (None = the player, "tebe").
+    /// `attacker`: nominative name (None = the player, addressed directly).
+    /// `defender`: accusative name (None = the player, addressed directly).
     fn attack_hit_message(&mut self, attacker: Option<&str>, defender: Option<&str>) -> String {
         if self.options.terse {
             return crate::lang::speak(&match attacker {
-                Some(subject) => format!("{} ⟨v3:udarjati⟩", uppercase_first(subject)),
-                None => "⟨v2:udarjati⟩".to_string(),
+                Some(subject) => format!("{} ⟨v3:напасти⟩", uppercase_first(subject)),
+                None => "⟨v2:напасти⟩".to_string(),
             });
         }
-        let target = defender.unwrap_or("tebe");
+        let target = defender.unwrap_or("тебе");
         match attacker {
             None => {
                 const PLAYER: [&str; 4] = [
-                    "odlično ⟨v2:udarjati⟩",
-                    "⟨v2:udarjati⟩",
-                    "⟨v2:raniti⟩",
-                    "⟨v2:mahati⟩ i ⟨v2:udarjati⟩",
+                    "⟨v2:напасти⟩ ⟨adv:добръ⟩",
+                    "⟨v2:напасти⟩",
+                    "⟨v2:напасти⟩",
+                    "⟨v2:напасти⟩ и ⟨v2:напасти⟩",
                 ];
                 crate::lang::speak(&format!("{} {target}", PLAYER[self.rng.rnd(4) as usize]))
             }
             Some(subject) => {
                 const MONSTER: [&str; 4] = [
-                    "odlično ⟨v3:udarjati⟩",
-                    "⟨v3:udarjati⟩",
-                    "⟨v3:raniti⟩",
-                    "⟨v3:mahati⟩ i ⟨v3:udarjati⟩",
+                    "⟨v3:напасти⟩ ⟨adv:добръ⟩",
+                    "⟨v3:напасти⟩",
+                    "⟨v3:напасти⟩",
+                    "⟨v3:напасти⟩ и ⟨v3:напасти⟩",
                 ];
                 crate::lang::speak(&format!(
                     "{} {} {target}",
@@ -4583,32 +4635,32 @@ impl Game {
 
     /// Nom attacker / GENITIVE defender (miss phrasings are built on
     /// `mimo` + Gen and negation + Gen: the dictionary marks `hybiti`
-    /// intransitive — verb_info, interslavic 0.12.0 — so the old
+    /// intransitive, so the old
     /// accusative object was ungrammatical).
     fn attack_miss_message(&mut self, attacker: Option<&str>, defender: Option<&str>) -> String {
         if self.options.terse {
             return crate::lang::speak(&match attacker {
-                Some(subject) => format!("{} ⟨v3:hybiti⟩", uppercase_first(subject)),
-                None => "⟨v2:hybiti⟩".to_string(),
+                Some(subject) => format!("{} ⟨v3:ити⟩", uppercase_first(subject)),
+                None => "⟨v2:ити⟩".to_string(),
             });
         }
-        let target = defender.unwrap_or("tebe");
+        let target = defender.unwrap_or("тебе");
         match attacker {
             None => {
                 const PLAYER: [&str; 4] = [
-                    "⟨v2:udarjati⟩ mimo",
-                    "⟨v2:mahati⟩ i ⟨v2:udarjati⟩ mimo",
-                    "jedva ⟨v2:udarjati⟩ mimo",
-                    "ne ⟨v2:udarjati⟩",
+                    "⟨v2:напасти⟩ мимо",
+                    "⟨v2:напасти⟩ и ⟨v2:напасти⟩ мимо",
+                    "⟨v2:напасти⟩ мимо",
+                    "не ⟨v2:напасти⟩",
                 ];
                 crate::lang::speak(&format!("{} {target}", PLAYER[self.rng.rnd(4) as usize]))
             }
             Some(subject) => {
                 const MONSTER: [&str; 4] = [
-                    "⟨v3:udarjati⟩ mimo",
-                    "⟨v3:mahati⟩ i ⟨v3:udarjati⟩ mimo",
-                    "jedva ⟨v3:udarjati⟩ mimo",
-                    "ne ⟨v3:udarjati⟩",
+                    "⟨v3:напасти⟩ мимо",
+                    "⟨v3:напасти⟩ и ⟨v3:напасти⟩ мимо",
+                    "⟨v3:напасти⟩ мимо",
+                    "не ⟨v3:напасти⟩",
                 ];
                 crate::lang::speak(&format!(
                     "{} {} {target}",
@@ -4620,14 +4672,14 @@ impl Game {
     }
 
     fn kill_monster(&mut self, index: usize) {
-        let defeated = self.monster_message_name(index, Case::Acc);
+        let defeated = self.monster_message_name(index, Case::Accusative);
         let monster = self.monsters.remove(index);
         if monster.kind == 5 {
             self.flytrap_holder = None;
             self.flytrap_hits = 0;
         }
         self.player.stats.experience += u64::from(monster.experience);
-        self.message(format!("⟨v2:ubivati⟩ {defeated}"));
+        self.message(format!("⟨v2:побѣдити⟩ {defeated}"));
         self.drop_monster_inventory(monster);
         self.check_experience();
     }
@@ -4664,7 +4716,7 @@ impl Game {
             let gain = self.rng.roll((new_level - old_level) as u32, 10);
             self.player.stats.max_hp += gain;
             self.player.stats.hp += gain;
-            self.message(format!("⟨v2:dostigati⟩ ⟨n:stųpenj:gen⟩ {new_level}"));
+            self.message(format!("⟨v2:доити⟩ ⟨n:чинъ:gen⟩ {new_level}"));
         }
     }
 
@@ -4817,11 +4869,11 @@ impl Game {
                     self.player.conditions.confused = true;
                     let duration = self.rng.spread(20);
                     self.scheduler.add_or_lengthen(Effect::Confusion, duration);
-                    let name = self.monster_message_name(index, Case::Gen);
-                    self.message(if name == "ono" || name == "něčto" {
-                        "⟨on:gen:f⟩ ⟨n:poględ:nom⟩ ⟨ty:acc⟩ ⟨lp:smųtiti:m⟩".into()
+                    let name = self.monster_message_name(index, Case::Genitive);
+                    self.message(if name == "оно" || name == "чьто" {
+                        "⟨онъ:gen:f⟩ ⟨n:образъ:nom⟩ ⟨ты:acc⟩ ⟨lp:съмѧсти:m⟩".into()
                     } else {
-                        format!("⟨n:poględ:nom⟩ {name} ⟨ty:acc⟩ ⟨lp:smųtiti:m⟩")
+                        format!("⟨n:образъ:nom⟩ {name} ⟨ты:acc⟩ ⟨lp:съмѧсти:m⟩")
                     });
                 }
             }
@@ -5129,7 +5181,7 @@ impl Game {
         let kind = self.monsters[index].kind;
         let monster_id = self.monsters[index].id;
         self.reveal_xeroc(index);
-        let attacker_name = self.monster_message_name(index, Case::Nom);
+        let attacker_name = self.monster_message_name(index, Case::Nominative);
         if self.fight_target.is_some_and(|target| target != monster_id) {
             self.fight_target = None;
             self.fight_kamikaze = false;
@@ -5223,37 +5275,37 @@ impl Game {
                 self.player.conditions.asleep_turns += self.rng.rnd(2) + 2;
                 if !was_awake {
                     self.message(if self.options.terse {
-                        "ne ⟨v2:mogti⟩ dvigati sę".into()
+                        "не ⟨v2:достоꙗти⟩ ити сѧ".into()
                     } else {
-                        format!("{attacker_name} ⟨ty:acc⟩ ⟨v3:zamražati⟩")
+                        format!("{attacker_name} ⟨ты:acc⟩ ⟨v3:напасти⟩")
                     });
                 }
                 if self.player.conditions.asleep_turns > 50 {
-                    self.die("⟨n:hlåd:gen⟩");
+                    self.die("⟨n:мразъ:gen⟩");
                 }
             }
             17 if !self.player_saves(0) => {
                 if self.wears_ring(2) {
                     if self.fight_target.is_none() {
                         self.message(if self.options.terse {
-                            "⟨n:ukųs:nom⟩ ne ⟨v3:škoditi⟩ ⟨ty:dat⟩"
+                            "⟨n:чоувьство:nom⟩ не ⟨v3:напасти⟩ ⟨ты:dat⟩"
                         } else {
-                            "⟨n:ukųs:nom⟩ na moment ⟨ty:acc⟩ ⟨v3:oslabjati⟩"
+                            "⟨n:чоувьство:nom⟩ на ⟨n:часъ:acc⟩ ⟨ты:acc⟩ ⟨v3:болѣти⟩"
                         });
                     }
                 } else {
                     self.player.stats.strength = (self.player.stats.strength - 1).max(3);
                     self.message(if self.options.terse {
-                        "⟨n:jad:nom⟩ ⟨ty:acc⟩ ⟨v3:oslabjati⟩"
+                        "⟨n:ꙗдъ:nom⟩ ⟨ты:acc⟩ ⟨v3:болѣти⟩"
                     } else {
-                        "⟨v2:čuti⟩ ⟨n:ukųs:acc⟩ v ⟨n:noga:loc⟩ i ⟨v2:čuti⟩ sę ⟨cav:slaby⟩"
+                        "⟨v2:оузьрѣти⟩ ⟨n:чоувьство:acc⟩ въ ⟨n:нога:loc⟩ и ⟨v2:оузьрѣти⟩ сѧ ⟨cav:слабъ⟩"
                     });
                 }
             }
             22 if self.rng.rnd(100) < 15 => self.drain_level(),
             21 if self.rng.rnd(100) < 30 => {
                 let loss = self.rng.roll(1, 3);
-                self.drain_max_hp(loss, "⟨n:vampir:gen⟩");
+                self.drain_max_hp(loss, "⟨n:мрьтвьць:gen⟩");
             }
             11 => {
                 let old_gold = self.player.gold;
@@ -5266,9 +5318,7 @@ impl Game {
                 self.player.gold = self.player.gold.saturating_sub(amount as i32);
                 self.monsters.remove(index);
                 if self.player.gold != old_gold {
-                    self.message(
-                        "⟨a:tvoj:torba:nom⟩ ⟨n:torba:nom⟩ ⟨v3h:stajati:staje⟩ sę ⟨cav:legky⟩",
-                    );
+                    self.message("⟨a:твои:мѣхъ:nom⟩ ⟨n:мѣхъ:nom⟩ ⟨v3:стоꙗти⟩ сѧ ⟨cav:льгъкъ⟩");
                 }
             }
             13 => self.nymph_steal(index),
@@ -5322,7 +5372,7 @@ impl Game {
         }
         if armor.protected || self.wears_ring(13) {
             if report_protection {
-                self.message("⟨n:rđa:nom⟩ naglo ⟨v3:izčezati⟩");
+                self.message("⟨n:прахъ:nom⟩ абиѥ ⟨v3:прѣити⟩");
             }
             return;
         }
@@ -5334,14 +5384,14 @@ impl Game {
             .expect("equipped armor remains in the pack");
         armor.armor_class = armor.armor_class.map(|value| value + 1);
         self.message(if self.options.terse {
-            "⟨a:tvoj:brȯnja:nom⟩ ⟨n:brȯnja:nom⟩ ⟨v3:slaběti⟩"
+            "⟨a:твои:одежда:nom⟩ ⟨n:одежда:nom⟩ ⟨v3:болѣти⟩"
         } else {
-            "⟨a:tvoj:brȯnja:nom⟩ ⟨n:brȯnja:nom⟩ sejčas ⟨v3:izględati⟩ ⟨cav:slaby⟩. O ne!"
+            "⟨a:твои:одежда:nom⟩ ⟨n:одежда:nom⟩ нꙑнѣ ⟨v3:оузьрѣти⟩ ⟨cav:слабъ⟩. О не!"
         });
     }
     fn drain_level(&mut self) {
         if self.player.stats.experience == 0 {
-            self.die("⟨n:prizrak:gen⟩");
+            self.die("⟨n:бѣсъ:gen⟩");
             return;
         }
         self.player.stats.level -= 1;
@@ -5352,7 +5402,7 @@ impl Game {
             crate::player::EXPERIENCE_LEVELS[self.player.stats.level as usize - 1] + 1
         };
         let loss = self.rng.roll(1, 10);
-        self.drain_max_hp(loss, "⟨n:prizrak:gen⟩");
+        self.drain_max_hp(loss, "⟨n:бѣсъ:gen⟩");
     }
     fn drain_max_hp(&mut self, loss: i32, cause: &str) {
         self.player.stats.max_hp -= loss;
@@ -5362,7 +5412,7 @@ impl Game {
             self.die(cause);
             return;
         }
-        self.message("naglo ⟨v2:čuti⟩ sę ⟨cav:slaby⟩");
+        self.message("абиѥ ⟨v2:оузьрѣти⟩ сѧ ⟨cav:слабъ⟩");
     }
     fn nymph_steal(&mut self, index: usize) {
         let mut choice = None;
@@ -5388,8 +5438,8 @@ impl Game {
             self.player.inventory.remove(choice);
         }
         self.monsters.remove(index);
-        let name = self.inventory_name_case(&stolen, true, Case::Acc);
-        self.message(format!("⟨ona:nom:f⟩ ⟨vpf3:ukrasti:f⟩ {name}!"));
+        let name = self.inventory_name_case(&stolen, true, Case::Accusative);
+        self.message(format!("⟨она:nom:f⟩ ⟨vpf3:оукрасти:f⟩ {name}!"));
     }
 
     fn digest(&mut self) {
@@ -5397,21 +5447,21 @@ impl Game {
             let old_food = self.player.food_left;
             self.player.food_left -= 1;
             if old_food < -850 {
-                self.die("⟨n:glåd:gen⟩");
-                self.message("⟨n:glåd:nom⟩ ⟨ty:acc⟩ ⟨lp:ubiti:m⟩");
+                self.die("⟨n:гладъ:gen⟩");
+                self.message("⟨n:гладъ:nom⟩ ⟨ты:acc⟩ ⟨lp:оубити:m⟩");
             } else if self.player.conditions.asleep_turns == 0 && self.rng.rnd(5) == 0 {
                 self.player.conditions.asleep_turns += self.rng.rnd(8) + 4;
                 self.hungry_state = 3;
                 self.message(if self.player.conditions.hallucinating {
                     if self.options.terse {
-                        "Panika!"
+                        "Страхъ!"
                     } else {
-                        "⟨n:glåd:nom⟩ ⟨v3:prěmagati⟩ ⟨ty:acc⟩.  Panika!"
+                        "⟨n:гладъ:nom⟩ ⟨v3:достоꙗти⟩ ⟨ты:acc⟩.  ⟨n:боꙗзнь:nom:U⟩!"
                     }
                 } else if self.options.terse {
-                    "⟨v2:omlěvati:U⟩"
+                    "⟨v2:болѣти:U⟩"
                 } else {
-                    "od ⟨n:nedostatȯk:gen⟩ ⟨n:jeda:gen⟩ ne ⟨v2:imati⟩ ⟨n:sila:gen:pl⟩.  ⟨v2:omlěvati:U⟩"
+                    "отъ ⟨n:немощь:gen⟩ ⟨n:пищꙗ:gen⟩ не ⟨v2:приѩти⟩ ⟨n:сила:gen:pl⟩.  ⟨v2:болѣти:U⟩"
                 });
             }
             return;
@@ -5443,18 +5493,18 @@ impl Game {
         if self.player.food_left < 150 && old_food >= 150 {
             self.hungry_state = 2;
             self.message(if self.player.conditions.hallucinating {
-                "od ⟨n:glåd:gen⟩ ne ⟨v2:mogti⟩ dobro dvigati sę"
+                "отъ ⟨n:гладъ:gen⟩ не ⟨v2:достоꙗти⟩ добро ити сѧ"
             } else {
-                "⟨v2:načinati⟩ čuti sę ⟨adv:slaby⟩"
+                "⟨v2:начѧти⟩ чоути сѧ ⟨adv:слабъ⟩"
             })
         } else if self.player.food_left < 300 && old_food >= 300 {
             self.hungry_state = 1;
             self.message(if self.player.conditions.hallucinating {
-                "⟨v2:imati⟩ ⟨a:veliky:apetit:acc⟩ ⟨n:apetit:acc⟩"
+                "⟨v2:приѩти⟩ ⟨a:великъ:гладъ:acc⟩ ⟨n:гладъ:acc⟩"
             } else if self.options.terse {
-                "⟨v2:čuti⟩ ⟨n:glåd:acc⟩"
+                "⟨v2:оузьрѣти⟩ ⟨n:гладъ:acc⟩"
             } else {
-                "⟨v2:načinati⟩ čuti ⟨n:glåd:acc⟩"
+                "⟨v2:начѧти⟩ чоути ⟨n:гладъ:acc⟩"
             })
         }
     }
@@ -5497,36 +5547,36 @@ impl Game {
                 Effect::Confusion => {
                     self.player.conditions.confused = false;
                     self.message(if self.player.conditions.hallucinating {
-                        "sejčas ⟨v2:čuti⟩ sę menje ⟨adv:kosmičny⟩"
+                        "нꙑнѣ ⟨v2:оузьрѣти⟩ сѧ не тако ⟨adv:небесьнъ⟩"
                     } else {
-                        "sejčas ⟨v2:čuti⟩ sę menje ⟨pp:smųtiti:n⟩"
+                        "нꙑнѣ ⟨v2:оузьрѣти⟩ сѧ не тако ⟨pp:съмѧсти:n⟩"
                     });
                 }
                 Effect::Hallucination => {
                     self.player.conditions.hallucinating = false;
-                    self.message("vse sejčas ⟨v3:izględati⟩ TAKO ⟨adv:nudny⟩.");
+                    self.message("вьсь нꙑнѣ ⟨v3:оузьрѣти⟩ тако ⟨adv:тѧжькъ⟩.");
                 }
                 Effect::SeeInvisible => self.player.conditions.see_invisible = false,
                 Effect::Blindness => {
                     self.player.conditions.blind = false;
                     self.message(if self.player.conditions.hallucinating {
-                        "hura!  Vse opęť jest ⟨adv:kosmičny⟩"
+                        "⟨n:радость:nom:U⟩!  Вьсь опѧть ѥстъ ⟨adv:небесьнъ⟩"
                     } else {
-                        "⟨n:zavěsa:nom⟩ ⟨n:ťma:gen⟩ ⟨v3:izčezati⟩"
+                        "⟨n:риза:nom⟩ ⟨n:тьма:gen⟩ ⟨v3:прѣити⟩"
                     });
                 }
                 Effect::Levitation => {
                     self.player.conditions.levitating = false;
                     self.message(if self.player.conditions.hallucinating {
-                        "buh!  ⟨v2:padati:U⟩ na ⟨n:zemja:acc⟩"
+                        "абиѥ ⟨v2:ѿпасти:U⟩ на ⟨n:землꙗ:acc⟩"
                     } else {
-                        "legko ⟨v2:spušćati⟩ sę na ⟨n:zemja:acc⟩"
+                        "оудобь ⟨v2:ѿпасти⟩ сѧ на ⟨n:землꙗ:acc⟩"
                     });
                 }
                 Effect::Haste => {
                     self.player.conditions.hasted = false;
                     self.haste_phase = false;
-                    self.message("⟨v2:čuti⟩, že vse ⟨v2:dělati⟩ pomalo");
+                    self.message("⟨v2:оузьрѣти⟩, же вьсь ⟨v2:творити⟩ не ⟨cav:бꙑстръ⟩");
                 }
                 Effect::MonsterDetection => self.player.conditions.detect_monsters = false,
             }
@@ -5731,12 +5781,12 @@ impl Game {
             self.no_score = true;
             self.set_monster_detection(true);
             self.message(format!(
-                "naglo ⟨v2:znati⟩ vse, tako kako Ken Arnold, o ⟨n:temnica:loc⟩ #{}",
+                "абиѥ ⟨v2:оузьрѣти⟩ вьсь, тако како ⟨n:обавьникъ:nom⟩, о ⟨n:пещера:loc⟩ #{}",
                 self.dungeon_number
             ))
         } else {
             self.set_monster_detection(false);
-            self.message("uže ne ⟨v2:byti⟩ čarovnik")
+            self.message("оуже не ⟨v2:бꙑти⟩ ⟨n:обавьникъ:ins⟩")
         }
     }
     pub fn set_startup_wizard(&mut self) {
@@ -5760,7 +5810,7 @@ impl Game {
             WizardCommand::Coordinates => {
                 self.message(format!("@ {},{}", self.player.pos.y, self.player.pos.x))
             }
-            WizardCommand::PackCount => self.message(format!("inpack = {}", self.pack_count())),
+            WizardCommand::PackCount => self.message(format!("въ мѣсѣ = {}", self.pack_count())),
             WizardCommand::Down => {
                 self.depth += 1;
                 self.max_depth = self.max_depth.max(self.depth);
@@ -5773,7 +5823,7 @@ impl Game {
             WizardCommand::Map => {}
             WizardCommand::Teleport => self.random_teleport(),
             WizardCommand::Food => self.message(format!(
-                "⟨n:jeda:gen⟩ ⟨lp:ostati:n⟩: {}",
+                "⟨n:пищꙗ:gen⟩ ⟨lp:стоꙗти:n⟩: {}",
                 self.player.food_left
             )),
             WizardCommand::AddPassages => {
@@ -5818,9 +5868,9 @@ impl Game {
         };
         if !sword.in_pack {
             self.message(if self.options.terse {
-                "ne jest ⟨n:město:gen⟩"
+                "не ѥстъ ⟨n:мѣсто:gen⟩"
             } else {
-                "v ⟨a:tvoj:torba:loc⟩ ⟨n:torba:loc⟩ ne jest ⟨n:město:gen⟩"
+                "въ ⟨a:твои:мѣхъ:loc⟩ ⟨n:мѣхъ:loc⟩ не ѥстъ ⟨n:мѣсто:gen⟩"
             });
         }
         sword.hit_plus = 1;
@@ -5843,9 +5893,9 @@ impl Game {
         };
         if !armor.in_pack {
             self.message(if self.options.terse {
-                "ne jest ⟨n:město:gen⟩"
+                "не ѥстъ ⟨n:мѣсто:gen⟩"
             } else {
-                "v ⟨a:tvoj:torba:loc⟩ ⟨n:torba:loc⟩ ne jest ⟨n:město:gen⟩"
+                "въ ⟨a:твои:мѣхъ:loc⟩ ⟨n:мѣхъ:loc⟩ не ѥстъ ⟨n:мѣсто:gen⟩"
             });
         }
         armor.armor_class = Some(-5);
@@ -5882,9 +5932,9 @@ impl Game {
         }
         if self.pack_count() >= MAX_PACK {
             self.message(if self.options.terse {
-                "ne jest ⟨n:město:gen⟩"
+                "не ѥстъ ⟨n:мѣсто:gen⟩"
             } else {
-                "v ⟨a:tvoj:torba:loc⟩ ⟨n:torba:loc⟩ ne jest ⟨n:město:gen⟩"
+                "въ ⟨a:твои:мѣхъ:loc⟩ ⟨n:мѣхъ:loc⟩ не ѥстъ ⟨n:мѣсто:gen⟩"
             });
             return;
         }
@@ -5897,7 +5947,7 @@ impl Game {
         self.message(if self.options.terse {
             format!("{name} ({letter})")
         } else {
-            format!("v ⟨a:tvoj:torba:loc⟩ ⟨n:torba:loc⟩: {name} ({letter})")
+            format!("въ ⟨a:твои:мѣхъ:loc⟩ ⟨n:мѣхъ:loc⟩: {name} ({letter})")
         });
     }
     pub fn wizard_create_blessed(&mut self, kind: ItemKind, which: u8, blessing: char) {
@@ -5917,9 +5967,9 @@ impl Game {
         }
         if self.pack_count() >= MAX_PACK {
             self.message(if self.options.terse {
-                "ne jest ⟨n:město:gen⟩"
+                "не ѥстъ ⟨n:мѣсто:gen⟩"
             } else {
-                "v ⟨a:tvoj:torba:loc⟩ ⟨n:torba:loc⟩ ne jest ⟨n:město:gen⟩"
+                "въ ⟨a:твои:мѣхъ:loc⟩ ⟨n:мѣхъ:loc⟩ не ѥстъ ⟨n:мѣсто:gen⟩"
             });
             return;
         }
@@ -5982,13 +6032,13 @@ impl Game {
             .iter()
             .rposition(|existing| existing.kind == item.kind)
             .map_or(self.player.inventory.len(), |index| index + 1);
-        let name = self.inventory_name_case(&item, !self.options.terse, Case::Acc);
+        let name = self.inventory_name_case(&item, !self.options.terse, Case::Accusative);
         let letter = item.pack_letter.unwrap_or('?');
         self.player.inventory.insert(insert_at, item);
         self.message(if self.options.terse {
             format!("{name} ({letter})")
         } else {
-            format!("⟨v2:podbirati⟩ {name} ({letter})")
+            format!("⟨v2:възѧти⟩ {name} ({letter})")
         });
     }
 }
@@ -6365,7 +6415,7 @@ mod tests {
         mark_known_path(&mut interrupted, &[start.offset(-1, 0)]);
         mark_unseen(&mut interrupted, start.offset(-2, 0));
         assert!(interrupted.start_auto_explore());
-        interrupted.message("něčto sę stalo");
+        interrupted.message("чьто сѧ стало");
         assert_eq!(interrupted.advance_travel(), CommandResult::FREE);
         assert_eq!(interrupted.player.pos, start);
         assert!(!interrupted.is_traveling());
@@ -6795,7 +6845,7 @@ mod tests {
         assert_eq!(down.depth, 1);
         assert_eq!(
             down.messages.last().map(String::as_str),
-            Some("čuješ siľny bolj v želųdku")
+            Some("оузьриши крѣпъкѫѭ ранѫ въ тѣлесе")
         );
     }
 
@@ -6883,20 +6933,23 @@ mod tests {
         g.messages.clear();
         g.player.conditions.hallucinating = true;
         drink(&mut g, 0);
-        assert_eq!(g.messages.last().unwrap(), "kako divno čuťje!");
+        assert_eq!(g.messages.last().unwrap(), "како страньноѥ чоувьство!");
 
         g.messages.clear();
         drink(&mut g, 12);
-        assert_eq!(g.messages.last().unwrap(), "o ne!  Vse jest temno!  Pomoć!");
+        assert_eq!(
+            g.messages.last().unwrap(),
+            "о не!  Вьсь ѥстъ несвѣтьло!  Помощь!"
+        );
 
         g.messages.clear();
         drink(&mut g, 9);
         assert_eq!(
             g.messages,
             [
-                "hura!  Vse opęť jest kosmično",
-                "vse sejčas izględaje TAKO nudno.",
-                "načinaješ čuti sę mnogo lěpje",
+                "Радость!  Вьсь опѧть ѥстъ небесьно",
+                "вьсь нꙑнѣ оузьритъ тако тѧжько.",
+                "начьнеши чоути сѧ много вельми",
             ]
         );
 
@@ -6905,16 +6958,13 @@ mod tests {
         drink(&mut g, 2);
         assert_eq!(
             g.messages,
-            [
-                "sejčas jest ti mnogo nedobro",
-                "vse sejčas izględaje TAKO nudno."
-            ]
+            ["нꙑнѣ ѥстъ ти много зъло", "вьсь нꙑнѣ оузьритъ тако тѧжько."]
         );
 
         g.player.conditions.hallucinating = true;
         g.messages.clear();
         drink(&mut g, 13);
-        assert_eq!(g.messages.last().unwrap(), "o, hura!  Letiš v vȯzduhu!");
+        assert_eq!(g.messages.last().unwrap(), "Радость!  Летиши въ доусѣ!");
     }
 
     #[test]
@@ -6930,10 +6980,7 @@ mod tests {
         assert_eq!(g.player.stats.level, 2);
         assert_eq!(
             g.messages[g.messages.len() - 2..],
-            [
-                "naglo vse dělaješ mnogo bolje umělo",
-                "dostigaješ stųpene 2"
-            ]
+            ["абиѥ вьсь твориши паче добро", "доидеши чиноу 2"]
         );
         assert_eq!(
             g.player.stats.experience,
@@ -6957,7 +7004,7 @@ mod tests {
         assert_eq!(g.player.stats.level, 1);
         assert_eq!(
             g.messages.last().map(String::as_str),
-            Some("naglo vse dělaješ mnogo bolje umělo")
+            Some("абиѥ вьсь твориши паче добро")
         );
     }
 
@@ -6980,7 +7027,7 @@ mod tests {
         g.monsters.push(monster);
         g.messages.clear();
         read(&mut g, 2);
-        assert_eq!(g.messages.last().unwrap(), "бѣсъ ne može dvigati sę");
+        assert_eq!(g.messages.last().unwrap(), "бѣсъ не достоитъ ити сѧ");
 
         g.player.conditions.hallucinating = true;
         g.messages.clear();
@@ -6993,13 +7040,13 @@ mod tests {
 
         g.messages.clear();
         read(&mut g, 15);
-        assert_eq!(g.messages.last().unwrap(), "čuješ jedinstvo s Vsemirom");
+        assert_eq!(g.messages.last().unwrap(), "оузьриши миръ съ Миръмь");
 
         g.messages.clear();
         read(&mut g, 5);
         assert_eq!(
             g.messages.last().unwrap(),
-            "toj svitȯk jest svitȯk za opoznańje зелии"
+            "тои писмѧ ѥстъ писмѧ вида зелии"
         );
     }
 
@@ -7063,7 +7110,7 @@ mod tests {
             .unwrap();
 
         assert_eq!(g.wield(weapon), CommandResult::TURN);
-        assert!(g.messages.last().unwrap().starts_with("sejčas dŕžiš "));
+        assert!(g.messages.last().unwrap().starts_with("нꙑнѣ подꙑимеши "));
         assert!(g.messages.last().unwrap().ends_with(&format!("({letter})")));
     }
 
@@ -7115,7 +7162,7 @@ mod tests {
         assert_eq!(g.execute(Command::Search), CommandResult::TURN);
         assert_eq!(g.player.conditions.asleep_turns, 0);
         assert!(g.player_is_running);
-        assert_eq!(g.messages.last().unwrap(), "možeš opęť dvigati sę");
+        assert_eq!(g.messages.last().unwrap(), "достоиши опѧть ити сѧ");
     }
 
     #[test]
@@ -7132,32 +7179,32 @@ mod tests {
                 let n = crate::lang::adj_for(
                     color,
                     &crate::lang::lex(
-                        "světlo",
-                        interslavic::Gender::Neuter,
-                        interslavic::Animacy::Inanimate,
+                        "свѣтъ",
+                        old_church_slavonic::Gender::Neuter,
+                        old_church_slavonic::Animacy::Inanimate,
                     ),
-                    Case::Nom,
-                    interslavic::Number::Singular,
+                    Case::Nominative,
+                    old_church_slavonic::Number::Singular,
                 );
                 let f = crate::lang::adj_for(
                     color,
                     &crate::lang::lex(
-                        "iskra",
-                        interslavic::Gender::Feminine,
-                        interslavic::Animacy::Inanimate,
+                        "огнь",
+                        old_church_slavonic::Gender::Masculine,
+                        old_church_slavonic::Animacy::Inanimate,
                     ),
-                    Case::Nom,
-                    interslavic::Number::Plural,
+                    Case::Nominative,
+                    old_church_slavonic::Number::Plural,
                 );
                 let f_sg = crate::lang::adj_for(
                     color,
                     &crate::lang::lex(
-                        "torba",
-                        interslavic::Gender::Feminine,
-                        interslavic::Animacy::Inanimate,
+                        "мѣхъ",
+                        old_church_slavonic::Gender::Masculine,
+                        old_church_slavonic::Animacy::Inanimate,
                     ),
-                    Case::Nom,
-                    interslavic::Number::Singular,
+                    Case::Nominative,
+                    old_church_slavonic::Number::Singular,
                 );
                 message.contains(&n) || message.contains(&f) || message.contains(&f_sg)
             });
@@ -7249,7 +7296,7 @@ mod tests {
         let original_ac = armor.armor_class;
 
         g.rust_armor();
-        assert_eq!(g.messages.last().unwrap(), "rđa naglo izčezaje");
+        assert_eq!(g.messages.last().unwrap(), "прахъ абиѥ прѣидетъ");
         assert_eq!(
             g.player
                 .inventory
@@ -7269,7 +7316,7 @@ mod tests {
         g.rust_armor();
         assert_eq!(
             g.messages.last().unwrap(),
-            "tvoja брънꙗ sejčas izględaje slaběje. O ne!"
+            "твоꙗ одежда нꙑнѣ оузьритъ вельми. О не!"
         );
     }
 
@@ -7369,7 +7416,7 @@ mod tests {
 
         assert_eq!(
             corridor.messages.last().unwrap(),
-            "koridor světi sę i potom gasne"
+            "пѫть цвьтетъ сѧ и потом прѣидетъ"
         );
         assert!(corridor.knowledge.sticks[0]);
 
@@ -7380,7 +7427,7 @@ mod tests {
         light.charges = 1;
         room.player.inventory.push(light);
         room.zap(stick, Direction::Right);
-        assert_eq!(room.messages.last().unwrap(), "клѣть jest osvětljena");
+        assert_eq!(room.messages.last().unwrap(), "клѣть ѥстъ благословлѥна");
     }
 
     #[test]
@@ -7415,11 +7462,11 @@ mod tests {
         assert_ne!(g.monsters[0].flags & monster::CONFUSED, 0);
         assert_eq!(
             g.messages.first().map(String::as_str),
-            Some("udarjaješ водьника")
+            Some("нападеши китъ")
         );
         assert_eq!(
             g.messages.last().map(String::as_str),
-            Some("водьникъ izględaje smųćeno")
+            Some("китъ оузьритъ съмѧтено")
         );
         assert!(
             g.messages
@@ -7998,7 +8045,7 @@ mod tests {
         assert_eq!(
             g.messages
                 .iter()
-                .filter(|message| message.ends_with("ne jest мѣста"))
+                .filter(|message| message.ends_with("не ѥстъ мѣста"))
                 .count(),
             2
         );
@@ -8010,7 +8057,7 @@ mod tests {
         g.set_wizard(true);
         assert_eq!(
             g.messages.last().map(String::as_str),
-            Some("naglo znaješ vse, tako kako Ken Arnold, o пещерѣ #19")
+            Some("абиѥ оузьриши вьсь, тако како обавьникъ, о пещерѣ #19")
         );
         assert!(g.no_score);
         assert!(g.player.conditions.detect_monsters);
@@ -8121,7 +8168,7 @@ mod tests {
         g.wizard_create_gold(-25);
         let debt = g.player.inventory.last().unwrap();
         assert_eq!(debt.gold_value, -25);
-        assert_eq!(g.inventory_name(debt, false), "-25 златицъ");
+        assert_eq!(g.inventory_name(debt, false), "-25 златикъ");
 
         assert!(!g.has_amulet);
         g.wizard_create(ItemKind::Amulet, 0);
@@ -8139,10 +8186,10 @@ mod tests {
         let item = g.player.inventory.last().unwrap();
         assert_eq!(item.kind, ItemKind::Bizarre('\u{1b}'));
         assert_eq!(item.kind.glyph(), '\u{1b}');
-        assert_eq!(g.inventory_name(item, false), "něčto divno ^[");
+        assert_eq!(g.inventory_name(item, false), "чьто страньноѥ ^[");
         assert_eq!(
             g.messages.last().map(String::as_str),
-            Some("podbiraješ něčto divno ^[ (f)")
+            Some("възьмеши чьто страньноѥ ^[ (f)")
         );
     }
 
@@ -8175,7 +8222,7 @@ mod tests {
         g.pickup();
         assert!(g.floor_items.is_empty());
         assert!(!g.player.inventory.iter().any(|i| i.id == id));
-        assert!(g.messages.last().unwrap().contains("pråh"))
+        assert!(g.messages.last().unwrap().contains("прахъ"))
     }
 
     #[test]
@@ -8190,7 +8237,7 @@ mod tests {
             .unwrap()
             .id;
         g.identify_item(armor);
-        assert_eq!(g.messages.last().unwrap(), "musiš opoznati зелиѥ");
+        assert_eq!(g.messages.last().unwrap(), "любиши оузьрѣти зелиѥ");
         assert_eq!(g.pending_identification, Some(IdentifyKind::Potion));
 
         let potion = g.id();
@@ -8248,11 +8295,11 @@ mod tests {
                 .unwrap()
                 .starts_with(&uppercase_first(&crate::lang::phrase(
                     &crate::lang::MONSTER_LEX[5],
-                    Case::Nom,
-                    interslavic::Number::Singular,
+                    Case::Nominative,
+                    old_church_slavonic::Number::Singular,
                 ),))
         );
-        assert!(g.messages.last().unwrap().ends_with(" tebe"));
+        assert!(g.messages.last().unwrap().ends_with(" тебе"));
     }
 
     #[test]
@@ -8268,7 +8315,7 @@ mod tests {
 
         g.monster_attack(0);
 
-        assert_eq!(g.messages.last().map(String::as_str), Some("Ono hybi"));
+        assert_eq!(g.messages.last().map(String::as_str), Some("Оно идетъ"));
         assert!(!g.messages.iter().any(|message| message.contains("phantom")));
     }
 
@@ -8276,13 +8323,13 @@ mod tests {
     fn combat_hit_and_miss_helpers_use_the_reference_terse_forms() {
         let mut g = Game::new(209);
         g.options.terse = true;
-        assert_eq!(g.attack_hit_message(None, Some("the bat")), "udarjaješ");
-        assert_eq!(g.attack_miss_message(None, Some("the bat")), "hybiš");
+        assert_eq!(g.attack_hit_message(None, Some("пътица")), "нападеши");
+        assert_eq!(g.attack_miss_message(None, Some("пътица")), "идеши");
         assert_eq!(
-            g.attack_hit_message(Some("the bat"), None),
-            "The bat udarjaje"
+            g.attack_hit_message(Some("пътица"), None),
+            "Пътица нападетъ"
         );
-        assert_eq!(g.attack_miss_message(Some("the bat"), None), "The bat hybi");
+        assert_eq!(g.attack_miss_message(Some("пътица"), None), "Пътица идетъ");
     }
 
     #[test]
@@ -8369,7 +8416,7 @@ mod tests {
         g.drain_level();
 
         assert_eq!(g.end, EndState::Dead);
-        assert_eq!(g.death_cause.as_deref(), Some("навь"));
+        assert_eq!(g.death_cause.as_deref(), Some("бѣса"));
     }
     #[test]
     fn leather_armor_does_not_rust() {
@@ -8905,7 +8952,7 @@ mod tests {
         assert_eq!(
             game.messages
                 .iter()
-                .filter(|message| message.starts_with("ješče ne možeš izlězti"))
+                .filter(|message| message.starts_with("еще не достоиши вꙑити"))
                 .count(),
             2
         );
@@ -9089,7 +9136,7 @@ mod tests {
         assert_eq!(g.read_scroll(food), CommandResult::TURN);
         assert_eq!(
             g.messages.last().map(String::as_str),
-            Some("na tom ničto ne jest napisano")
+            Some("на томь ничесоже не ѥстъ сътворѥно")
         );
 
         let scroll = g.id();
@@ -9292,7 +9339,7 @@ mod tests {
         assert!(!g.knowledge.potions[6]);
         assert_eq!(
             g.messages.last().unwrap(),
-            "na moment čuješ sę divno, potom to prěhodi"
+            "на часъ оузьриши сѧ страньно, потом то идетъ"
         );
     }
 
@@ -9311,7 +9358,7 @@ mod tests {
 
         assert_eq!(
             g.messages.last().unwrap(),
-            "na moment čuješ sę normaľno, potom to prěhodi"
+            "на часъ оузьриши сѧ добро, потом то идетъ"
         );
     }
 
@@ -9360,7 +9407,7 @@ mod tests {
         assert!(!g.monsters[0].awake);
         assert_ne!(g.monsters[0].flags & monster::HELD, 0);
         assert_eq!(g.monsters[0].destination, Some(g.dungeon.stairs));
-        assert_eq!(g.messages.last().unwrap(), "стрѣла izčezaje v oblåku дꙑма");
+        assert_eq!(g.messages.last().unwrap(), "стрѣла прѣидетъ въ облацѣ дꙑма");
     }
 
     #[test]
@@ -9666,7 +9713,7 @@ mod tests {
         assert!(!result.consumed_turn);
         assert!(g.player.inventory.iter().any(|item| item.id == food));
         assert!(g.floor_items.is_empty());
-        assert_eq!(g.messages.last().unwrap(), "tam uže něčto jest");
+        assert_eq!(g.messages.last().unwrap(), "тоу оуже чьто ѥстъ");
     }
 
     #[test]
@@ -9684,7 +9731,7 @@ mod tests {
         let mut stolen = g.player.inventory[0].clone();
         stolen.count = 1;
         stolen.pack_letter = None;
-        let expected_message = format!("ona ukradla {}!", g.inventory_name(&stolen, true));
+        let expected_message = format!("та оукрала {}!", g.inventory_name(&stolen, true));
         g.nymph_steal(0);
         assert_eq!(g.player.inventory[0].count, 2);
         assert!(g.monsters.is_empty());
@@ -9731,7 +9778,7 @@ mod tests {
         assert!(g.player.inventory.iter().all(|item| item.id != stolen_id));
         assert!(g.monsters.is_empty());
         let message = g.messages.last().unwrap();
-        assert!(message.starts_with("ona ukradla ") && message.ends_with('!'));
+        assert!(message.starts_with("та оукрала ") && message.ends_with('!'));
         assert!(stolen_name.contains("прьст") || message.contains("прьст"));
     }
 
@@ -9912,11 +9959,11 @@ mod tests {
         assert_ne!(verbose.monsters[0].destination, Some(Pos::new(0, 0)));
         assert!(verbose.messages.iter().any(|message| message
             == &format!(
-                "mȯlnja leti mimo {}",
+                "блискъ летитъ мимо {}",
                 crate::lang::phrase(
                     &crate::lang::MONSTER_LEX[0],
-                    Case::Gen,
-                    interslavic::Number::Singular,
+                    Case::Genitive,
+                    old_church_slavonic::Number::Singular,
                 )
             )));
 
@@ -9927,7 +9974,7 @@ mod tests {
             terse
                 .messages
                 .iter()
-                .any(|message| message == "mȯlnja hybi")
+                .any(|message| message == "блискъ идетъ")
         );
     }
 
@@ -9948,11 +9995,11 @@ mod tests {
         assert_eq!(g.monsters[0].flags & monster::HELD, 0);
         assert!(g.messages.iter().any(|message| message
             == &format!(
-                "mȯlnja leti mimo {}",
+                "блискъ летитъ мимо {}",
                 crate::lang::phrase(
                     &crate::lang::MONSTER_LEX[12],
-                    Case::Gen,
-                    interslavic::Number::Singular,
+                    Case::Genitive,
+                    old_church_slavonic::Number::Singular,
                 )
             )));
     }
@@ -9973,11 +10020,7 @@ mod tests {
         g.fire_bolt_from(start, Direction::Right, 3, Some(3));
 
         assert_eq!(g.player.stats.hp, 100);
-        assert!(
-            g.messages
-                .iter()
-                .any(|message| message == "plåmenj odskoči")
-        );
+        assert!(g.messages.iter().any(|message| message == "пламꙑ ѿпадетъ"));
     }
 
     #[test]
@@ -10060,8 +10103,8 @@ mod tests {
         assert_eq!(
             g.messages.last().unwrap(),
             &format!(
-                "ostavjaješ {}",
-                g.inventory_name_case(&g.floor_items[0], true, Case::Acc)
+                "оставиши {}",
+                g.inventory_name_case(&g.floor_items[0], true, Case::Accusative)
             )
         );
     }
@@ -10223,7 +10266,7 @@ mod tests {
         g.player_attack(0);
         assert_eq!(g.monsters[0].disguise, 'X');
         assert_eq!(g.monsters[0].hp, hp);
-        assert!(g.messages.last().unwrap().contains("kserok"));
+        assert!(g.messages.last().unwrap().contains("хꙑщьникъ"));
     }
 
     #[test]
@@ -10255,8 +10298,8 @@ mod tests {
                 .unwrap()
                 .starts_with(&uppercase_first(&crate::lang::phrase(
                     &crate::lang::MONSTER_LEX[shown_kind],
-                    Case::Nom,
-                    interslavic::Number::Singular
+                    Case::Nominative,
+                    old_church_slavonic::Number::Singular
                 )))
         );
     }
@@ -10276,7 +10319,7 @@ mod tests {
         assert_eq!(g.player.stats.hp, hp);
         assert!(g.player.conditions.asleep_turns >= 2);
         assert!(!g.player_is_running);
-        assert_eq!(g.messages.last().unwrap(), "студенꙑи бѣсъ tę zamražaje");
+        assert_eq!(g.messages.last().unwrap(), "стоуденꙑи медвѣдь тѧ нападетъ");
     }
 
     #[test]
@@ -10371,7 +10414,7 @@ mod tests {
 
         assert!(!result.consumed_turn);
         assert_eq!(g.monsters.len(), 1);
-        assert_eq!(g.messages.last().unwrap(), "ne видиши tam бѣсъ");
+        assert_eq!(g.messages.last().unwrap(), "не оузьриши тоу бѣсъ");
     }
 
     #[test]
@@ -10418,7 +10461,7 @@ mod tests {
         g.fight_direction(Direction::Right, false);
 
         assert_eq!(g.monsters[0].hp, hp);
-        assert_eq!(g.messages.last().unwrap(), "tam ne jest бѣса");
+        assert_eq!(g.messages.last().unwrap(), "тоу не ѥстъ бѣса");
     }
 
     #[test]
@@ -10446,7 +10489,7 @@ mod tests {
 
         assert_eq!(
             g.messages.last().map(String::as_str),
-            Some("tvoja брънꙗ sejčas izględaje slaběje. O ne!")
+            Some("твоꙗ одежда нꙑнѣ оузьритъ вельми. О не!")
         );
         assert_eq!(
             g.player
@@ -10490,9 +10533,9 @@ mod tests {
                 .messages
                 .iter()
                 .rev()
-                .find(|message| message.contains("ubivaješ"))
+                .find(|message| message.contains("побѣдиши"))
                 .unwrap(),
-            "ubivaješ něčto"
+            "побѣдиши чьто"
         );
 
         let mut hallucinating = Game::new(2125);
@@ -10517,9 +10560,9 @@ mod tests {
                 .messages
                 .iter()
                 .rev()
-                .find(|message| message.contains("ubivaješ"))
+                .find(|message| message.contains("побѣдиши"))
                 .unwrap(),
-            "ubivaješ нетопꙑрь"
+            "побѣдиши пътицѫ"
         );
     }
 
@@ -10696,14 +10739,14 @@ mod tests {
         assert!(!result.consumed_turn);
         assert_eq!(
             g.messages.last().map(String::as_str),
-            Some("uže nosiš брънꙗ.  Pŕvo musiš sjęti jų")
+            Some("оуже несеши одеждѫ.  Прѣжде любиши отѧти ѭ")
         );
 
         g.options.terse = true;
         g.wear(armor);
         assert_eq!(
             g.messages.last().map(String::as_str),
-            Some("uže nosiš брънꙗ")
+            Some("оуже несеши одеждѫ")
         );
     }
 
@@ -10724,7 +10767,7 @@ mod tests {
         assert_eq!(g.player.weapon, None);
         assert_eq!(g.player.armor, Some(armor));
         assert!(g.player.inventory.iter().any(|item| item.id == armor));
-        assert_eq!(g.messages.last().unwrap(), "to uže koristaješ");
+        assert_eq!(g.messages.last().unwrap(), "то оуже примеши");
     }
 
     #[test]
@@ -10823,7 +10866,7 @@ mod tests {
             if g.player.stats.experience == 1 {
                 assert_eq!(
                     g.messages.last().unwrap(),
-                    "fuj, ta трапеза imaje užasny vkųs"
+                    "та пищꙗ приметъ лютоѥ чоувьство"
                 );
                 found = true;
                 break;
@@ -10880,7 +10923,7 @@ mod tests {
         assert_eq!(g.turn, turn + 1);
         assert_eq!(
             g.messages.last().map(String::as_str),
-            Some("to ne jest jedlivo!")
+            Some("то не ѥстъ сладъко!")
         );
     }
 
@@ -10908,7 +10951,7 @@ mod tests {
         assert!(g.player.inventory[0].label.is_none());
 
         g.call_item(food, "lunch".into());
-        assert_eq!(g.messages.last().unwrap(), "ne možeš to nikako nazvati");
+        assert_eq!(g.messages.last().unwrap(), "не достоиши то зъвати");
         assert!(g.player.inventory[2].label.is_none());
     }
 
@@ -10927,7 +10970,7 @@ mod tests {
 
         g.finish_pending_call("?".into());
         assert_eq!(g.pending_call, None);
-        assert_eq!(g.knowledge.guesses[6].as_deref(), Some("čuťja бѣсъ"));
+        assert_eq!(g.knowledge.guesses[6].as_deref(), Some("чоувьства бѣсъ"));
     }
 
     #[test]
@@ -10940,7 +10983,7 @@ mod tests {
         assert_eq!(g.quaff(food), CommandResult::TURN);
         assert_eq!(
             g.messages.last().map(String::as_str),
-            Some("fuj! Začto хощеши piti to?")
+            Some("Въскѫѭ хощеши пити то?")
         );
 
         let potion = g.id();
@@ -11013,10 +11056,14 @@ mod tests {
                 crate::lang::adj_for(
                     color,
                     &crate::lang::POTION,
-                    Case::Nom,
-                    interslavic::Number::Plural
+                    Case::Nominative,
+                    old_church_slavonic::Number::Plural
                 ),
-                crate::lang::decl(&crate::lang::POTION, Case::Nom, interslavic::Number::Plural)
+                crate::lang::decl(
+                    &crate::lang::POTION,
+                    Case::Nominative,
+                    old_church_slavonic::Number::Plural
+                )
             )
         );
 
@@ -11025,7 +11072,11 @@ mod tests {
             g.inventory_name(&potion, false),
             format!(
                 "2 {} {}({color})",
-                crate::lang::decl(&crate::lang::POTION, Case::Nom, interslavic::Number::Plural),
+                crate::lang::decl(
+                    &crate::lang::POTION,
+                    Case::Nominative,
+                    old_church_slavonic::Number::Plural
+                ),
                 crate::lang::potion_effect_gen(0)
             )
         );
@@ -11039,8 +11090,8 @@ mod tests {
         assert_eq!(g.inventory_name(&weapon, true), "+1,-2 8 стрѣлъ");
 
         let food = Item::basic(g.id(), ItemKind::Food, 0);
-        assert_eq!(g.inventory_name(&food, false), "просфора трапезꙑ");
-        assert_eq!(g.inventory_name(&food, true), "просфора трапезꙑ");
+        assert_eq!(g.inventory_name(&food, false), "опрѣснъкъ");
+        assert_eq!(g.inventory_name(&food, true), "опрѣснъкъ");
     }
 
     #[test]
@@ -11098,7 +11149,7 @@ mod tests {
             g.messages
                 .last()
                 .unwrap()
-                .starts_with("legko spušćaješ sę na земл")
+                .starts_with("оудобь ѿпадеши сѧ на земл")
         );
     }
 
@@ -11111,7 +11162,7 @@ mod tests {
         confused.tick_effects();
         assert_eq!(
             confused.messages.last().unwrap(),
-            "sejčas čuješ sę menje kosmično"
+            "нꙑнѣ оузьриши сѧ не тако небесьно"
         );
 
         let mut hungry = Game::new(220);
@@ -11119,7 +11170,7 @@ mod tests {
         hungry.player.food_left = 300;
         hungry.digest();
         assert_eq!(hungry.hungry_state, 1);
-        assert_eq!(hungry.messages.last().unwrap(), "imaješ veliky apetit");
+        assert_eq!(hungry.messages.last().unwrap(), "примеши великꙑи гладъ");
 
         let mut landing = Game::new(221);
         landing.player.conditions.hallucinating = true;
@@ -11131,7 +11182,7 @@ mod tests {
                 .messages
                 .last()
                 .unwrap()
-                .starts_with("buh!  Padaješ na земл")
+                .starts_with("абиѥ Ѿпадеши на земл")
         );
     }
 
@@ -11233,7 +11284,7 @@ mod tests {
         assert_eq!(g.player.pos, trap_pos);
         assert_eq!(g.flytrap_holder, Some(holder_id));
         assert!(g.player.conditions.held_turns > 0);
-        assert_eq!(g.messages.last().unwrap(), "medvěďja сѣть tę lovi");
+        assert_eq!(g.messages.last().unwrap(), "лютаꙗ сѣть тѧ ловитъ");
     }
 
     #[test]
@@ -11275,7 +11326,7 @@ mod tests {
 
         g.identify_trap(Direction::Right);
 
-        assert_eq!(g.messages.last().unwrap(), "Nahodiš: ꙗдовитаꙗ сѣть");
+        assert_eq!(g.messages.last().unwrap(), "Оузьриши: зълаꙗ ꙗма");
         assert!(g.dungeon.map.get(pos).unwrap().trap_revealed);
     }
 
@@ -11292,7 +11343,7 @@ mod tests {
         assert_eq!(g.identify_trap(Direction::Right), CommandResult::FREE);
 
         assert!(g.dungeon.map.get(pos).unwrap().trap_revealed);
-        assert!(g.messages.last().unwrap().starts_with("Nahodiš: "));
+        assert!(g.messages.last().unwrap().starts_with("Оузьриши: "));
     }
 
     #[test]
@@ -11309,7 +11360,7 @@ mod tests {
         assert!(!g.dungeon.map.get(pos).unwrap().trap_revealed);
         assert_eq!(
             g.messages.last().map(String::as_str),
-            Some("ne nahodiš tam сѣть")
+            Some("не оузьриши тоу сѣть")
         );
     }
 
@@ -11325,7 +11376,7 @@ mod tests {
 
         assert_eq!(
             g.messages.last().map(String::as_str),
-            Some("ne nahodiš tam сѣть")
+            Some("не оузьриши тоу сѣть")
         );
     }
 
@@ -11367,7 +11418,7 @@ mod tests {
         assert!(g.floor_items.iter().any(|item| {
             item.kind == ItemKind::Weapon && item.which == 3 && item.pos == Some(landing)
         }));
-        assert_eq!(g.messages.last().unwrap(), "стрѣла leti mimo tebe");
+        assert_eq!(g.messages.last().unwrap(), "стрѣла летитъ мимо тебе");
         assert_eq!(g.rng, expected_rng);
     }
 
@@ -11614,14 +11665,14 @@ mod tests {
         g.options.terse = true;
         g.player.armor = None;
         g.take_off();
-        assert_eq!(g.messages.last().unwrap(), "ne nosiš брънꙗ");
+        assert_eq!(g.messages.last().unwrap(), "не несеши одеждѫ");
 
         let food = g.id();
         g.player
             .inventory
             .push(Item::basic(food, ItemKind::Food, 0));
         g.put_on_ring(food, 0);
-        assert_eq!(g.messages.last().unwrap(), "to ne jest pŕstenj");
+        assert_eq!(g.messages.last().unwrap(), "то не ѥстъ прьстꙑ");
 
         g.player.inventory.clear();
         for _ in 0..MAX_PACK {
@@ -11634,12 +11685,12 @@ mod tests {
         g.pickup();
         assert_eq!(
             &g.messages[g.messages.len() - 2..],
-            ["ne jest мѣста", "tu: сребрьноѥ зелиѥ"]
+            ["не ѥстъ мѣста", "тоу: свѣтьлоѥ зелиѥ"]
         );
 
         g.floor_items.clear();
         g.pickup();
-        assert_eq!(g.messages.last().unwrap(), "tu ničego ne jest");
+        assert_eq!(g.messages.last().unwrap(), "ту ничесоже не ѥстъ");
     }
 
     #[test]
@@ -11656,7 +11707,7 @@ mod tests {
                 .messages
                 .last()
                 .unwrap()
-                .starts_with("ne možeš.  Letiš nad земл")
+                .starts_with("не достоиши.  Летиши над земл")
         );
 
         let mut gold_game = Game::new(2091);
@@ -11675,7 +11726,7 @@ mod tests {
         gold_game.dungeon.rooms[room as usize].gold_value = 123;
 
         assert_eq!(gold_game.pickup(), CommandResult::TURN);
-        assert_eq!(gold_game.messages.last().unwrap(), "nahodiš 123 златицꙑ");
+        assert_eq!(gold_game.messages.last().unwrap(), "оузьриши 123 златика");
         assert_eq!(gold_game.dungeon.rooms[room as usize].gold_value, 0);
 
         gold_game.options.terse = true;
@@ -11683,7 +11734,7 @@ mod tests {
         more_gold.pos = Some(gold_game.player.pos);
         gold_game.floor_items.push(more_gold);
         gold_game.pickup();
-        assert_eq!(gold_game.messages.last().unwrap(), "7 златицъ");
+        assert_eq!(gold_game.messages.last().unwrap(), "7 златикъ");
     }
 
     #[test]
@@ -11703,7 +11754,7 @@ mod tests {
         assert!(g.floor_items.iter().any(|item| item.id == food_id));
         assert_eq!(
             g.messages.last().map(String::as_str),
-            Some("stųpaješ na просфорѫ трапезꙑ")
+            Some("идеши на опрѣснъкъ")
         );
     }
 
@@ -11732,7 +11783,7 @@ mod tests {
         g.drain_level();
 
         assert_eq!(g.end, EndState::Dead);
-        assert_eq!(g.death_cause.as_deref(), Some("навь"));
+        assert_eq!(g.death_cause.as_deref(), Some("бѣса"));
     }
 
     #[test]
@@ -11744,7 +11795,7 @@ mod tests {
         g.check_experience();
 
         assert_eq!(g.player.stats.level, 5);
-        assert_eq!(&g.messages[messages..], ["dostigaješ stųpene 5"]);
+        assert_eq!(&g.messages[messages..], ["доидеши чиноу 5"]);
     }
 
     #[test]
@@ -11919,7 +11970,7 @@ mod tests {
         let dagger = Item::basic(hit.id(), ItemKind::Weapon, 4);
 
         assert!(hit.thrown_attack(0, &dagger));
-        assert_eq!(hit.messages.last().unwrap(), "ножь udarjaje мрьтвьць");
+        assert_eq!(hit.messages.last().unwrap(), "ножь нападетъ мрьтвьць");
 
         let mut miss = hit.clone();
         miss.monsters[0].armor = -100;
@@ -11927,7 +11978,7 @@ mod tests {
         miss.messages.clear();
 
         assert!(!miss.thrown_attack(0, &dagger));
-        assert_eq!(miss.messages.last().unwrap(), "ножь leti mimo мрьтвьца");
+        assert_eq!(miss.messages.last().unwrap(), "ножь летитъ мимо мрьтвьца");
     }
 
     #[test]
@@ -12175,11 +12226,11 @@ mod tests {
         g.message("remember this");
 
         g.execute(Command::Unknown('x'));
-        assert_eq!(g.messages.last().unwrap(), "nepraviľna komanda 'x'");
+        assert_eq!(g.messages.last().unwrap(), "зълаꙗ заповѣдь 'x'");
         assert_eq!(g.recall_message, "remember this");
 
         g.execute(Command::Wizard(WizardCommand::Down));
-        assert_eq!(g.messages.last().unwrap(), "nepraviľna komanda '^D'");
+        assert_eq!(g.messages.last().unwrap(), "зълаꙗ заповѣдь '^D'");
         assert_eq!(g.recall_message, "remember this");
     }
 

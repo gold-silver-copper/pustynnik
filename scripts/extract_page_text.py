@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
-"""Extract human-visible Interslavic text from web/index.html (WEBPAGE_PROMPT.md).
+"""Extract human-visible prose from web/index.html for the OCS gate.
 
-Emits one line per text block to stdout for slovowiki check-text. Skipped on
-purpose: <style> and <kbd> contents (CSS and key letters), tokens containing
-digits (versions, level numbers), all-caps acronyms (BSD), and JS string
-literals without non-ASCII letters (event names, paths — Interslavic prose
-always carries at least one diacritic).
+Emits one line per text block. Skipped on purpose: <style> and <kbd> contents,
+tokens containing digits, all-caps acronyms, and ASCII-only JS strings.
 """
 
 import re

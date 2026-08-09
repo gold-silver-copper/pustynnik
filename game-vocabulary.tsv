@@ -1,0 +1,87 @@
+concept	lemma	part_of_speech	sense_id	status	notes
+potion	зелиѥ	noun	en-зельѥ-cu-noun-lgRNlzS2#33fbd418954e0abc	thematic	A fresh plant or herb replaces the generic alchemical potion.
+scroll	писмѧ	noun	en-писмѧ-cu-noun-7ocRBeh1#727bc22b22a5d91d	thematic	An attested writing replaces the modern generic scroll label.
+ring	прьстꙑ	noun	en-прьстень-cu-noun-Frl0WDFV#402bd572b7db9b9e	attested	Canonical dictionary lemma; the source page spelling is прьстень.
+wand	жьзлъ	noun	en-жьзлъ-cu-noun-OSap9hCD#377b01e88371a17b	thematic	The attested stick or staff is the short magical implement.
+staff	палица	noun	en-палица-cu-noun-FWIgZUPa#bfff05b27f891843	attested	Attested staff.
+amulet	крьстъ	noun	en-крьстъ-cu-noun-s5hpUrFF#0de7b74c88e0760d	thematic	The quest amulet is reimagined as the Cross of Saint Clement.
+food ration	опрѣснъкъ	noun	en-опрѣснъкъ-cu-noun-sA6IT~cX#90520ccfebacfc07	thematic	An attested unleavened loaf replaces the unsupported prosphora label.
+food	пищꙗ	noun	en-пища-cu-noun-wfAmWC~m#78ff6bd34cacc822	attested	Attested food noun.
+gold coin	златикъ	noun	en-златикъ-cu-noun-LNl6qc2t#7118465019a0a01f	attested	Attested gold coin.
+monster	бѣсъ	noun	en-бѣсъ-cu-noun-DYuM~Bqu#20fb429e46b7492d	thematic	The generic hostile creature is rendered as a demon or evil spirit.
+trap	сѣть	noun	en-сѣть-cu-noun-CwoTWp2s#611094a1b6203130	attested	Attested snare or trap.
+hermit	поустиньникъ	noun	en-поустиньникъ-cu-noun-5hI~K0b0#5fabb005f5a377a2	attested	Attested desert-dwelling hermit and corrected game title.
+dungeon cave	пещера	noun	en-пещера-cu-noun-Tdg~0Lmq#309f24953a9a3593	attested	The sense explicitly includes cave, cavern, and dungeon.
+dungeon map	образъ	noun	en-образъ-cu-noun-YQXWzHav#2b79d797fb89c37d	thematic	The visible dungeon map is an image, not the writing item.
+Saint Clement	Климентъ	proper-name	-	proper-name	Historical quest-relic name retained as a project proper name.
+aquator	к҄итъ	noun	en-китъ-cu-noun-pdKuKG0N#5d1654cc79479789	thematic	The aquatic monster becomes an attested whale.
+bat	пътица	noun	en-пътица-cu-noun-elF57swP#5698748d87a24a0a	thematic	The flying monster becomes the attested generic bird.
+centaur	кон҄ь	noun	en-конь-cu-noun-~WKGK23C#3a173c9c68258877	thematic	The centaur is represented by its attested horse element.
+dragon	змии	noun	en-змии-cu-noun-qcQ76UjF#365b0d58a026332c	attested	Attested dragon sense.
+emu	вранъ	noun	en-вранъ-cu-noun-CSzaOQtH#304d548832f141e1	thematic	The modern bird becomes an attested raven.
+venus flytrap	моуха	noun	en-моуха-cu-noun-9N69t6t9#8615a466822dfecc	thematic	The anachronistic plant monster becomes the fly it catches.
+griffin	орьлъ	noun	en-орьлъ-cu-noun-5ztI91C-#a1df425cdc58d42c	thematic	The unsupported griffin becomes an attested eagle.
+hobgoblin	неприꙗзнь	noun	en-неприꙗзнь-cu-noun-aNpBZ7DN#9f3478e39b7922e0	thematic	The fantasy goblin becomes an attested devil.
+ice monster	медвѣдь	noun	en-медвѣдь-cu-noun-vJi7UOgJ#9de1b66f35398e5f	thematic	The cold monster is reimagined as a cold bear.
+jabberwock	скотъ	noun	en-скотъ-cu-noun-q5GoLRTP#f5489675ecebd054	thematic	The invented creature becomes an attested animal.
+kestrel	акридъ	noun	en-акридъ-cu-noun-Pedxb04o#ec8480ab64ec5510	thematic	The unsupported bird name becomes an attested locust.
+leprechaun	тать	noun	en-тать-cu-noun-jdKa3ZmS#0fa68c49f7cf15ef	thematic	The gold-stealing creature becomes an attested thief.
+medusa	змиꙗ	noun	en-змиꙗ-cu-noun-U419n-eO#faf2520459012f14	thematic	The snake-haired monster becomes an attested snake.
+nymph	доухъ	noun	en-доухъ-cu-noun-pomZrdMl#9d9c3fcd91dfd4ca	thematic	The unsupported nymph becomes an attested spirit.
+orc	тоуръ	noun	en-тоуръ-cu-noun-xnwSY2UU#94b3d51b0e7bb40e	thematic	The fantasy humanoid becomes an attested bull.
+phantom	проказа	noun	en-проказа-cu-noun-vxQeszUG#46e7d1d2dcdfce7a	thematic	The phantom becomes an attested demon.
+quagga	волъ	noun	en-волъ-cu-noun-HdFP~Dww#232976ccb93e5907	thematic	The extinct modern animal becomes an attested ox.
+rattlesnake	чрьвь	noun	en-чрьвь-cu-noun-ua8Xr0~F#43059bd99b1ed303	thematic	The unsupported species becomes a great worm.
+snake	жаба	noun	en-жаба-cu-noun-dPpTJ8wP#88827721f4298b9d	thematic	A second reptile slot becomes an attested frog to keep appearances distinct.
+troll	исполинъ	noun	en-исполинъ-cu-noun-CxMuovbN#834802dd88365403	thematic	The troll becomes an attested giant.
+black unicorn	еднорогъ	noun	en-еднорогъ-cu-noun-xstQ5-6g#b0238f079f0bf4f3	thematic	The source attests unicorn; the runtime supplies the black descriptor.
+vampire	мрьтвьць	noun	en-мрьтвьць-cu-noun-QsdTlq8d#931fbe68b187a597	thematic	The unsupported vampire becomes an attested corpse.
+wraith	бѣсъ	noun	en-бѣсъ-cu-noun-DYuM~Bqu#20fb429e46b7492d	thematic	The wraith becomes an attested evil spirit.
+xeroc	хꙑщьникъ	noun	en-хꙑщьникъ-cu-noun-lJnmrv-y#cad1d0fb44a13962	thematic	The invented monster becomes an attested predator.
+yeti	влькъ	noun	en-влькъ-cu-noun-92thuWLb#4d721f728d3f62b3	thematic	The modern cryptid becomes an attested wolf.
+zombie	мрьтвьць	noun	en-мрьтвьць-cu-noun-QsdTlq8d#931fbe68b187a597	thematic	The modern loan is replaced with the attested corpse noun.
+mace	палица	noun	en-палица-cu-noun-j1PdkUzt#1b2b705b0aa9ae33	thematic	The mace is represented by an attested stick.
+long sword	мечь	noun	en-мечь-cu-noun-pExHse4k#d4545240bb212299	attested	The head noun is an attested sword; the runtime adds long.
+short bow	лѫкъ	noun	en-лѫкъ-cu-noun-mT6VxyaR#60ed457f1627fdca	attested	The head noun is an attested weapon bow; the runtime adds short.
+arrow	стрѣла	noun	en-стрѣла-cu-noun-hk6jn-fi#8d5144d050318130	attested	Attested arrow.
+dagger	ножь	noun	en-ножь-cu-noun-PU0QHNfq#f3b8a87c4c210ecc	thematic	The unsupported dagger is represented by an attested knife.
+two handed sword	мечь	noun	en-мечь-cu-noun-pExHse4k#d4545240bb212299	thematic	The attested sword receives a great-size descriptor.
+dart	дрьколь	noun	en-дрьколь-cu-noun-jyzJNrGW#b40f120e37ae6c0c	thematic	The unsupported dart becomes an attested spear.
+shuriken	камꙑ	noun	en-камꙑ-cu-noun-3D1Q2o2s#f675aabe80edabc2	thematic	The anachronistic shuriken becomes an attested throwing stone.
+spear	копиѥ	noun	en-копиѥ-cu-noun-jyzJNrGW#f44c0deef75e2c1a	attested	Attested spear.
+armor garment	одежда	noun	en-одежда-cu-noun-EtJk3gml#5e73082ea6354437	thematic	Singular clothing replaces the plural-only armour lemma in singular item slots.
+chain mail	пленица	noun	en-пленица-cu-noun-lBSIax6~#450331d3e079bd02	thematic	The mail appearance is represented by an attested chain.
+plate armor	щитъ	noun	en-щитъ-cu-noun-BypibtLW#ae87ef780723afbc	thematic	The heaviest armour slot becomes an attested shield.
+trapdoor	пропасть	noun	en-пропасть-cu-noun-DgYuTC7k#588d08ffc50947f0	thematic	The trapdoor opens onto an attested abyss.
+arrow trap	осило	noun	en-осило-cu-noun-o-PLJXHp#0a04f452ff6d4a32	thematic	Attested snare with a narrow runtime descriptor.
+sleeping gas trap	ловъ	noun	en-ловъ-cu-noun-8UY4JFCk#04999e6292ad03d0	thematic	Attested trap with a quiet runtime descriptor.
+bear trap	мрѣжа	noun	en-мрѣжа-cu-noun-oIoPy96v#ababacd50c2a4dae	thematic	Attested net with a fierce runtime descriptor.
+teleport trap	врьтьпъ	noun	en-врътъпъ-cu-noun-uJoZnqgb#49ea65d49dea7051	thematic	The teleport trap becomes an attested cave opening.
+poison dart trap	ꙗма	noun	en-ꙗма-cu-noun-ZO7qm4FQ#d1e1be980040eaa6	thematic	Attested pit with an evil runtime descriptor.
+rust trap	ровъ	noun	en-ровъ-cu-noun-d4Y1e4I5#1f7bb9acbfcfed03	thematic	Attested ditch with an old runtime descriptor.
+mysterious trap	пропадь	noun	en-пропадь-cu-noun-rVam80xy#d13ee8e69f91ec50	thematic	Attested ravine with a secret runtime descriptor.
+white appearance	бѣлъ	adjective	en-бѣлъ-cu-adj-AY-pakRx#a9ff2a91d07791de	attested	Attested white descriptor.
+black appearance	чрьнъ	adjective	en-чрьнъ-cu-adj-wAbH46sU#97b17d3b2233c435	attested	Attested black descriptor.
+red appearance	чрьвл҄енъ	adjective	en-чрьвленъ-cu-adj-sfUaUR8d#689ae8600002bc8b	attested	Attested red descriptor.
+blue appearance	син҄ь	adjective	en-синь-cu-adj-Fkd2iMDg#6794799a5f5ef31a	attested	Attested blue descriptor.
+gray appearance	сѣръ	adjective	en-сѣръ-cu-adj-DpLWn5uV#6524faf4f79e4334	attested	Attested gray descriptor.
+green appearance	зеленъ	adjective	en-зеленъ-cu-adj-ukeIsiaq#e8afb780b9edb349	attested	Attested green descriptor.
+yellow appearance	жлътъ	adjective	en-жлътъ-cu-adj-xoWiybqy#319c5dee2e9fafaa	attested	Attested yellow descriptor.
+orange appearance	пламѣнъ	adjective	en-пламѣнъ-cu-adj-MsCIzMAs#c46ca2f199536d22	thematic	The unsupported modern orange label becomes fiery.
+brown appearance	смѣдъ	adjective	en-смѣдъ-cu-adj--gayp8f0#444a1cd5da2082ee	attested	Attested bronze or dim-brown descriptor.
+silver appearance	свѣтьлъ	adjective	en-свѣтьлъ-cu-adj-hY87-Urs#28fd9f0a061607e9	thematic	The unsupported derived silver descriptor becomes bright.
+pink appearance	блѣдъ	adjective	en-блѣдъ-cu-adj-PmgF2eb3#4fe2179b55b7f28e	thematic	The modern pink label becomes pale.
+violet appearance	тьмьнъ	adjective	en-тьмьнъ-cu-adj-5rtWib7s#89300e16b9b32f97	thematic	The modern violet label becomes dark.
+golden appearance	златьнъ	adjective	en-златьнъ-cu-adj-v6mV8DgG#b8370cd105557c75	attested	Attested golden descriptor.
+honey appearance	сладъкъ	adjective	en-сладъкъ-cu-adj-uQQ8Fq82#13a0fbd8a428dafa	thematic	The honey label becomes the attested sweet quality.
+clear appearance	авьнъ	adjective	en-авьнъ-cu-adj-kTpMuRvi#168ac08333a048c5	attested	Attested clear descriptor.
+cherry appearance	кꙑсѣлъ	adjective	en-кꙑсѣлъ-cu-adj-464HgroA#95d91eb9c7b94aa8	thematic	The unsupported cherry color becomes tart.
+purple appearance	прѣсвѣтьлъ	adjective	en-прѣсвѣтьлъ-cu-adj-jVaUe0CL#e92103a334b1cf22	thematic	The unsupported purple label becomes very bright.
+aquamarine appearance	стоуденъ	adjective	en-стоуденъ-cu-adj-4nLe7N5y#bd15b2356df2982e	thematic	The unsupported gemstone color becomes cold.
+emerald appearance	чистъ	adjective	en-чистъ-cu-adj-OwZoBPbR#9b6a22d1f4551cf4	thematic	The unsupported gemstone color becomes clean.
+ruby appearance	горькъ	adjective	en-горькъ-cu-adj-u-jpUx4B#da6507535c44df69	thematic	The unsupported gemstone color becomes bitter.
+azure appearance	сланъ	adjective	en-сланъ-cu-adj-Ajd0ImXq#f8f38bae62fd75e7	thematic	The unsupported azure label becomes salty.
+milky appearance	топлъ	adjective	en-топлъ-cu-adj-DwqkCMGD#32d42621203510b5	thematic	The milky label becomes warm.
+ashen appearance	тинавъ	adjective	en-тинавъ-cu-adj-A7TMPYO1#d5631587dc1d995f	thematic	The unsupported ashen label becomes muddy.
+dark appearance	несвѣтьлъ	adjective	en-несвѣтьлъ-cu-adj-5rtWib7s#db0d3f3ba7feff5b	attested	Attested dark descriptor.
+light appearance	льгъкъ	adjective	en-льгъкъ-cu-adj-macCYXLU#f253e6212054294c	attested	Attested light descriptor.

@@ -13,9 +13,9 @@ All notable changes since the public launch of Pustynnik. Times are PDT.
   the widest sidebar (20, 24 or 32 columns) whose map scale stays within 8% of
   what stacked would achieve, with a hysteresis band so dragging a window edge
   cannot flap between the two.
-- **Spelled-out status labels** in the sidebar: `Stųpenj`, `Zlåto`, `Zdråvje`,
-  `Sila`, `Brȯnja`, `Izkušeńje`, one per line. The stacked row keeps Rogue's
-  abbreviations, which are all that fit in 80 columns.
+- **Spelled-out OCS status labels** in the sidebar: `Мѣсто`, `Злато`,
+  `Съдравьѥ`, `Сила`, `Брънѩ`, `Искоусъ`, one per line. The stacked row uses
+  compact OCS abbreviations, which are all that fit in 80 columns.
 - **Message scrollback** in the sidebar: the current event text plus the
   messages already shown, filling the column above the status block.
 - **Pinch to zoom and drag to pan** on touch. Two fingers zoom the map about
@@ -30,7 +30,7 @@ All notable changes since the public launch of Pustynnik. Times are PDT.
   in a corridor pressing `s`. The two depth-scaled secrecy rolls, the four
   hidden `Terrain` variants, and the `F_REAL`-equivalent state are all deleted.
 - `s` still searches, but only for adjacent hidden traps — its help entry is now
-  `iskati pasti`. Traps themselves are unchanged: still hidden until found or
+  `оузьрѣти сѣти`. Traps themselves are unchanged: still hidden until found or
   stepped on.
 
 This is a deliberate divergence from Rogue 5.4.5, recorded in
@@ -40,6 +40,14 @@ stream, so a given seed now produces a different — equally valid — dungeon;
 
 ### Changed
 
+- Corrected several high-frequency language errors against the compiled OCS
+  dictionary: `златикъ` is now the gold coin, `пищꙗ` is generic food,
+  `образъ` is the dungeon map image, and a ration is `опрѣснъкъ`, an attested
+  unleavened loaf. Command categories, action labels,
+  status labels, and hunger states now use OCS vocabulary directly.
+- All player-facing templates and lexical keys are now direct Cyrillic OCS; the
+  former presentation transliterator has been removed. Actual command keys
+  remain Latin in the help screen's key column.
 - The map is now its own grid layered over the text grid, so zoom scales the
   map without touching the sidebar, the action sheets, or the modals — they keep
   their size and their 44-pixel targets at every zoom level.
@@ -189,8 +197,8 @@ and 0 agreement errors. (#25, #27)
 ## Before launch
 
 For history prior to 2026-07-24, see PRs #2–#23: the embeddable WASM build (#2),
-gameplay UI and item menus (#3), the full Interslavic translation and style
-passes (#4–#11, #18–#22), the `interslavic` crate upgrades (#10, #13), monster
+gameplay UI and item menus (#3), the earlier translation and style passes
+(#4–#11, #18–#22), former language-engine upgrades (#10, #13), monster
 wake and doorway-freeze AI fixes (#8), GitHub Pages deployment for
 grift.rs/pustynnik (#14, #17), the 82% web-build size reduction (#16), and the
 original touch controls and tap travel (#23).

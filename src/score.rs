@@ -265,13 +265,13 @@ pub fn read(path: &Path) -> io::Result<Vec<ScoreEntry>> {
 }
 pub fn format(scores: &[ScoreEntry]) -> String {
     let mut out = format!(
-        "{} 10 {}:\nRezultat Imę\n",
-        crate::lang::speak("⟨sup:dobry:čarovnik:gen:pl:U⟩"),
-        crate::lang::speak("⟨n:mŕzavec:gen:pl⟩")
+        "{} 10 {}:\nКоньчина Имѧ\n",
+        crate::lang::speak("⟨sup:добръ:чародѣи:gen:pl:U⟩"),
+        crate::lang::speak("⟨n:поустиньникъ:gen:pl⟩")
     );
-    // "na" + locative; the noun is inflected at runtime (player names and
+    // OCS "на" + locative; the noun is inflected at runtime (player names and
     // death causes are inserted verbatim, never routed through speak()).
-    let on_level = crate::lang::speak("na ⟨n:stųpenj:loc⟩");
+    let on_level = crate::lang::speak("на ⟨n:чинъ:loc⟩");
     for (i, s) in scores.iter().enumerate() {
         out.push_str(&format!(
             "{:2} {:5} {}: {} {on_level} {}",
@@ -284,7 +284,7 @@ pub fn format(scores: &[ScoreEntry]) -> String {
         if matches!(s.reason, Reason::Killed | Reason::KilledWithAmulet)
             && let Some(cause) = &s.cause
         {
-            out.push_str(&format!(" od {cause}"));
+            out.push_str(&format!(" отъ {cause}"));
         }
         out.push_str(".\n")
     }
@@ -292,10 +292,10 @@ pub fn format(scores: &[ScoreEntry]) -> String {
 }
 fn reason_text(reason: Reason) -> String {
     match reason {
-        Reason::Killed => "smŕť".into(),
-        Reason::Quit => "izhod".into(),
-        Reason::Winner => crate::lang::speak("⟨a:pȯlny:poběda:nom⟩ ⟨n:poběda:nom⟩"),
-        Reason::KilledWithAmulet => crate::lang::speak("smŕť s ⟨n:amulet:ins:U⟩"),
+        Reason::Killed => "съмрьть".into(),
+        Reason::Quit => "изити".into(),
+        Reason::Winner => crate::lang::speak("⟨a:пльнъ:побѣда:nom⟩ ⟨n:побѣда:nom⟩"),
+        Reason::KilledWithAmulet => crate::lang::speak("съмрьть съ ⟨n:крьстъ:ins:U⟩"),
     }
 }
 
@@ -452,13 +452,13 @@ mod tests {
             score: 123,
             name: "rogue".into(),
             reason: Reason::KilledWithAmulet,
-            cause: Some("drakona".into()),
+            cause: Some("змиꙗ".into()),
             level: 26,
             when: 0,
         }];
         let rendered = format(&scores);
         assert!(rendered.contains("Крьст"));
-        assert!(rendered.contains("stųpeni 26 od drakona."));
+        assert!(rendered.contains("чиноу 26 отъ змиꙗ."));
     }
 
     #[test]

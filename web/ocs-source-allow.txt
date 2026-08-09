@@ -1,0 +1,4 @@
+# Reviewed proper-name forms used by the Cross of Saint Clement.
+# Technical interface tokens are removed by extract_ocs_source_text.py.
+Климентъ
+Климента

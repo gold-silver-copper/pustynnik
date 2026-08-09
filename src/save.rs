@@ -27,13 +27,13 @@ pub fn decode_game(bytes: &[u8]) -> io::Result<Game> {
     if game.save_version != 14 {
         return Err(io::Error::new(
             io::ErrorKind::InvalidData,
-            "nepodpirana verzija ⟨n:sȯhranjeńje:gen⟩",
+            crate::lang::speak("⟨a:зълъ:образъ:nom⟩ ⟨n:образъ:nom⟩ ⟨n:писмѧ:gen⟩"),
         ));
     }
     if game.end != crate::game::EndState::Playing || game.player.stats.hp <= 0 {
         return Err(io::Error::new(
             io::ErrorKind::InvalidData,
-            "ne možno obnoviti dokončenų ili mrtvų igrų",
+            crate::lang::speak("не достоꙗти възнести ⟨n:дѣло:acc⟩"),
         ));
     }
     Ok(game)

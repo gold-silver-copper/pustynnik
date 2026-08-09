@@ -110,7 +110,7 @@ fn held_repeat_keys() -> impl Iterator<Item = (KeyCode, char)> {
 
 fn version_message(game: &Game) -> String {
     format!(
-        "Пустыньникъ 0.1.0 · Rogue 5.4.5 · пещера {} · {ROGUE_RELEASE}",
+        "Поустиньникъ 0.1.0 · пещера {} · {ROGUE_RELEASE}",
         game.dungeon_number
     )
 }
@@ -138,7 +138,7 @@ fn message_display_text(text: &str) -> String {
     };
     let second = chars.next().map(|(_, ch)| ch);
     if first.is_lowercase() && second != Some(')') {
-        // Unicode-aware: ž/č/š-initial messages must capitalize too.
+        // Unicode-aware: Cyrillic-initial messages must capitalize too.
         displayed.replace_range(0..first.len_utf8(), &first.to_uppercase().to_string());
     }
     displayed
@@ -150,17 +150,17 @@ fn wizard_password_matches(input: &str) -> bool {
 
 fn password_prompt(pending: Pending) -> String {
     if pending == Pending::StartupPassword {
-        speak("parola ⟨n:čarovnik:gen⟩: ")
+        speak("⟨n:слово:nom⟩ ⟨n:чародѣи:gen⟩: ")
     } else {
-        speak("parola ⟨n:čarovnik:gen:U⟩: ")
+        speak("⟨n:слово:nom:U⟩ ⟨n:чародѣи:gen:U⟩: ")
     }
 }
 
 fn call_prompt(game: &Game) -> String {
     if game.options.terse {
-        "nazvati: ".into()
+        "зъвати: ".into()
     } else {
-        speak("kako ⟨v2:hotěti⟩ to nazvati? ")
+        speak("како ⟨v2:хотѣти⟩ то зъвати? ")
     }
 }
 
@@ -1246,16 +1246,16 @@ fn selected_seed(fallback: u64, options: &pustynnik::game::Options) -> u64 {
 #[cfg(not(target_arch = "wasm32"))]
 fn usage(program: &str, options: &pustynnik::game::Options) -> String {
     format!(
-        "Upotrěba: {program} [-SrdVh] [-s [fajl_rezultatov]] [fajl_shrånjeńja]\n\n\
-         \t-S\t\tpri signalu izhod bez shrånjeńja\n\
-         \t-r\t\tignoruje sę (kompatibilnosť)\n\
-         \t-s [fajl]\tpokazati spisȯk rezultatov\n\
-         \t-d\t\tubiti igrača i råzsčitati rezultat\n\
-         \t-h\t\tpokazati tutų pomoć\n\
-         \t-V\t\tpokazati verzijų\n\
-         \t[fajl]\tobnoviti igrų (standardno: {})\n\n\
-         Standardny fajl rezultatov: {}\n\
-         Пустыньникъ 0.1.0 · Rogue 5.4.5 · {ROGUE_RELEASE}",
+        "Поустиньникъ: {program} [-…] [-съ [писмѧ]] [писмѧ]\n\n\
+         \t-Съ\t\tпри знамениѥ безъ дѣло\n\
+         \t-r\t\tбезъ дѣла (древлѥ)\n\
+         \t-съ [писмѧ]\tоузьрѣти коньчина\n\
+         \t-d\t\tоубити поустиньникъ и чьсти коньчина\n\
+         \t-h\t\tоузьрѣти помощь\n\
+         \t-Въ\t\tоузьрѣти образъ\n\
+         \t[писмѧ]\tвъзнести дѣло (писмѧ: {})\n\n\
+         Писмѧ коньчина: {}\n\
+         Поустиньникъ 0.1.0 · {ROGUE_RELEASE}",
         options.save_file, options.score_file
     )
 }
@@ -1270,8 +1270,8 @@ fn main() {
         Ok(startup) => startup,
         Err(flag) => {
             eprintln!(
-                "{program}: BLŲD: {} -- {flag}",
-                speak("⟨a:nepraviľny:opcija:nom⟩ ⟨n:opcija:nom⟩")
+                "{program}: БѢДА: {} -- {flag}",
+                speak("⟨a:зълъ:волꙗ:nom⟩ ⟨n:волꙗ:nom⟩")
             );
             eprintln!("{}", usage(&program, &options));
             std::process::exit(3);
@@ -1296,7 +1296,7 @@ fn main() {
                 eprintln!(
                     "{}",
                     speak(
-                        "BLŲD: pųť ⟨n:fajl:gen⟩ ⟨n:rezultat:gen:pl⟩ ⟨v3:imati⟩ vyše 80 ⟨n:znak:gen:pl⟩"
+                        "⟨n:бѣда:nom:U⟩: ⟨n:пѫть:nom⟩ ⟨n:писмѧ:gen⟩ ⟨n:коньчина:gen:pl⟩ ⟨v3:приѩти⟩ вꙑше 80 ⟨n:знамениѥ:gen:pl⟩"
                     )
                 );
                 std::process::exit(4);
@@ -1308,7 +1308,7 @@ fn main() {
                 Err(error) => {
                     eprintln!(
                         "{} {}: {error}",
-                        speak("Ne možno čitati spisȯk ⟨n:rezultat:gen:pl⟩"),
+                        speak("Не достоꙗти чьсти ⟨n:писмѧ:acc⟩ ⟨n:коньчина:gen:pl⟩"),
                         path.display()
                     );
                     std::process::exit(10);
@@ -1323,8 +1323,8 @@ fn main() {
             game.player.gold = (game.rng.rnd(60) + 2) as i32;
             game.death_cause = Some(pustynnik::lang::phrase(
                 &pustynnik::lang::MONSTER_LEX[1],
-                interslavic::Case::Gen,
-                interslavic::Number::Singular,
+                old_church_slavonic::Case::Genitive,
+                old_church_slavonic::Number::Singular,
             ));
             game.end = pustynnik::game::EndState::Dead;
             let table = match score::record_locked(
@@ -1335,14 +1335,14 @@ fn main() {
                 Ok(scores) => score::format(&scores),
                 Err(error) => format!(
                     "{}: {error}",
-                    speak("Ne možno čitati ili obnoviti spisȯk ⟨n:rezultat:gen:pl⟩")
+                    speak("Не достоꙗти чьсти или възнести ⟨n:писмѧ:acc⟩ ⟨n:коньчина:gen:pl⟩")
                 ),
             };
             if game.options.tombstone {
                 println!("{}\n\n{table}", tombstone_text(&game));
             } else {
                 println!(
-                    "Smŕť od {}, s {}\n\n{table}",
+                    "Съмрьть отъ {}, съ {}\n\n{table}",
                     death_cause_gen(&game),
                     gold_with(score::amount(&game) as u64)
                 );
@@ -1362,7 +1362,7 @@ fn main() {
                 eprintln!(
                     "{}",
                     speak(&format!(
-                        "Ne možno obnoviti {}: {error}",
+                        "Не достоꙗти възнести {}: {error}",
                         std::path::Path::new(&path).display()
                     ))
                 );
@@ -1379,7 +1379,7 @@ fn main() {
     if let Err(error) = ctrlc::set_handler(move || signal_flag.store(true, Ordering::SeqCst)) {
         eprintln!(
             "{}: {error}",
-            speak("Ne možno instalovati ⟨n:obsluga:acc⟩ ⟨n:signal:gen⟩")
+            speak("Не достоꙗти сътворити ⟨n:слоужьба:acc⟩ ⟨n:знамениѥ:gen⟩")
         );
     }
     let mut app = game_app(game, wizard_prompt);
@@ -1423,13 +1423,13 @@ fn main() {
         Err(error) => {
             let mut game = Game::new(seed);
             game.message(format!(
-                "ne možno obnoviti shrånjeńje iz ⟨n:prěględka:gen⟩: {error}"
+                "не достоꙗти възнести ⟨n:дѣло:acc⟩ из ⟨n:образъ:gen⟩: {error}"
             ));
             game
         }
     };
     if game.options.name.is_empty() {
-        game.options.name = "igrač".into();
+        game.options.name = "поустиньникъ".into();
     }
     game_app(game, false)
         .add_systems(
@@ -1553,7 +1553,7 @@ fn game_window_plugin() -> WindowPlugin {
 
 fn game_window() -> Window {
     let window = Window {
-        title: "Пустыньникъ — пещера Климента".into(),
+        title: "Поустиньникъ — пещера Климента".into(),
         resolution: WindowResolution::new(984, 744),
         resize_constraints: WindowResizeConstraints {
             min_width: 400.0,
@@ -1616,7 +1616,7 @@ fn handle_termination_signal(
         return;
     }
     if let Err(error) = apply_termination_signal(&mut state.game, signal.signal_quit) {
-        eprintln!("Avtomatično shrånjeńje ne udalo sę: {error}");
+        eprintln!("Не достоꙗти възнести дѣло: {error}");
     }
     request_application_exit(&mut app_exit);
 }
@@ -1676,7 +1676,7 @@ fn finalize_end(mut state: ResMut<State>) {
         Ok(scores) => score::format(&scores),
         Err(error) => format!(
             "{}: {error}",
-            speak("Ne možno čitati ili obnoviti spisȯk ⟨n:rezultat:gen:pl⟩")
+            speak("Не достоꙗти чьсти или възнести ⟨n:писмѧ:acc⟩ ⟨n:коньчина:gen:pl⟩")
         ),
     };
     if state.game.end == pustynnik::game::EndState::Dead && state.game.options.tombstone {
@@ -1690,22 +1690,23 @@ fn finalize_end(mut state: ResMut<State>) {
     }
     state.modal = Some(Modal::full_screen(match state.game.end {
         pustynnik::game::EndState::Won => format!(
-            "{}\n\n{}\nKonečny rezultat: {}\n\n{}",
+            "{}\n\n{}\n{}: {}\n\n{}",
             speak(
-                "⟨n:čestitańje:nom:pl:U⟩, ⟨v2:viděti⟩ ⟨a:dnevny:světlo:acc⟩ ⟨n:světlo:acc⟩!\n\nUspěšno ⟨v2:izhoditi⟩ iz ⟨n:temnica:gen:pl:U⟩ ⟨n:pohibel:gen:U⟩."
+                "⟨n:хвала:nom:pl:U⟩, ⟨v2:оузьрѣти⟩ ⟨a:ꙗснъ:свѣтило:acc⟩ ⟨n:свѣтило:acc⟩!\n\nСъ ⟨n:оуспѣхъ:ins:U⟩ ⟨v2:изити⟩ из ⟨n:пещера:gen:pl:U⟩ ⟨n:съмрьть:gen:U⟩."
             ),
             winner_sales_text(&state.game),
+            speak("⟨n:коньчина:nom:U⟩"),
             score::amount(&state.game),
             table
         ),
         pustynnik::game::EndState::Dead => format!(
-            "Smŕť od {}, s {}\n\n{}",
+            "Съмрьть отъ {}, съ {}\n\n{}",
             death_cause_gen(&state.game),
             gold_with(score::amount(&state.game) as u64),
             table
         ),
         pustynnik::game::EndState::Quit => format!(
-            "Izhod s {}\n\n{}",
+            "Изити съ {}\n\n{}",
             gold_with(state.game.player.gold as u64),
             table
         ),
@@ -1726,9 +1727,9 @@ fn tombstone_text(game: &Game) -> String {
         line[column..column + value.len()].copy_from_slice(&value);
     }
     let cause = death_cause_gen(game);
-    // The epitaph imperative is inflected at runtime like everything else;
-    // the stone traditionally carves it in capitals.
-    let epitaph = "ПОЧИВАИ";
+    // The dictionary does not supply an imperative for this verb, so the stone
+    // uses the attested citation form rather than inventing a cell.
+    let epitaph = "ПОЧИТИ";
     let mut lines: Vec<Vec<char>> = [
         "                       __________",
         "                      /          \\",
@@ -1738,7 +1739,7 @@ fn tombstone_text(game: &Game) -> String {
         "                  /                  \\",
         "                  |                  |",
         "                  |                  |",
-        "                  |   съмръть отъ    |",
+        "                  |   съмрьть отъ    |",
         "                  |                  |",
         "                  |       1980       |",
         "                 *|     *  *  *      | *",
@@ -1764,7 +1765,7 @@ fn tombstone_text(game: &Game) -> String {
         .join("\n")
 }
 
-/// Death cause for display after "od". Causes are stored as complete
+/// Death cause for display after `отъ`. Causes are stored as complete
 /// genitive strings (game.rs `die()`); only the internal "signal" key —
 /// which score.rs compares literally — still needs a genitive rendering.
 /// Instrumental counted phrase for "with {gold}".
@@ -1776,15 +1777,15 @@ fn gold_with(amount: u64) -> String {
     format!(
         "{} {}",
         amount,
-        pustynnik::lang::counted_in(amount, &coins, interslavic::Case::Ins)
+        pustynnik::lang::counted_in(amount, &coins, old_church_slavonic::Case::Instrumental)
     )
 }
 
 fn death_cause_gen(game: &Game) -> String {
     match game.death_cause.as_deref() {
-        Some("signal") => speak("⟨n:signal:gen⟩"),
+        Some("signal") => speak("⟨n:знамениѥ:gen⟩"),
         Some(cause) => cause.into(),
-        None => speak("⟨n:bog:gen:U⟩"),
+        None => speak("⟨n:богъ:gen:U⟩"),
     }
 }
 
@@ -1837,7 +1838,7 @@ fn winner_sales_text(game: &Game) -> String {
         pustynnik::lang::counted_in(
             game.player.gold.max(0) as u64,
             &coins,
-            interslavic::Case::Nom,
+            old_church_slavonic::Case::Nominative,
         )
     ));
     out
@@ -2164,7 +2165,7 @@ fn action_tone(command: char) -> ActionTone {
 }
 
 fn commands_heading() -> String {
-    speak("⟨n:komanda:nom:pl:U⟩")
+    speak("⟨n:заповѣдь:nom:pl:U⟩")
 }
 
 fn action_spec(
@@ -2268,7 +2269,7 @@ fn directional_action_label(command: char, origin: Pos, target: Pos) -> String {
             format!(
                 "{} {}",
                 control_label(command),
-                base.replace("<dir>", direction.trim())
+                base.replace("<пѫть>", direction.trim())
             )
         })
         .unwrap_or_else(|| format!("{} {direction}", control_label(command)))
@@ -2419,12 +2420,12 @@ fn modal_action_commands(state: &State) -> Vec<char> {
 
 fn modal_command_label(command: char) -> String {
     match command {
-        ' ' => "Dalje".into(),
-        '\u{1b}' => "^[ Escape".into(),
+        ' ' => "Далѣ".into(),
+        '\u{1b}' => "^[ Изити".into(),
         'y' => "y Da".into(),
         'n' => "n Ne".into(),
-        'l' => format!("l {}", speak("⟨a:lěvy:rųka:nom⟩")),
-        'r' => format!("r {}", speak("⟨a:pravy:rųka:nom⟩")),
+        'l' => format!("l {}", speak("⟨a:лѣвъ:рѫка:nom⟩")),
+        'r' => format!("r {}", speak("⟨a:правъ:рѫка:nom⟩")),
         command if matches!(command, 'h' | 'j' | 'k' | 'l' | 'y' | 'u' | 'b' | 'n') => {
             help_entry(command)
                 .map(command_palette_label)
@@ -2486,12 +2487,12 @@ fn prompt_choice_specs(state: &State) -> Option<(String, Vec<ActionSpec>)> {
     let pending = prompt_choice_pending(state)?;
     match pending {
         Pending::PickyInventory => {
-            Some((speak("⟨n:torba:nom:U⟩"), item_choice_specs(state, pending)))
+            Some((speak("⟨n:мѣхъ:nom:U⟩"), item_choice_specs(state, pending)))
         }
         Pending::Options(_) => {
             let modal = state.modal.as_ref()?;
             Some((
-                speak("⟨n:opcija:nom:pl:U⟩"),
+                speak("⟨n:волꙗ:nom:pl:U⟩"),
                 modal
                     .text
                     .lines()
@@ -2510,7 +2511,7 @@ fn prompt_choice_specs(state: &State) -> Option<(String, Vec<ActionSpec>)> {
             ))
         }
         pending if is_item_selection(pending) => Some((
-            speak("⟨n:prědmet:nom:pl:U⟩"),
+            speak("⟨n:вещь:nom:pl:U⟩"),
             item_choice_specs(state, pending),
         )),
         _ => None,
@@ -2620,8 +2621,8 @@ fn action_navigation_specs(
     vec![
         lead,
         navigation_spec(TouchAction::PreviousPage, "←", page > 0),
-        navigation_spec(TouchAction::NextPage, "Dalje →", page + 1 < page_count),
-        navigation_spec(TouchAction::Close, "^[ Escape", true),
+        navigation_spec(TouchAction::NextPage, "Далѣ →", page + 1 < page_count),
+        navigation_spec(TouchAction::Close, "^[ Изити", true),
     ]
 }
 
@@ -2721,14 +2722,10 @@ fn prompt_choice_overlay_layout(
         .collect();
     let navigation = vec![
         navigation_spec(TouchAction::PreviousPromptPage, "←", page > 0),
-        navigation_spec(
-            TouchAction::NextPromptPage,
-            "Dalje →",
-            page + 1 < page_count,
-        ),
+        navigation_spec(TouchAction::NextPromptPage, "Далѣ →", page + 1 < page_count),
         action_spec(
             TouchAction::Command('\u{1b}'),
-            "^[ Escape",
+            "^[ Изити",
             ActionButtonLayout::Navigation,
             ActionTone::Normal,
             0,
@@ -4539,7 +4536,7 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
             state.game.remember_message(&line);
             state.pending = Some(Pending::SlowDiscovery(next));
             state.modal = Some(Modal::full_screen(format!(
-                "{}  --Dalje--",
+                "{}  --Далѣ--",
                 message_display_text(&line)
             )));
         } else {
@@ -4602,7 +4599,7 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
                 .finish_action(pustynnik::command::CommandResult::TURN);
         }
         if state.pending == Some(Pending::Password) {
-            state.game.message("žalj");
+            state.game.message("жали");
             state.pending = None;
             state.modal = None;
             return;
@@ -4693,9 +4690,9 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
                 )));
             } else {
                 let error = if index == 6 {
-                    "(O, S ili C)"
+                    "(O, S или C)"
                 } else {
-                    "(T ili F)"
+                    "(T или F)"
                 };
                 state.modal = Some(Modal::full_screen(options_text(
                     &state.game,
@@ -4736,13 +4733,13 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
                             state.game.set_wizard(true)
                         }
                     } else if pending == Pending::Password {
-                        state.game.message("žalj")
+                        state.game.message("жали")
                     }
                 }
                 Pending::SaveFileText => {
                     if input.is_empty() {
                         state.modal =
-                            Some(remembered_inline_prompt(&mut state, "imę ⟨n:fajl:gen⟩: "));
+                            Some(remembered_inline_prompt(&mut state, "имѧ ⟨n:писмѧ:gen⟩: "));
                         return;
                     }
                     state.game.options.save_file = pustynnik::game::normalize_option_string(&input);
@@ -4750,7 +4747,7 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
                         state.pending = Some(Pending::SaveOverwrite);
                         state.modal = Some(remembered_inline_prompt(
                             &mut state,
-                            "Fajl uže jest.  ⟨v2:hotěti:U⟩ li prěpisati jego?",
+                            "⟨n:писмѧ:nom:U⟩ оуже ѥстъ.  ⟨v2:хотѣти:U⟩ ли написати?",
                         ));
                     } else {
                         save_and_maybe_exit(&mut state, &mut app_exit);
@@ -4777,9 +4774,9 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
                     format!("{}{}", call_prompt(&state.game), state.input_buffer)
                 }
                 Pending::SaveFileText => {
-                    format!("{}{}", speak("imę ⟨n:fajl:gen⟩: "), state.input_buffer)
+                    format!("{}{}", speak("имѧ ⟨n:писмѧ:gen⟩: "), state.input_buffer)
                 }
-                Pending::WizardCreateGold => format!("koliko?{}", state.input_buffer),
+                Pending::WizardCreateGold => format!("число?{}", state.input_buffer),
                 _ => unreachable!(),
             }));
             return;
@@ -4918,7 +4915,7 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
                 (Pending::SaveConfirm, 'n') => {
                     state.input_buffer.clear();
                     state.pending = Some(Pending::SaveFileText);
-                    state.modal = Some(remembered_inline_prompt(&mut state, "imę ⟨n:fajl:gen⟩: "));
+                    state.modal = Some(remembered_inline_prompt(&mut state, "имѧ ⟨n:писмѧ:gen⟩: "));
                 }
                 (Pending::SaveOverwrite, 'n') => {
                     state.pending = Some(Pending::SaveConfirm);
@@ -4926,16 +4923,12 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
                     state.modal = Some(remembered_inline_prompt(&mut state, prompt));
                 }
                 _ => {
-                    let error = if pending == Pending::SaveConfirm {
-                        "prošų, ⟨vim:odgovoriti⟩ Y ili N"
-                    } else {
-                        "Prošų, ⟨vim:odgovoriti⟩ Y ili N"
-                    };
+                    let error = "⟨vim:произнести:U⟩ Y или N";
                     state.game.message(error);
                     let prompt = if pending == Pending::SaveConfirm {
                         save_confirmation(&state.game)
                     } else {
-                        "Fajl uže jest.  ⟨v2:hotěti:U⟩ li prěpisati jego?".into()
+                        "⟨n:писмѧ:nom:U⟩ оуже ѥстъ.  ⟨v2:хотѣти:U⟩ ли написати?".into()
                     };
                     state.game.remember_message(&prompt);
                     state.modal = Some(Modal::inline_prompt(message_display_text(&prompt)));
@@ -4993,9 +4986,9 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
                 start_discoveries(&mut state, ch);
             } else {
                 let error = if state.game.options.terse {
-                    "Ne vid"
+                    "Не видъ"
                 } else {
-                    "Prošų, ⟨vim:pisati⟩ jedin iz !?=/ (ESCAPE za izhod)"
+                    "⟨vim:сътворити:U⟩ ѥдинъ из !?=/ (Изити за пѫть)"
                 };
                 state.game.message(error);
                 let prompt = discoveries_prompt(&state.game);
@@ -5014,7 +5007,7 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
             } else {
                 state
                     .game
-                    .message(format!("'{}' ne jest v ⟨n:torba:loc⟩", control_label(ch)));
+                    .message(format!("'{}' не ѥстъ въ ⟨n:мѣхъ:loc⟩", control_label(ch)));
             }
             continue_counted_command(&mut state);
             return;
@@ -5096,7 +5089,7 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
                             &state.game,
                             Some(index),
                             None,
-                            Some("(T ili F)"),
+                            Some("(T или F)"),
                         )));
                         return;
                     }
@@ -5118,7 +5111,7 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
                             &state.game,
                             Some(index),
                             None,
-                            Some("(O, S ili C)"),
+                            Some("(O, S или C)"),
                         )));
                         return;
                     }
@@ -5208,9 +5201,9 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
                         )
                     }
                     Pending::SaveFileText => {
-                        format!("{}{}", speak("Imę ⟨n:fajl:gen⟩: "), state.input_buffer)
+                        format!("{}{}", speak("Имѧ ⟨n:писмѧ:gen⟩: "), state.input_buffer)
                     }
-                    Pending::WizardCreateGold => format!("Koliko?{}", state.input_buffer),
+                    Pending::WizardCreateGold => format!("Число?{}", state.input_buffer),
                     _ => unreachable!(),
                 }));
             }
@@ -5302,9 +5295,9 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
                             if left.is_some() && right.is_some() {
                                 let terse = state.game.options.terse;
                                 state.game.message(if terse {
-                                    "uže ⟨v2:nositi⟩ dva ⟨n:pŕstenj:nom:pl⟩"
+                                    "оуже ⟨v2:нести⟩ два ⟨n:прьстꙑ:nom:pl⟩"
                                 } else {
-                                    "uže ⟨v2:imati⟩ pŕstenj na ⟨a:každy:rųka:loc⟩ ⟨n:rųka:loc⟩"
+                                    "оуже ⟨v2:приѩти⟩ прьстꙑ на ⟨a:вьсѣкъ:рѫка:loc⟩ ⟨n:рѫка:loc⟩"
                                 });
                                 pustynnik::command::CommandResult::TURN
                             } else {
@@ -5422,7 +5415,7 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
     let repeated = parsed == Command::Repeat;
     let command = if repeated {
         let Some(last) = state.game.last_command else {
-            state.game.message("ješče ne jest ⟨n:komanda:gen⟩");
+            state.game.message("еще не ѥстъ ⟨n:заповѣдь:gen⟩");
             return;
         };
         parse(last)
@@ -5484,7 +5477,7 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
             state.pending = Some(Pending::IdentifyGlyph);
             Some(remembered_inline_prompt(
                 &mut state,
-                "čto ⟨v2:hotěti⟩ opoznati? ",
+                "чьто ⟨v2:хотѣти⟩ оузьрѣти? ",
             ))
         }
         Command::Help => {
@@ -5522,26 +5515,26 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
                 if let Err(error) = std::process::Command::new(shell).status() {
                     state
                         .game
-                        .message(format!("ne možno otvoriti shell: {error}"));
+                        .message(format!("не достоꙗти раздѣлити заповѣдь: {error}"));
                 }
             }
             #[cfg(target_arch = "wasm32")]
             state
                 .game
-                .message("shell ne jest dostųpny v ⟨n:prěględka:loc⟩");
+                .message("не ⟨v2:достоꙗти⟩ раздѣлити ⟨n:заповѣдь:acc⟩ въ ⟨n:образъ:loc⟩");
             None
         }
         Command::Suspend => {
             state
                 .game
-                .message("suspend ne jest dostųpny v ⟨a:grafičny:režim:loc⟩ ⟨n:režim:loc⟩");
+                .message("не ⟨v2:достоꙗти⟩ стоꙗти въ ⟨a:ꙗснъ:чинъ:loc⟩ ⟨n:чинъ:loc⟩");
             None
         }
         Command::Quit => {
             state.pending = Some(Pending::QuitConfirm);
             Some(remembered_inline_prompt(
                 &mut state,
-                "istinno li ⟨v2:izhoditi⟩?",
+                "⟨v2:хотѣти:U⟩ ли ⟨v2:изити⟩?",
             ))
         }
         Command::Save => {
@@ -5564,7 +5557,7 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
             if cursed_weapon {
                 state
                     .game
-                    .message("ne ⟨v2:mogti⟩.  ⟨v3:izględati:U⟩, že to jest ⟨pp:proklęti:n⟩");
+                    .message("не ⟨v2:достоꙗти⟩.  ⟨v3:оузьрѣти:U⟩, же то ѥстъ ⟨pp:съмѧсти:n⟩");
                 state
                     .game
                     .finish_action(pustynnik::command::CommandResult::TURN);
@@ -5593,7 +5586,7 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
                 state.pending = Some(Pending::Password);
                 Some(remembered_inline_prompt(
                     &mut state,
-                    "parola ⟨n:čarovnik:gen:U⟩: ",
+                    "⟨n:слово:nom:U⟩ ⟨n:чародѣи:gen:U⟩: ",
                 ))
             }
         }
@@ -5601,9 +5594,9 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
             [None, None] => {
                 let terse = state.game.options.terse;
                 state.game.message(if terse {
-                    "ne jest ⟨n:pŕstenj:gen⟩"
+                    "не ѥстъ ⟨n:прьстꙑ:gen⟩"
                 } else {
-                    "ne ⟨v2:nositi⟩ ⟨nikaky:gen⟩ ⟨n:pŕstenj:gen⟩"
+                    "не ⟨v2:нести⟩ ⟨вьсѣкъ:gen⟩ ⟨n:прьстꙑ:gen⟩"
                 });
                 state
                     .game
@@ -5629,13 +5622,12 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
         },
         Command::CurrentWeapon => {
             let message =
-                current_message(&state.game, state.game.player.weapon, "⟨v2:dŕžati⟩", None);
+                current_message(&state.game, state.game.player.weapon, "⟨v2:подъѩти⟩", None);
             state.game.message(message);
             None
         }
         Command::CurrentArmor => {
-            let message =
-                current_message(&state.game, state.game.player.armor, "⟨v2:nositi⟩", None);
+            let message = current_message(&state.game, state.game.player.armor, "⟨v2:нести⟩", None);
             state.game.message(message);
             None
         }
@@ -5643,12 +5635,12 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
             for (id, verbose_where, terse_where) in [
                 (
                     state.game.player.rings[0],
-                    "na ⟨a:lěvy:rųka:loc⟩ ⟨n:rųka:loc⟩",
+                    "на ⟨a:лѣвъ:рѫка:loc⟩ ⟨n:рѫка:loc⟩",
                     "(L)",
                 ),
                 (
                     state.game.player.rings[1],
-                    "na ⟨a:pravy:rųka:loc⟩ ⟨n:rųka:loc⟩",
+                    "на ⟨a:правъ:рѫка:loc⟩ ⟨n:рѫка:loc⟩",
                     "(R)",
                 ),
             ] {
@@ -5657,7 +5649,7 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
                 } else {
                     verbose_where
                 };
-                let message = current_message(&state.game, id, "⟨v2:nositi⟩", Some(location));
+                let message = current_message(&state.game, id, "⟨v2:нести⟩", Some(location));
                 state.game.message(message);
             }
             None
@@ -5691,10 +5683,7 @@ fn keyboard(keys: Res<ButtonInput<KeyCode>>, time: Res<Time>, input: KeyboardSta
         }
         Command::Wizard(WizardCommand::Create) if state.game.wizard => {
             state.pending = Some(Pending::WizardCreateType);
-            Some(remembered_inline_prompt(
-                &mut state,
-                "vid ⟨n:prědmet:gen⟩: ",
-            ))
+            Some(remembered_inline_prompt(&mut state, "видъ ⟨n:вещь:gen⟩: "))
         }
         _ => None,
     };
@@ -5825,7 +5814,7 @@ fn resolve_quit_confirmation(state: &mut State, ch: char) {
 }
 
 fn save_confirmation(game: &Game) -> String {
-    format!("shråniti fajl ({})? ", game.options.save_file)
+    format!("оставити писмѧ ({})? ", game.options.save_file)
 }
 
 #[cfg(not(target_arch = "wasm32"))]
@@ -5851,7 +5840,7 @@ fn persist_game(game: &Game) -> Result<String, String> {
     let storage = pustynnik::platform::LocalStorage::open().map_err(|error| error.to_string())?;
     save::save_to_storage(game, &game.options.save_file, &storage)
         .map_err(|error| error.to_string())?;
-    Ok(format!("slot {}", game.options.save_file))
+    Ok(format!("мѣсто {}", game.options.save_file))
 }
 
 fn finish_successful_save_with_policy(
@@ -5862,7 +5851,7 @@ fn finish_successful_save_with_policy(
 ) {
     state
         .game
-        .message(format!("igra ⟨pp:shråniti:f⟩: {destination}"));
+        .message(format!("дѣло ⟨pp:оставити:f⟩: {destination}"));
     if !request_application_exit_with_policy(app_exit, exit_enabled) {
         state.pending = None;
         state.modal = None;
@@ -5881,10 +5870,10 @@ fn save_and_maybe_exit(state: &mut State, app_exit: &mut MessageWriter<AppExit>)
         Err(error) => {
             state
                 .game
-                .message(format!("shrånjeńje ne udalo sę: {error}"));
+                .message(format!("не достоꙗти възнести писмѧ: {error}"));
             state.pending = Some(Pending::SaveFileText);
             state.input_buffer.clear();
-            state.modal = Some(remembered_inline_prompt(state, "imę ⟨n:fajl:gen⟩: "));
+            state.modal = Some(remembered_inline_prompt(state, "имѧ ⟨n:писмѧ:gen⟩: "));
         }
     }
 }
@@ -5959,7 +5948,7 @@ fn repeat_selected_command(state: &mut State, command: Command) -> bool {
             if let Some(id) = item() {
                 begin_manual_call(state, id);
             } else {
-                state.game.message("uže ne ⟨v2:imati⟩ ⟨toj:gen⟩");
+                state.game.message("оуже не ⟨v2:приѩти⟩ ⟨тъ:gen⟩");
             }
             return true;
         }
@@ -5976,7 +5965,7 @@ fn repeat_selected_command(state: &mut State, command: Command) -> bool {
             show_pending_call(state);
         }
     } else {
-        state.game.message("uže ne ⟨v2:imati⟩ ⟨toj:gen⟩");
+        state.game.message("оуже не ⟨v2:приѩти⟩ ⟨тъ:gen⟩");
         if matches!(
             command,
             Command::Quaff
@@ -6005,7 +5994,7 @@ fn begin_manual_call(state: &mut State, id: u64) {
         .find(|item| item.id == id)
         .cloned()
     else {
-        state.game.message("uže ne ⟨v2:imati⟩ ⟨toj:gen⟩");
+        state.game.message("оуже не ⟨v2:приѩти⟩ ⟨тъ:gen⟩");
         state.pending = None;
         state.modal = None;
         return;
@@ -6031,9 +6020,9 @@ fn begin_manual_call(state: &mut State, id: u64) {
         .map(str::to_owned);
     if let Some(guess) = guess {
         state.game.message(if state.game.options.terse {
-            format!("⟨pp:nazvati:n⟩ «{guess}»")
+            format!("⟨pp:зъвати:n⟩ «{guess}»")
         } else {
-            format!("⟨lp:byti:n:U⟩ ⟨pp:nazvati:n⟩ «{guess}»")
+            format!("⟨lp:бꙑти:n:U⟩ ⟨pp:зъвати:n⟩ «{guess}»")
         });
     }
     state.pending = Some(Pending::CallText(id));
@@ -6066,7 +6055,7 @@ fn show_pending_identification(state: &mut State) -> bool {
         state.game.pending_identification = None;
         state
             .game
-            .message("ne ⟨v2:imati⟩ v ⟨n:torba:loc⟩ ⟨ničto:gen⟩ za ⟨n:opoznańje:acc⟩");
+            .message("не ⟨v2:приѩти⟩ въ ⟨n:мѣхъ:loc⟩ ⟨ничьтоже:gen⟩ за ⟨n:видъ:acc⟩");
         return false;
     }
     state.modal = select_item_menu(state, Pending::Identify);
@@ -6122,7 +6111,7 @@ fn continue_counted_command(state: &mut State) {
         Command::PickyInventory => picky_inventory_prompt(state),
         Command::Wizard(WizardCommand::Create) if state.game.wizard => {
             state.pending = Some(Pending::WizardCreateType);
-            Some(remembered_inline_prompt(state, "vid ⟨n:prědmet:gen⟩: "))
+            Some(remembered_inline_prompt(state, "видъ ⟨n:вещь:gen⟩: "))
         }
         _ => {
             state.counted_command = None;
@@ -6136,9 +6125,9 @@ fn continue_counted_command(state: &mut State) {
 fn ground_inventory_modal(state: &mut State) -> Option<Modal> {
     if state.game.floor_items.is_empty() {
         state.game.message(if state.game.options.terse {
-            "⟨a:pråzdny:rųka:nom:pl⟩ ⟨n:rųka:nom:pl⟩"
+            "⟨a:праздьнъ:рѫка:nom:pl⟩ ⟨n:рѫка:nom:pl⟩"
         } else {
-            "ne ⟨v2:imati⟩ ⟨ničto:gen⟩"
+            "не ⟨v2:приѩти⟩ ⟨ничьтоже:gen⟩"
         });
         return None;
     }
@@ -6147,7 +6136,7 @@ fn ground_inventory_modal(state: &mut State) -> Option<Modal> {
         out.push_str(&state.game.inventory_name(item, false));
         out.push('\n');
     }
-    out.push_str(" --Dalje--");
+    out.push_str(" --Далѣ--");
     if state.game.options.inventory_style == pustynnik::game::InventoryStyle::Overwrite {
         Some(Modal::event_overlay_or_full_screen(out))
     } else {
@@ -6156,9 +6145,9 @@ fn ground_inventory_modal(state: &mut State) -> Option<Modal> {
 }
 fn wizard_list_prompt(game: &Game) -> String {
     if game.options.terse {
-        "kaky vid? ".into()
+        speak("⟨кꙑи:nom:m⟩ ⟨n:видъ:nom⟩? ")
     } else {
-        speak("za kaky vid ⟨v2:hotěti⟩ spisȯk? ")
+        speak("за ⟨кꙑи:acc:m⟩ ⟨n:видъ:acc⟩ ⟨v2:хотѣти⟩ ⟨n:писмѧ:acc⟩? ")
     }
 }
 fn wizard_probability_text(glyph: char) -> Option<String> {
@@ -6185,19 +6174,19 @@ fn wizard_probability_text(glyph: char) -> Option<String> {
             '/' => pustynnik::lang::stick_effect_gen(index),
             ']' => pustynnik::lang::phrase(
                 &pustynnik::lang::ARMOR_LEX[index],
-                interslavic::Case::Nom,
-                interslavic::Number::Singular,
+                old_church_slavonic::Case::Nominative,
+                old_church_slavonic::Number::Singular,
             ),
             ')' => pustynnik::lang::phrase(
                 &pustynnik::lang::WEAPON_LEX[index],
-                interslavic::Case::Nom,
-                interslavic::Number::Singular,
+                old_church_slavonic::Case::Nominative,
+                old_church_slavonic::Number::Singular,
             ),
             _ => unreachable!("the glyph was validated above"),
         };
         out.push_str(&format!("{label}: {name} ({probability}%)\n"));
     }
-    out.push_str(" --Dalje--");
+    out.push_str(" --Далѣ--");
     Some(out)
 }
 fn wizard_kind_count(kind: ItemKind) -> u8 {
@@ -6212,13 +6201,13 @@ fn wizard_kind_count(kind: ItemKind) -> u8 {
 }
 fn wizard_kind_name(kind: ItemKind) -> String {
     match kind {
-        ItemKind::Potion => speak("⟨n:napitȯk:nom⟩"),
-        ItemKind::Scroll => speak("⟨n:svitȯk:nom⟩"),
-        ItemKind::Weapon => speak("⟨n:orųžje:nom⟩"),
-        ItemKind::Armor => speak("⟨n:brȯnja:nom⟩"),
-        ItemKind::Ring => speak("⟨n:pŕstenj:nom⟩"),
-        ItemKind::Stick => speak("⟨n:posoh:nom⟩"),
-        _ => speak("⟨n:prědmet:nom⟩"),
+        ItemKind::Potion => speak("⟨n:зелиѥ:nom⟩"),
+        ItemKind::Scroll => speak("⟨n:писмѧ:nom⟩"),
+        ItemKind::Weapon => speak("⟨n:орѫжиѥ:nom⟩"),
+        ItemKind::Armor => speak("⟨n:одежда:nom⟩"),
+        ItemKind::Ring => speak("⟨n:прьстꙑ:nom⟩"),
+        ItemKind::Stick => speak("⟨n:палица:nom⟩"),
+        _ => speak("⟨n:вещь:nom⟩"),
     }
 }
 fn wizard_which_prompt(kind: ItemKind) -> String {
@@ -6229,7 +6218,7 @@ fn wizard_which_prompt(kind: ItemKind) -> String {
         (b'a' + highest - 10) as char
     };
     speak(&format!(
-        "{} ({}) — ⟨a:kaky:čislo:acc⟩ čislo ⟨v2:hotěti⟩? (0-{highest})",
+        "{} ({}) — ⟨a:кꙑи:число:acc⟩ число ⟨v2:хотѣти⟩? (0-{highest})",
         kind.glyph(),
         wizard_kind_name(kind)
     ))
@@ -6237,7 +6226,7 @@ fn wizard_which_prompt(kind: ItemKind) -> String {
 fn resolve_wizard_which(state: &mut State, kind: ItemKind, which: u8) {
     if which >= wizard_kind_count(kind) {
         let error = format!(
-            "⟨a:nepraviľny:čislo:nom⟩ čislo ({}), ješče raz",
+            "⟨a:зълъ:число:nom⟩ число ({}), еще ⟨n:кратъ:nom⟩",
             wizard_kind_name(kind)
         );
         state.game.message(&error);
@@ -6248,7 +6237,10 @@ fn resolve_wizard_which(state: &mut State, kind: ItemKind, which: u8) {
         || (kind == ItemKind::Ring && matches!(which, 0 | 1 | 7 | 8))
     {
         state.pending = Some(Pending::WizardCreateBlessing(kind, which));
-        state.modal = Some(remembered_inline_prompt(state, "blagoslovjeńje? (+,-,n) "));
+        state.modal = Some(remembered_inline_prompt(
+            state,
+            "⟨n:благословениѥ:nom:U⟩? (+,-,n) ",
+        ));
     } else {
         state.game.wizard_create(kind, which);
         state.pending = None;
@@ -6258,7 +6250,7 @@ fn resolve_wizard_which(state: &mut State, kind: ItemKind, which: u8) {
 }
 fn wizard_map_text(game: &Game) -> String {
     let mut rows = vec![vec![' '; DISPLAY_WIDTH]; 23];
-    for (x, ch) in " --Dalje--".chars().enumerate() {
+    for (x, ch) in " --Далѣ--".chars().enumerate() {
         rows[0][x] = ch;
     }
     for (pos, cell) in game.dungeon.map.iter() {
@@ -6288,7 +6280,7 @@ fn wizard_map_text(game: &Game) -> String {
 fn magic_detection_text(game: &Game) -> String {
     let mut rows = vec![vec![' '; DISPLAY_WIDTH]; 23];
     let title = speak(
-        "⟨v2:čuti:U⟩ ⟨n:blizkosť:acc⟩ ⟨n:čar:gen:pl⟩ na ⟨toj:loc⟩ ⟨n:stųpenj:loc⟩. --Dalje--",
+        "⟨v2:оузьрѣти:U⟩ ⟨n:чоувьство:acc⟩ ⟨n:знамениѥ:gen:pl⟩ на ⟨тъ:loc⟩ ⟨n:чинъ:loc⟩. --Пѫть--",
     );
     for (x, ch) in title.chars().take(DISPLAY_WIDTH).enumerate() {
         rows[0][x] = ch;
@@ -6307,7 +6299,7 @@ fn magic_detection_text(game: &Game) -> String {
 fn food_detection_text(game: &Game) -> String {
     let mut rows = vec![vec![' '; DISPLAY_WIDTH]; 23];
     let title = speak(
-        "⟨a:tvoj:nos:nom:U⟩ ⟨n:nos:nom⟩ ⟨v3:svŕběti⟩ i ⟨v2:čuti⟩ ⟨n:zapah:acc⟩ ⟨n:jeda:gen⟩. --Dalje--",
+        "⟨a:твои:носъ:nom:U⟩ ⟨n:носъ:nom⟩ ⟨v3:напасти⟩ и ⟨v2:оузьрѣти⟩ ⟨n:чоувьство:acc⟩ ⟨n:пищꙗ:gen⟩. --Пѫть--",
     );
     for (x, ch) in title.chars().take(DISPLAY_WIDTH).enumerate() {
         rows[0][x] = ch;
@@ -6325,9 +6317,9 @@ fn food_detection_text(game: &Game) -> String {
 
 fn direction_prompt(state: &mut State, pending: Pending) -> Option<Modal> {
     let prompt = if state.game.options.terse {
-        "strana: "
+        "страна: "
     } else {
-        "v ⟨ktory:acc:f⟩ ⟨n:stråna:acc⟩? "
+        "въ ⟨кꙑи:acc:f⟩ ⟨n:страна:acc⟩? "
     };
     state.pending = Some(pending);
     state.game.remember_message(prompt);
@@ -6349,16 +6341,16 @@ fn direction_menu_entries() -> impl Iterator<Item = (char, String)> {
 }
 fn ring_hand_prompt(game: &Game) -> String {
     if game.options.terse {
-        "lěvy ili pravy pŕstenj? ".into()
+        "лѣвъ или правъ прьстꙑ? ".into()
     } else {
-        speak("⟨a:lěvy:rųka:nom⟩ ⟨n:rųka:nom⟩ ili ⟨a:pravy:rųka:nom⟩ ⟨n:rųka:nom⟩? ")
+        speak("⟨a:лѣвъ:рѫка:nom⟩ ⟨n:рѫка:nom⟩ или ⟨a:правъ:рѫка:nom⟩ ⟨n:рѫка:nom⟩? ")
     }
 }
 fn retry_ring_hand(state: &mut State) {
     let error = if state.game.options.terse {
-        "L ili R"
+        "L или R"
     } else {
-        "prošų, L ili R"
+        "⟨vim:произнести:U⟩ L или R"
     };
     state.game.message(error);
     let prompt = ring_hand_prompt(&state.game);
@@ -6431,9 +6423,9 @@ fn item_menu_text(game: &Game, pending: Pending, feedback: Option<&str>) -> Opti
 fn select_item_menu(state: &mut State, pending: Pending) -> Option<Modal> {
     let Some(text) = item_menu_text(&state.game, pending, None) else {
         state.game.message(if state.game.options.terse {
-            "⟨ničto:gen⟩ ⟨a:prigodny:město:gen⟩"
+            "⟨ничьтоже:gen⟩ ⟨a:подобьнъ:мѣсто:gen⟩"
         } else {
-            "ne ⟨v2:imati⟩ ⟨ničto:gen⟩ ⟨a:prigodny:město:gen⟩"
+            "не ⟨v2:приѩти⟩ ⟨ничьтоже:gen⟩ ⟨a:подобьнъ:мѣсто:gen⟩"
         });
         state.pending = None;
         state.modal = None;
@@ -6444,7 +6436,10 @@ fn select_item_menu(state: &mut State, pending: Pending) -> Option<Modal> {
     Some(Modal::full_screen(text))
 }
 fn retry_invalid_item(state: &mut State, pending: Pending, ch: char) {
-    let error = format!("'{}' ne jest praviľny prědmet", control_label(ch));
+    let error = format!(
+        "'{}' не ѥстъ ⟨a:истъ:вещь:nom⟩ ⟨n:вещь:nom⟩",
+        control_label(ch)
+    );
     state.game.message(&error);
     state.modal = item_menu_text(&state.game, pending, Some(&message_display_text(&error)))
         .map(Modal::full_screen);
@@ -6458,7 +6453,7 @@ fn wizard_identify_prompt(state: &mut State) -> Option<Modal> {
     if state.game.player.inventory.is_empty() {
         state
             .game
-            .message("ne ⟨v2:imati⟩ v ⟨n:torba:loc⟩ ⟨ničto:gen⟩ za ⟨n:opoznańje:acc⟩");
+            .message("не ⟨v2:приѩти⟩ въ ⟨n:мѣхъ:loc⟩ ⟨ничьтоже:gen⟩ за ⟨n:видъ:acc⟩");
         None
     } else {
         state.game.pending_identification = None;
@@ -6467,7 +6462,7 @@ fn wizard_identify_prompt(state: &mut State) -> Option<Modal> {
 }
 fn wizard_charge_prompt(state: &mut State) -> Option<Modal> {
     if state.game.player.inventory.is_empty() {
-        state.game.message("⟨ničto:gen⟩ ne ⟨v2:nositi⟩");
+        state.game.message("⟨ничьтоже:gen⟩ не ⟨v2:нести⟩");
         None
     } else {
         select_item_menu(state, Pending::WizardCharge)
@@ -6479,7 +6474,7 @@ fn select_action_menu(
     empty_consumes_turn: bool,
 ) -> Option<Modal> {
     if state.game.player.inventory.is_empty() {
-        state.game.message("⟨ničto:gen⟩ ne ⟨v2:nositi⟩");
+        state.game.message("⟨ничьтоже:gen⟩ не ⟨v2:нести⟩");
         if empty_consumes_turn {
             state
                 .game
@@ -6494,8 +6489,8 @@ fn select_action_menu(
 fn equipment_text(game: &Game, title: &str, id: Option<u64>) -> String {
     let value = id
         .and_then(|id| game.player.inventory.iter().find(|i| i.id == id))
-        .map_or_else(|| speak("⟨ničto:gen⟩"), |item| game.item_name(item));
-    format!("{title}\n\n{value}\n\nEscape za izhod")
+        .map_or_else(|| speak("⟨ничьтоже:gen⟩"), |item| game.item_name(item));
+    format!("{title}\n\n{value}\n\nИзити за пѫть")
 }
 fn current_message(game: &Game, id: Option<u64>, how: &str, where_: Option<&str>) -> String {
     let location = where_
@@ -6507,27 +6502,27 @@ fn current_message(game: &Game, id: Option<u64>, how: &str, where_: Option<&str>
         let prefix = if game.options.terse {
             String::new()
         } else {
-            format!("{how} sejčas: ")
+            format!("{how} нꙑнѣ: ")
         };
         format!(
             "{prefix}{letter}) {}{location}",
             game.inventory_name(item, true)
         )
     } else if game.options.terse {
-        format!("{}{location}", speak("⟨ničto:gen⟩"))
+        format!("{}{location}", speak("⟨ничьтоже:gen⟩"))
     } else {
-        format!("ne {how} {}{location}", speak("⟨ničto:gen⟩"))
+        format!("не {how} {}{location}", speak("⟨ничьтоже:gen⟩"))
     }
 }
 #[cfg(test)]
 fn rings_text(game: &Game) -> String {
     let ring = |id: Option<u64>| {
         id.and_then(|id| game.player.inventory.iter().find(|item| item.id == id))
-            .map_or_else(|| speak("⟨ničto:gen⟩"), |item| game.item_name(item))
+            .map_or_else(|| speak("⟨ничьтоже:gen⟩"), |item| game.item_name(item))
     };
     format!(
-        "{}\n\nlěvy: {}\npravy: {}\n\nEscape za izhod",
-        speak("⟨n:pŕstenj:nom:pl:U⟩"),
+        "{}\n\nлѣвъ: {}\nправъ: {}\n\nИзити за пѫть",
+        speak("⟨n:прьстꙑ:nom:pl:U⟩"),
         ring(game.player.rings[0]),
         ring(game.player.rings[1])
     )
@@ -6581,8 +6576,9 @@ fn church_slavonic_buffer(buffer: &[char]) -> Vec<char> {
         .flat_map(|row| {
             let source: String = row.iter().collect();
             let rendered = church_slavonic_surface(&source);
-            debug_assert_eq!(source.chars().count(), rendered.chars().count());
-            rendered.chars().collect::<Vec<_>>()
+            let mut fitted = rendered.chars().take(DISPLAY_WIDTH).collect::<Vec<_>>();
+            fitted.resize(DISPLAY_WIDTH, ' ');
+            fitted
         })
         .collect()
 }
@@ -6680,7 +6676,7 @@ fn display(state: &State) -> Vec<char> {
         && modal.presentation == ModalPresentation::FullScreen
     {
         let all_lines: Vec<&str> = modal.text.lines().collect();
-        let explicit_more = all_lines.last() == Some(&" --Dalje--");
+        let explicit_more = all_lines.last() == Some(&" --Далѣ--");
         let content_count = all_lines.len() - usize::from(explicit_more);
         let remaining = content_count.saturating_sub(modal.offset);
         let has_next_page = remaining > MODAL_PAGE_ROWS;
@@ -6699,7 +6695,7 @@ fn display(state: &State) -> Vec<char> {
             write_terminal_text(&mut out, y, 0, line, DISPLAY_WIDTH);
         }
         if reserve_more {
-            write_terminal_text(&mut out, MODAL_MORE_ROW, 0, " --Dalje--", DISPLAY_WIDTH);
+            write_terminal_text(&mut out, MODAL_MORE_ROW, 0, " --Далѣ--", DISPLAY_WIDTH);
         }
         return out;
     }
@@ -6756,7 +6752,7 @@ fn display(state: &State) -> Vec<char> {
 fn modal_has_next_page(modal: &Modal) -> bool {
     let mut lines = modal.text.lines();
     let count = lines.by_ref().count();
-    let explicit_more = modal.text.lines().last() == Some(" --Dalje--");
+    let explicit_more = modal.text.lines().last() == Some(" --Далѣ--");
     count.saturating_sub(usize::from(explicit_more)) > modal.offset + MODAL_PAGE_ROWS
 }
 
@@ -6939,17 +6935,17 @@ fn status_fields(game: &Game) -> (Vec<StatusField>, &'static str) {
     let width = game.player.stats.max_hp.to_string().len();
     let fields = vec![
         StatusField {
-            short: "Stųp",
+            short: "Мѣст",
             full: STATUS_SIDEBAR_LABELS[0],
             value: game.depth.to_string(),
         },
         StatusField {
-            short: "Zlåto",
+            short: "Злато",
             full: STATUS_SIDEBAR_LABELS[1],
             value: format!("{:<5}", game.player.gold),
         },
         StatusField {
-            short: "Zdr",
+            short: "Съдр",
             full: STATUS_SIDEBAR_LABELS[2],
             value: format!(
                 "{:>width$}({:>width$})",
@@ -6957,7 +6953,7 @@ fn status_fields(game: &Game) -> (Vec<StatusField>, &'static str) {
             ),
         },
         StatusField {
-            short: "Sila",
+            short: "Сила",
             full: STATUS_SIDEBAR_LABELS[3],
             value: format!(
                 "{:>2}({})",
@@ -6965,12 +6961,12 @@ fn status_fields(game: &Game) -> (Vec<StatusField>, &'static str) {
             ),
         },
         StatusField {
-            short: "Brȯn",
+            short: "Брън",
             full: STATUS_SIDEBAR_LABELS[4],
             value: format!("{:<2}", 10 - game.player.armor_class()),
         },
         StatusField {
-            short: "Izk",
+            short: "Иск",
             full: STATUS_SIDEBAR_LABELS[5],
             value: format!(
                 "{}/{}",
@@ -7021,9 +7017,9 @@ fn inventory_modal(state: &mut State) -> Option<Modal> {
         .count();
     if pack_len == 0 {
         state.game.message(if state.game.options.terse {
-            "⟨a:pråzdny:rųka:nom:pl⟩ ⟨n:rųka:nom:pl⟩"
+            "⟨a:праздьнъ:рѫка:nom:pl⟩ ⟨n:рѫка:nom:pl⟩"
         } else {
-            "ne ⟨v2:imati⟩ ⟨ničto:gen⟩"
+            "не ⟨v2:приѩти⟩ ⟨ничьтоже:gen⟩"
         });
         return None;
     }
@@ -7055,7 +7051,7 @@ fn inventory_line(game: &Game, index: usize) -> String {
         .filter(|item| item.in_pack)
         .nth(index)
         .map_or_else(
-            || speak("⟨a:tvoj:torba:nom:U⟩ ⟨n:torba:nom⟩ jest ⟨a:pråzdny:torba:nom⟩."),
+            || speak("⟨a:твои:мѣхъ:nom:U⟩ ⟨n:мѣхъ:nom⟩ ѥстъ ⟨a:праздьнъ:мѣхъ:nom⟩."),
             |item| {
                 format!(
                     "{}) {}",
@@ -7067,7 +7063,7 @@ fn inventory_line(game: &Game, index: usize) -> String {
 }
 
 fn slow_inventory_line(game: &Game, index: usize) -> String {
-    format!("{}  --Dalje--", inventory_line(game, index))
+    format!("{}  --Далѣ--", inventory_line(game, index))
 }
 
 fn picky_inventory_prompt(state: &mut State) -> Option<Modal> {
@@ -7079,7 +7075,7 @@ fn picky_inventory_prompt(state: &mut State) -> Option<Modal> {
         .filter(|item| item.in_pack)
         .count();
     if pack_len == 0 {
-        state.game.message("⟨ničto:gen⟩ ne ⟨v2:nositi⟩");
+        state.game.message("⟨ничьтоже:gen⟩ не ⟨v2:нести⟩");
         return None;
     }
     if pack_len == 1 {
@@ -7097,9 +7093,9 @@ fn picky_inventory_prompt(state: &mut State) -> Option<Modal> {
     }
     state.pending = Some(Pending::PickyInventory);
     let prompt = if state.game.options.terse {
-        "prědmet: "
+        "вещь: "
     } else {
-        "kaky prědmet ⟨v2:hotěti⟩ viděti? "
+        "какꙑ вещь ⟨v2:хотѣти⟩ видѣти? "
     };
     state.game.remember_message(prompt);
     let items = (0..pack_len)
@@ -7123,7 +7119,7 @@ fn inventory_text(game: &Game) -> String {
         text.push_str(&inventory_line(game, index));
         text.push('\n');
     }
-    text.push_str(" --Dalje--");
+    text.push_str(" --Далѣ--");
     text
 }
 fn call_default(game: &Game, item: &pustynnik::item::Item) -> String {
@@ -7209,13 +7205,13 @@ fn discovery_lines(game: &mut Game, kind: Option<char>) -> Vec<String> {
             // "o" governs the locative; the plural form comes from lang::decl.
             let loc_pl = pustynnik::lang::decl(
                 category,
-                interslavic::Case::Loc,
-                interslavic::Number::Plural,
+                old_church_slavonic::Case::Locative,
+                old_church_slavonic::Number::Plural,
             );
             lines.push(if game.options.terse {
-                speak(&format!("⟨ničto:gen:U⟩ o {loc_pl}"))
+                speak(&format!("⟨ничьтоже:gen:U⟩ о {loc_pl}"))
             } else {
-                speak(&format!("⟨ničto:gen:U⟩ ne ⟨v2:znati⟩ o {loc_pl}"))
+                speak(&format!("⟨ничьтоже:gen:U⟩ не ⟨v2:оузьрѣти⟩ о {loc_pl}"))
             });
         }
     }
@@ -7228,7 +7224,7 @@ fn discoveries_text(game: &mut Game, kind: Option<char>) -> String {
     if !out.is_empty() {
         out.push('\n');
     }
-    out.push_str(" --Dalje--");
+    out.push_str(" --Далѣ--");
     out
 }
 
@@ -7241,7 +7237,7 @@ fn start_discoveries(state: &mut State, kind: char) {
             state.pending = Some(Pending::SlowDiscoveryPrompt);
             let prompt = discoveries_prompt(&state.game);
             state.modal = Some(Modal::inline_prompt(format!(
-                "{}  --Dalje--",
+                "{}  --Далѣ--",
                 message_display_text(&prompt)
             )));
         }
@@ -7255,7 +7251,7 @@ fn start_discoveries(state: &mut State, kind: char) {
         }
         pustynnik::game::InventoryStyle::Overwrite | pustynnik::game::InventoryStyle::Clear => {
             let mut text = lines.join("\n");
-            text.push_str("\n --Dalje--");
+            text.push_str("\n --Далѣ--");
             state.pending = Some(Pending::DiscoveryMore);
             state.modal = Some(
                 if state.game.options.inventory_style == pustynnik::game::InventoryStyle::Overwrite
@@ -7270,9 +7266,9 @@ fn start_discoveries(state: &mut State, kind: char) {
 }
 fn discoveries_prompt(game: &Game) -> String {
     if game.options.terse {
-        "kaky vid? (* za vse)".into()
+        speak("⟨кꙑи:nom:m⟩ ⟨n:видъ:nom⟩? (* за вьсѣ)")
     } else {
-        speak("za kaky vid ⟨v2:hotěti⟩ spisȯk? (* za vse)")
+        speak("за ⟨кꙑи:acc:m⟩ ⟨n:видъ:acc⟩ ⟨v2:хотѣти⟩ ⟨n:писмѧ:acc⟩? (* за вьсѣ)")
     }
 }
 
@@ -7327,29 +7323,29 @@ fn identify_glyph_text(ch: char) -> String {
     let description = if ch.is_ascii_uppercase() {
         pustynnik::lang::phrase(
             &pustynnik::lang::MONSTER_LEX[(ch as u8 - b'A') as usize],
-            interslavic::Case::Nom,
-            interslavic::Number::Singular,
+            old_church_slavonic::Case::Nominative,
+            old_church_slavonic::Number::Singular,
         )
     } else {
         match ch {
-            '|' | '-' => "stěna ⟨n:komnata:gen⟩",
-            '*' => "zlåto",
-            '%' => "stųpenišče",
-            '+' => "dvėri",
-            '.' => "tlo ⟨n:komnata:gen⟩",
-            '@' => "ty",
-            '#' => "⟨n:prohod:nom⟩",
-            '^' => "pasť",
-            '!' => "⟨n:napitȯk:nom⟩",
-            '?' => "⟨n:svitȯk:nom⟩",
-            ':' => "⟨n:jeda:nom⟩",
-            ')' => "⟨n:orųžje:nom⟩",
-            ' ' => "⟨a:tvŕdy:skala:nom⟩ ⟨n:skala:nom⟩",
-            ']' => "⟨n:brȯnja:nom⟩",
-            ',' => "⟨n:amulet:nom⟩ ⟨n:Jendor:gen⟩",
-            '=' => "⟨n:pŕstenj:nom⟩",
-            '/' => "⟨n:žezlo:nom⟩ ili ⟨n:posoh:nom⟩",
-            _ => "neznany znak",
+            '|' | '-' => "стѣна ⟨n:клѣть:gen⟩",
+            '*' => "воскъ",
+            '%' => "стѫпенишче",
+            '+' => "двьри",
+            '.' => "тло ⟨n:клѣть:gen⟩",
+            '@' => "ты",
+            '#' => "⟨n:ходъ:nom⟩",
+            '^' => "сѣть",
+            '!' => "⟨n:зелиѥ:nom⟩",
+            '?' => "⟨n:писмѧ:nom⟩",
+            ':' => "⟨n:пищꙗ:nom⟩",
+            ')' => "⟨n:орѫжиѥ:nom⟩",
+            ' ' => "⟨a:крѣпъкъ:камꙑ:nom⟩ ⟨n:камꙑ:nom⟩",
+            ']' => "⟨n:одежда:nom⟩",
+            ',' => "⟨n:крьстъ:nom⟩ ⟨n:Климентъ:gen⟩",
+            '=' => "⟨n:прьстꙑ:nom⟩",
+            '/' => "⟨n:жьзлъ:nom⟩ или ⟨n:палица:nom⟩",
+            _ => "страньно знамениѥ",
         }
         .to_string()
     };
@@ -7357,38 +7353,53 @@ fn identify_glyph_text(ch: char) -> String {
 }
 const OPTION_COUNT: usize = 13;
 const OPTION_LABELS: [(&str, &str); OPTION_COUNT] = [
+    ("⟨a:малъ:гласъ:nom:pl:U⟩ ⟨n:гласъ:nom:pl⟩", "terse"),
+    ("Игноровати писание подчас боиа", "flush"),
     (
-        "⟨a:kråtky:sȯobčeńje:nom:pl:U⟩ ⟨n:sȯobčeńje:nom:pl⟩",
-        "terse",
-    ),
-    ("Ignorovati pisańje podčas boja", "flush"),
-    (
-        "Pokazati ⟨n:pozicija:acc⟩ jedino na ⟨n:konec:loc⟩ ⟨n:běg:gen⟩",
+        "Оузьрѣти ⟨n:мѣсто:acc⟩ ѥдинъ на ⟨n:коньчина:loc⟩ ⟨n:пѫть:gen⟩",
         "jump",
     ),
-    ("Pokazati ⟨pp:osvětliti:n⟩ tlo", "seefloor"),
-    ("Slědovati ⟨n:povråt:dat:pl⟩ v ⟨n:prohod:loc:pl⟩", "passgo"),
-    ("Pokazati kamenj ⟨n:grob:gen⟩ po ⟨n:smŕť:loc⟩", "tombstone"),
-    ("Stiľ ⟨n:torba:gen⟩", "inven"),
-    ("Imę", "name"),
-    ("Ovoć", "fruit"),
-    ("Fajl ⟨n:shrånjeńje:gen⟩", "file"),
-    ("Fajl ⟨n:rezultat:gen:pl⟩", "score"),
-    ("Fajl ⟨n:zamȯk:gen⟩", "lock"),
+    ("Оузьрѣти ⟨pp:благословити:n⟩ тло", "seefloor"),
+    ("Слѣдовати ⟨n:пѫть:dat:pl⟩ въ ⟨n:ходъ:loc:pl⟩", "passgo"),
+    (
+        "Оузьрѣти камени ⟨n:гробъ:gen⟩ по ⟨n:съмрьть:loc⟩",
+        "tombstone",
+    ),
+    ("Стил ⟨n:мѣхъ:gen⟩", "inven"),
+    ("Имѧ", "name"),
+    ("Овоч", "fruit"),
+    ("Фаил ⟨n:писмѧ:gen⟩", "file"),
+    ("Фаил ⟨n:коньчина:gen:pl⟩", "score"),
+    ("Фаил ⟨n:двьри:gen⟩", "lock"),
     ("Писмѧ", "font"),
 ];
 fn option_value(game: &Game, index: usize) -> String {
     match index {
-        0 => if game.options.terse { "Da" } else { "Ne" }.into(),
-        1 => if game.options.fight_flush { "Da" } else { "Ne" }.into(),
-        2 => if game.options.jump { "Da" } else { "Ne" }.into(),
-        3 => if game.options.see_floor { "Da" } else { "Ne" }.into(),
-        4 => if game.options.passgo { "Da" } else { "Ne" }.into(),
-        5 => if game.options.tombstone { "Da" } else { "Ne" }.into(),
+        0 => if game.options.terse { "Да" } else { "Не" }.into(),
+        1 => if game.options.fight_flush {
+            "Да"
+        } else {
+            "Не"
+        }
+        .into(),
+        2 => if game.options.jump { "Да" } else { "Не" }.into(),
+        3 => if game.options.see_floor {
+            "Да"
+        } else {
+            "Не"
+        }
+        .into(),
+        4 => if game.options.passgo { "Да" } else { "Не" }.into(),
+        5 => if game.options.tombstone {
+            "Да"
+        } else {
+            "Не"
+        }
+        .into(),
         6 => match game.options.inventory_style {
-            pustynnik::game::InventoryStyle::Overwrite => "Prěpisati",
-            pustynnik::game::InventoryStyle::Slow => "Pomalo",
-            pustynnik::game::InventoryStyle::Clear => "Očistiti",
+            pustynnik::game::InventoryStyle::Overwrite => "Прѣписати",
+            pustynnik::game::InventoryStyle::Slow => "Мало",
+            pustynnik::game::InventoryStyle::Clear => "Очистити",
         }
         .into(),
         7 => game.options.name.clone(),
@@ -7446,7 +7457,7 @@ fn finish_options(state: &mut State) {
     state.input_buffer.clear();
     state.pending = Some(Pending::More);
     state.modal = Some(Modal::full_screen(format!(
-        "{} --Dalje--",
+        "{} --Далѣ--",
         options_text(&state.game, None, None, None)
     )));
 }
@@ -10203,7 +10214,7 @@ mod tests {
             .iter()
             .find(|spec| spec.action == TouchAction::Command(' '))
             .expect("completed death screen has a touch restart action");
-        assert_eq!(restart.label, "Dalje");
+        assert_eq!(restart.label, "Далѣ");
         let mut action_ui = ActionUi::default();
         let mut injected = InjectedInput::default();
         let mut deferred = DeferredTargetInput::default();
@@ -10839,8 +10850,8 @@ mod tests {
         let game = Game::new(91_038);
         assert_eq!(game.message_serial, 2);
         assert!(game.recall_message.contains('@'));
-        assert!(game.recall_message.contains("karta"));
-        assert!(game.recall_message.contains("pozicija"));
+        assert!(game.recall_message.contains("образъ"));
+        assert!(game.recall_message.contains("мѣсто"));
     }
 
     #[test]
@@ -11053,7 +11064,7 @@ mod tests {
                 "sidebar must spell out {label}"
             );
         }
-        for abbreviation in ["Stųp:", "Zdr:", "Brȯn:", "Izk:"] {
+        for abbreviation in ["Мѣст:", "Съдр:", "Брън:", "Иск:"] {
             assert!(
                 !lines.iter().any(|line| line.starts_with(abbreviation)),
                 "sidebar must not use the stacked abbreviation {abbreviation}"
@@ -11069,14 +11080,14 @@ mod tests {
     }
 
     #[test]
-    fn the_stacked_status_row_keeps_its_abbreviations_and_exact_bytes() {
+    fn the_stacked_status_row_uses_ocs_abbreviations_and_exact_bytes() {
         let state = state(90_601);
         let game = &state.game;
         let width = game.player.stats.max_hp.to_string().len();
         // The literal historic format, rebuilt here so the refactor into
         // (label, value) parts cannot quietly change a single byte.
         let expected = format!(
-            "Stųp: {}  Zlåto: {:<5}  Zdr: {:>width$}({:>width$})  Sila: {:>2}({})  Brȯn: {:<2}  Izk: {}/{}  {}",
+            "Мѣст: {}  Злато: {:<5}  Съдр: {:>width$}({:>width$})  Сила: {:>2}({})  Брън: {:<2}  Иск: {}/{}  {}",
             game.depth,
             game.player.gold,
             game.player.stats.hp,
@@ -11096,7 +11107,7 @@ mod tests {
     #[test]
     fn the_sidebar_shows_already_seen_messages_and_caps_at_the_pane() {
         let mut state = state(90_602);
-        state.visible_message = Some("nova sȯobčeńja".into());
+        state.visible_message = Some("нова съобчениа".into());
         let mut log = MessageLog::default();
         for index in 0..MESSAGE_LOG_CAPACITY * 2 {
             log.record(&format!("stara linija {index}"));
@@ -11126,11 +11137,11 @@ mod tests {
             })
             .collect();
         assert!(
-            text.iter().any(|line| line.contains("nova")),
+            text.iter().any(|line| line.contains("нова")),
             "the current message must be visible: {text:?}"
         );
         assert!(
-            text.iter().any(|line| line.starts_with("Zdråvje:")),
+            text.iter().any(|line| line.starts_with("Съдравьѥ:")),
             "the status block must be visible: {text:?}"
         );
         assert!(
@@ -11145,14 +11156,14 @@ mod tests {
         // message still held behind a --More-- gate has not been replaced, so it
         // cannot be in the log, and the log never feeds the stream back.
         let mut state = state(90_603);
-        state.modal = Some(Modal::full_screen("prva strånica\n --Dalje--"));
-        state.visible_message = Some("čekaje na Dalje".into());
+        state.modal = Some(Modal::full_screen("прьвое писмѧ\n --Пѫть--"));
+        state.visible_message = Some("стоꙗти на Пѫть".into());
         let log = MessageLog::default();
         let buffer = sidebar_buffer(&state, &log, 24, DUNGEON_ROWS);
         let text: String = buffer.iter().collect();
         assert!(
-            !text.contains("prva strånica"),
-            "modal text gated behind --Dalje-- must not leak into the sidebar"
+            !text.contains("прьвое писмѧ"),
+            "modal text gated behind --Далѣ-- must not leak into the sidebar"
         );
         // And the stacked buffer is untouched by the presence of a log.
         let stacked = display(&state);
@@ -11162,7 +11173,7 @@ mod tests {
     #[test]
     fn modals_render_the_full_page_across_both_panes() {
         let mut state = state(90_604);
-        state.modal = Some(Modal::full_screen("pomoć"));
+        state.modal = Some(Modal::full_screen("помощь"));
         let window = Vec2::new(1440.0, 900.0);
         let layout_mode = select_layout_mode(window, LayoutMode::Stacked);
         assert!(
@@ -11279,17 +11290,24 @@ mod tests {
         }
         let visible = visible.split_whitespace().collect::<Vec<_>>().join(" ");
         assert!(html.contains("<html lang=\"cu\">"));
-        assert!(visible.contains("Пустыньникъ"));
+        assert!(visible.contains("Поустиньникъ"));
         assert!(visible.contains("Крьстъ Климента"));
         assert!(visible.contains("Косни сѧ знамени @"));
-        assert!(visible.contains("Идти тамо"));
-        assert!(visible.contains("Испытати тамо"));
+        assert!(visible.contains("Ити тамо"));
+        assert!(visible.contains("Искати тамо"));
+        assert!(visible.contains("сѫтъ въ тъмѣ"));
+        assert!(visible.contains("златици"));
+        assert!(visible.contains("чьсти писмѧ"));
         assert!(visible.contains("Кратъкыи чинъ повелѣнии"));
         for key in ["h", "j", "k", "l", "x", "s", "o", "?"] {
             assert!(html.contains(&format!("<kbd>{key}</kbd>")));
         }
         assert!(!html.contains("touch-command-bar"));
         assert!(!html.contains("persistent command"));
+        for mistranslation in ["страждѫтъ", "дьньноумоу", "златицы", "чисти хартиѭ"]
+        {
+            assert!(!visible.contains(mistranslation), "{mistranslation}");
+        }
     }
 
     #[test]
@@ -11321,8 +11339,8 @@ mod tests {
         ]) {
             assert!(line.contains(&format!("(\"{key}\")")), "{line}");
         }
-        assert!(lines[0].ends_with("Da"));
-        assert!(lines[6].ends_with("Pomalo"));
+        assert!(lines[0].ends_with("Да"));
+        assert!(lines[6].ends_with("Мало"));
         assert!(lines[7].ends_with("Rodney"));
         assert!(lines[8].ends_with("mango"));
         assert_eq!(lines[12], "Писмѧ (\"font\"): FiraSlav");
@@ -11349,7 +11367,7 @@ mod tests {
 
         advance_option(&mut state, OPTION_COUNT - 1);
         assert_eq!(state.pending, Some(Pending::More));
-        assert!(state.modal.as_deref().unwrap().ends_with(" --Dalje--"));
+        assert!(state.modal.as_deref().unwrap().ends_with(" --Далѣ--"));
     }
 
     #[test]
@@ -11361,7 +11379,7 @@ mod tests {
         let erased = options_text(&game, Some(7), Some(""), None);
 
         assert!(initial.lines().nth(7).unwrap().ends_with("Old Name"));
-        assert_eq!(erased.lines().nth(7).unwrap(), "Imę (\"name\"): ");
+        assert_eq!(erased.lines().nth(7).unwrap(), "Имѧ (\"name\"): ");
     }
 
     #[test]
@@ -11553,7 +11571,7 @@ mod tests {
         let game = Game::new(4_294_967_299);
         assert_eq!(
             version_message(&game),
-            "Пустыньникъ 0.1.0 · Rogue 5.4.5 · пещера 3 · 2026-07-17"
+            "Поустиньникъ 0.1.0 · пещера 3 · 2026-07-17"
         );
     }
 
@@ -11588,12 +11606,12 @@ mod tests {
         assert!(inventory_modal(&mut empty).is_none());
         assert_eq!(
             empty.game.messages.last().map(String::as_str),
-            Some("ne imaješ ničego")
+            Some("не примеши ничесоже")
         );
         assert!(picky_inventory_prompt(&mut empty).is_none());
         assert_eq!(
             empty.game.messages.last().map(String::as_str),
-            Some("ničego ne nosiš")
+            Some("ничесоже не несеши")
         );
 
         let mut single = state(111);
@@ -11604,7 +11622,7 @@ mod tests {
         let mut multiple = state(112);
         multiple.game.options.terse = true;
         let prompt = picky_inventory_prompt(&mut multiple).unwrap();
-        assert!(prompt.starts_with("Prědmet: \na) "));
+        assert!(prompt.starts_with("Вещь: \na) "));
         assert_eq!(
             prompt.lines().count(),
             multiple
@@ -11635,7 +11653,7 @@ mod tests {
         assert!(ground_inventory_modal(&mut state).is_none());
         assert_eq!(
             state.game.messages.last().map(String::as_str),
-            Some("ne imaješ ničego")
+            Some("не примеши ничесоже")
         );
     }
 
@@ -11650,7 +11668,7 @@ mod tests {
         ));
         let first = display(&state);
         let first_text = display_row(&first, MODAL_MORE_ROW);
-        assert!(first_text.starts_with(" --Dalje--"));
+        assert!(first_text.starts_with(" --Далѣ--"));
 
         state.modal.as_mut().unwrap().offset = MODAL_PAGE_ROWS;
         let second = display(&state);
@@ -11701,7 +11719,7 @@ mod tests {
         assert_eq!(state.modal.as_deref(), Some(help_text().as_str()));
         assert!(!state.modal.as_deref().unwrap().contains("help for"));
         assert!(!state.modal.as_deref().unwrap().contains("* for all"));
-        assert!(display_row(&display(state), MODAL_MORE_ROW).starts_with(" --Dalje--"));
+        assert!(display_row(&display(state), MODAL_MORE_ROW).starts_with(" --Далѣ--"));
     }
 
     #[test]
@@ -11726,7 +11744,7 @@ mod tests {
             }
             let has_next = (page + 1) * MODAL_PAGE_ROWS < expected_lines.len();
             assert_eq!(
-                display_row(&rendered, MODAL_MORE_ROW).contains("--Dalje--"),
+                display_row(&rendered, MODAL_MORE_ROW).contains("--Далѣ--"),
                 has_next
             );
             if has_next {
@@ -12174,11 +12192,11 @@ mod tests {
         game.end = pustynnik::game::EndState::Dead;
         game.death_cause = Some("drakona".into());
         let text = tombstone_text(&game);
-        assert!(text.contains("ПОЧИВАИ"));
+        assert!(text.contains("ПОЧИТИ"));
         assert!(text.contains("МИРѢ"));
         assert!(text.contains("Rodney"));
         assert!(text.contains("90 Au"));
-        assert!(text.contains("съмръть отъ"));
+        assert!(text.contains("съмрьть отъ"));
         assert!(text.contains("drakona"));
         assert!(text.contains(&current_year().to_string()));
     }
@@ -12190,12 +12208,12 @@ mod tests {
 
         game.death_cause = Some("akvatora".into());
         let monster = tombstone_text(&game);
-        assert!(monster.contains("съмръть отъ"));
+        assert!(monster.contains("съмрьть отъ"));
         assert!(monster.contains("akvatora"));
 
-        game.death_cause = Some("glåda".into());
+        game.death_cause = Some("глада".into());
         let starvation = tombstone_text(&game);
-        assert!(starvation.contains("glåda"));
+        assert!(starvation.contains("глада"));
 
         // The internal "signal" key stays machine-readable for score.rs but
         // renders as a genitive.
@@ -12215,8 +12233,8 @@ mod tests {
         game.options.name = "abcdefghijklmnopqrstuvwxyz".into();
         let cause = pustynnik::lang::phrase(
             &pustynnik::lang::MONSTER_LEX[17],
-            interslavic::Case::Gen,
-            interslavic::Number::Singular,
+            old_church_slavonic::Case::Genitive,
+            old_church_slavonic::Number::Singular,
         );
         game.death_cause = Some(cause.clone());
 
@@ -12237,10 +12255,10 @@ mod tests {
         game.player.max_strength = 16;
         game.hungry_state = 2;
         let status = status_text(&game);
-        assert!(status.contains("Stųp: 7  Zlåto: 42   "));
-        assert!(status.contains("Zdr:  9(12)"));
-        assert!(status.contains("Sila: 14(16)"));
-        assert!(status.ends_with("Slabosť"));
+        assert!(status.contains("Мѣст: 7  Злато: 42   "));
+        assert!(status.contains("Съдр:  9(12)"));
+        assert!(status.contains("Сила: 14(16)"));
+        assert!(status.ends_with("Слабость"));
     }
 
     #[test]
@@ -12249,7 +12267,7 @@ mod tests {
         game.player.gold = 321;
         let text = winner_sales_text(&game);
         assert!(text.starts_with("    Цѣна  Вещь"));
-        assert!(text.contains("321  златица"));
+        assert!(text.contains("321  златикъ"));
         assert!(text.contains("a)"));
     }
 
@@ -12284,10 +12302,10 @@ mod tests {
         let mut game = Game::new(108);
         assert_eq!(
             discoveries_prompt(&game),
-            "za kaky vid хощеши spisȯk? (* za vse)"
+            "за кꙑи видъ хощеши писмѧ? (* за вьсѣ)"
         );
         game.options.terse = true;
-        assert_eq!(discoveries_prompt(&game), "kaky vid? (* za vse)");
+        assert_eq!(discoveries_prompt(&game), "кꙑи видъ? (* за вьсѣ)");
     }
 
     #[test]
@@ -12316,11 +12334,11 @@ mod tests {
         assert_eq!(
             single.game.recall_message,
             format!(
-                "Ničego ne znaješ o {}",
+                "Ничесоже не оузьриши о {}",
                 pustynnik::lang::decl(
                     &pustynnik::lang::POTION,
-                    interslavic::Case::Loc,
-                    interslavic::Number::Plural
+                    old_church_slavonic::Case::Locative,
+                    old_church_slavonic::Number::Plural
                 )
             )
         );
@@ -12335,7 +12353,7 @@ mod tests {
             clear.modal.as_ref().unwrap().presentation,
             ModalPresentation::FullScreen
         );
-        assert!(clear.modal.as_deref().unwrap().ends_with(" --Dalje--"));
+        assert!(clear.modal.as_deref().unwrap().ends_with(" --Далѣ--"));
 
         let mut overwrite = state(202);
         overwrite.game.options.inventory_style = pustynnik::game::InventoryStyle::Overwrite;
@@ -12355,7 +12373,7 @@ mod tests {
             slow.modal.as_ref().unwrap().presentation,
             ModalPresentation::InlinePrompt
         );
-        assert!(slow.modal.as_deref().unwrap().ends_with("  --Dalje--"));
+        assert!(slow.modal.as_deref().unwrap().ends_with("  --Далѣ--"));
     }
 
     #[test]
@@ -12383,7 +12401,7 @@ mod tests {
         assert_eq!(modal.text.lines().count(), STATUS_ROW + 1);
         assert_eq!(modal.presentation, ModalPresentation::FullScreen);
         let buffer = display(&state);
-        assert!(display_row(&buffer, MODAL_MORE_ROW).starts_with(" --Dalje--"));
+        assert!(display_row(&buffer, MODAL_MORE_ROW).starts_with(" --Далѣ--"));
     }
 
     #[test]
@@ -12404,12 +12422,12 @@ mod tests {
         let mut state = state(210);
         state.game.pending_call = Some((ItemKind::Potion, 0));
         assert!(show_pending_call(&mut state));
-        assert_eq!(state.modal.as_deref(), Some("Kako хощеши to nazvati? "));
+        assert_eq!(state.modal.as_deref(), Some("Како хощеши то зъвати? "));
 
         state.game.options.terse = true;
         state.game.pending_call = Some((ItemKind::Potion, 0));
         assert!(show_pending_call(&mut state));
-        assert_eq!(state.modal.as_deref(), Some("Nazvati: "));
+        assert_eq!(state.modal.as_deref(), Some("Зъвати: "));
     }
 
     #[test]
@@ -12424,7 +12442,7 @@ mod tests {
 
         assert_eq!(state.pending, Some(Pending::CallText(item.id)));
         assert_eq!(state.input_buffer, expected);
-        let expected_modal = format!("Kako хощеши to nazvati? {expected}");
+        let expected_modal = format!("Како хощеши то зъвати? {expected}");
         assert_eq!(state.modal.as_deref(), Some(expected_modal.as_str()));
     }
 
@@ -12461,8 +12479,9 @@ mod tests {
         for line in POINTER_HELP_LINES {
             assert!(full.contains(&speak(line)));
         }
-        assert!(full.contains(&format!("{commands_label} pokaže vse komandy.")));
-        assert!(full.contains(&format!("V možnosťah @ izbiraj {explore_action_label}.")));
+        assert!(full.contains(&format!("{commands_label} оузьритъ")));
+        assert!(full.contains(&speak(POINTER_HELP_LINES[16])));
+        assert!(full.contains(&explore_action_label));
         assert_eq!(lines[command_start..], expected);
         assert_eq!(expected.len(), 50);
         assert!(
@@ -12475,20 +12494,20 @@ mod tests {
         assert!(
             lines
                 .iter()
-                .any(|line| line.starts_with("x ") && line.contains("izslědovati"))
+                .any(|line| line.starts_with("x ") && line.contains("искати"))
         );
-        assert!(full.contains("<SHIFT><dir>: běgati v tų strånų"));
+        assert!(full.contains("<SHIFT><dir>: ити въ тѫ странѫ"));
         assert!(!full.contains('\t'));
         assert!(identify_glyph_text('!').contains("зелиѥ"));
-        assert!(identify_glyph_text('?').contains("хартиꙗ"));
+        assert!(identify_glyph_text('?').contains("писмѧ"));
         assert!(!full.contains("Ctrl-Z"));
         assert!(!full.contains("legal no-op"));
-        assert!(!full.contains("--Dalje--"));
+        assert!(!full.contains("--Далѣ--"));
     }
 
     #[test]
     fn glyph_identification_uses_unctrl_for_control_characters() {
-        assert!(identify_glyph_text('\u{8}').starts_with("'^H': neznany znak"));
+        assert!(identify_glyph_text('\u{8}').starts_with("'^H': страньно знамениѥ"));
     }
 
     #[test]
@@ -12531,7 +12550,7 @@ mod tests {
         let view = wizard_map_text(&game);
         let lines: Vec<_> = view.lines().collect();
 
-        assert!(lines[0].starts_with(" --Dalje--"));
+        assert!(lines[0].starts_with(" --Далѣ--"));
         assert_eq!(lines[12].chars().nth(37), Some('+'));
         assert_eq!(lines[12].chars().nth(38), Some('#'));
         assert_eq!(lines[12].chars().nth(39), Some('^'));
@@ -12542,15 +12561,15 @@ mod tests {
     fn wizard_creation_prompts_use_each_reference_subtype_range() {
         assert_eq!(
             wizard_which_prompt(ItemKind::Potion),
-            "! (зелиѥ) — kako čislo хощеши? (0-d)"
+            "! (зелиѥ) — коѥ число хощеши? (0-d)"
         );
         assert_eq!(
             wizard_which_prompt(ItemKind::Scroll),
-            "? (хартиꙗ) — kako čislo хощеши? (0-h)"
+            "? (писмѧ) — коѥ число хощеши? (0-h)"
         );
         assert_eq!(
             wizard_which_prompt(ItemKind::Weapon),
-            ") (орѫжиѥ) — kako čislo хощеши? (0-8)"
+            ") (орѫжиѥ) — коѥ число хощеши? (0-8)"
         );
         assert_eq!(wizard_kind_count(ItemKind::Ring), 14);
     }
@@ -12558,9 +12577,9 @@ mod tests {
     #[test]
     fn wizard_star_lists_reference_object_probabilities() {
         let mut game = Game::new(108);
-        assert_eq!(wizard_list_prompt(&game), "za kaky vid хощеши spisȯk? ");
+        assert_eq!(wizard_list_prompt(&game), "за кꙑи видъ хощеши писмѧ? ");
         game.options.terse = true;
-        assert_eq!(wizard_list_prompt(&game), "kaky vid? ");
+        assert_eq!(wizard_list_prompt(&game), "кꙑи видъ? ");
 
         let potions = wizard_probability_text('!').unwrap();
         assert!(potions.starts_with("0: "));
@@ -12577,7 +12596,7 @@ mod tests {
         assert!(wizard_identify_prompt(&mut identify).is_none());
         assert_eq!(
             identify.game.messages.last().map(String::as_str),
-            Some("ne imaješ v мѣсѣ ničego za opoznańje")
+            Some("не примеши въ мѣсѣ ничесоже за видъ")
         );
         assert!(identify.pending.is_none());
 
@@ -12586,7 +12605,7 @@ mod tests {
         assert!(wizard_charge_prompt(&mut charge).is_none());
         assert_eq!(
             charge.game.messages.last().map(String::as_str),
-            Some("ničego ne nosiš")
+            Some("ничесоже не несеши")
         );
         assert!(charge.pending.is_none());
 
@@ -12602,17 +12621,26 @@ mod tests {
     fn invalid_ring_hand_retries_with_reference_feedback() {
         let mut verbose = state(116);
         retry_ring_hand(&mut verbose);
-        assert_eq!(verbose.modal.as_deref(), Some("Lěva рѫка ili prava рѫка? "));
+        assert_eq!(
+            verbose.modal.as_deref(),
+            Some("Лѣваꙗ рѫка или праваꙗ рѫка? ")
+        );
         collect_messages(&mut verbose);
-        assert_eq!(verbose.visible_message.as_deref(), Some("Prošų, L ili R."));
-        assert_eq!(verbose.modal.as_deref(), Some("Lěva рѫка ili prava рѫка? "));
+        assert_eq!(
+            verbose.visible_message.as_deref(),
+            Some("Произнеси L или R.")
+        );
+        assert_eq!(
+            verbose.modal.as_deref(),
+            Some("Лѣваꙗ рѫка или праваꙗ рѫка? ")
+        );
 
         let mut terse = state(117);
         terse.game.options.terse = true;
         retry_ring_hand(&mut terse);
-        assert_eq!(terse.modal.as_deref(), Some("Lěvy ili pravy pŕstenj? "));
+        assert_eq!(terse.modal.as_deref(), Some("Лѣвъ или правъ прьстꙑ? "));
         collect_messages(&mut terse);
-        assert_eq!(terse.visible_message.as_deref(), Some("L ili R."));
+        assert_eq!(terse.visible_message.as_deref(), Some("L или R."));
     }
 
     #[test]
@@ -12636,7 +12664,7 @@ mod tests {
         let mut sword = pustynnik::item::Item::basic(1000, ItemKind::Weapon, 1);
         sword.hit_plus = 2;
         sword.damage_plus = 1;
-        assert_eq!(game.item_name(&sword), "великꙑи мечь");
+        assert_eq!(game.item_name(&sword), "дльгꙑи мечь");
         sword.known = true;
         assert!(game.item_name(&sword).contains("+2/+1"));
 
@@ -12657,8 +12685,8 @@ mod tests {
         weapon.damage_plus = 2;
         game.player.inventory.push(weapon);
         game.player.weapon = Some(weapon_id);
-        let weapon_text = equipment_text(&game, "Orųžje", Some(weapon_id));
-        assert!(weapon_text.contains("дъвоерѫчьнꙑи мечь"));
+        let weapon_text = equipment_text(&game, "Орѫжиѥ", Some(weapon_id));
+        assert!(weapon_text.contains("великꙑи мечь"));
         assert!(!weapon_text.contains("+3"));
 
         let ring_id = 90_002;
@@ -12669,8 +12697,8 @@ mod tests {
         let ring_text = rings_text(&game);
         let ring_head = pustynnik::lang::decl(
             &pustynnik::lang::RING,
-            interslavic::Case::Nom,
-            interslavic::Number::Singular,
+            old_church_slavonic::Case::Nominative,
+            old_church_slavonic::Number::Singular,
         );
         assert!(ring_text.contains(&format!(
             "{ring_head} {}",
@@ -12683,10 +12711,10 @@ mod tests {
     fn current_equipment_messages_match_the_nonblocking_reference_forms() {
         let mut game = Game::new(103);
         let weapon = game.player.weapon.unwrap();
-        assert!(current_message(&game, Some(weapon), "dŕžiš", None).starts_with("dŕžiš sejčas: "));
+        assert!(current_message(&game, Some(weapon), "држиш", None).starts_with("држиш нꙑнѣ: "));
         assert_eq!(
-            current_message(&game, None, "nosiš", Some("na lěvoj rųkě")),
-            "ne nosiš ničego na lěvoj rųkě"
+            current_message(&game, None, "носиш", Some("на лѣвои рѫкѣ")),
+            "не носиш ничесоже на лѣвои рѫкѣ"
         );
 
         game.options.terse = true;
@@ -12699,11 +12727,11 @@ mod tests {
             .pack_letter
             .unwrap();
         assert!(
-            current_message(&game, Some(weapon), "dŕžiš", None).starts_with(&format!("{letter}) "))
+            current_message(&game, Some(weapon), "држиш", None).starts_with(&format!("{letter}) "))
         );
         assert_eq!(
-            current_message(&game, None, "nosiš", Some("(R)")),
-            "ničego (R)"
+            current_message(&game, None, "носиш", Some("(R)")),
+            "ничесоже (R)"
         );
     }
 
@@ -12736,7 +12764,7 @@ mod tests {
         assert_eq!(state.game.turn, turn + 1);
         assert_eq!(
             state.game.messages.last().map(String::as_str),
-            Some("uže ne imaješ togo")
+            Some("оуже не примеши того")
         );
     }
 
@@ -12759,7 +12787,7 @@ mod tests {
         assert!(state.game.pending_identification.is_none());
         assert_eq!(
             state.game.messages.last().map(String::as_str),
-            Some("ne imaješ v мѣсѣ ničego za opoznańje")
+            Some("не примеши въ мѣсѣ ничесоже за видъ")
         );
     }
 
@@ -12826,7 +12854,7 @@ mod tests {
                 .game
                 .messages
                 .iter()
-                .filter(|message| message.as_str() == "nepraviľna komanda 'C'")
+                .filter(|message| message.as_str() == "зълаꙗ заповѣдь 'C'")
                 .count(),
             1
         );
@@ -12841,7 +12869,7 @@ mod tests {
         assert_eq!(consuming.game.turn, turn + 1);
         assert_eq!(
             consuming.game.messages.last().map(String::as_str),
-            Some("ničego ne nosiš")
+            Some("ничесоже не несеши")
         );
 
         let mut free = state(31);
@@ -12863,17 +12891,17 @@ mod tests {
                 .lines()
                 .next()
                 .unwrap()
-                .contains("'^H' ne jest praviľny prědmet")
+                .contains("'^H' не ѥстъ истаꙗ вещь")
         );
         assert!(modal.contains("a) "));
         assert!(!modal.contains("* for list"));
         collect_messages(&mut state);
         assert_eq!(
             state.visible_message.as_deref(),
-            Some("'^H' ne jest praviľny prědmet.")
+            Some("'^H' не ѥстъ истаꙗ вещь.")
         );
         assert!(state.modal.as_deref().unwrap().contains("a) "));
-        assert_eq!(state.game.recall_message, "'^H' ne jest praviľny prědmet");
+        assert_eq!(state.game.recall_message, "'^H' не ѥстъ истаꙗ вещь");
         assert!(!is_item_selection(Pending::Options(0)));
     }
 
@@ -12894,47 +12922,50 @@ mod tests {
 
     #[test]
     fn endmsg_capitalization_is_presentation_only_with_reference_exceptions() {
-        assert_eq!(message_display_text("nahodiš zlåto"), "Nahodiš zlåto");
-        assert_eq!(message_display_text("a) napitȯk"), "a) napitȯk");
-        assert_eq!(message_display_text("'^H': neznany"), "'^H': neznany");
+        assert_eq!(message_display_text("находиш воскъ"), "Находиш воскъ");
+        assert_eq!(message_display_text("и) зелиѥ"), "и) зелиѥ");
+        assert_eq!(
+            message_display_text("'^H': страньно знамениѥ"),
+            "'^H': страньно знамениѥ"
+        );
 
         let mut state = state(1160);
-        let displayed = remembered_inline_prompt(&mut state, "v ktorų strånų? ");
-        assert_eq!(displayed.text, "V ktorų strånų? ");
+        let displayed = remembered_inline_prompt(&mut state, "въ кторѫ странѫ? ");
+        assert_eq!(displayed.text, "Въ кторѫ странѫ? ");
         assert_eq!(displayed.presentation, ModalPresentation::InlinePrompt);
-        assert_eq!(state.game.recall_message, "v ktorų strånų? ");
+        assert_eq!(state.game.recall_message, "въ кторѫ странѫ? ");
 
-        state.game.message("h\tvlěvo");
+        state.game.message("h\tпѫть");
         state.preserve_message_case = true;
         let buffer = display(&state);
         assert_eq!(
-            buffer.into_iter().take(13).collect::<String>(),
-            "h       vlěvo"
+            buffer.into_iter().take(13).collect::<String>().trim_end(),
+            "h       пѫть"
         );
     }
 
     #[test]
     fn event_sentences_normalize_capitalization_punctuation_and_spacing() {
         let mut stream = None;
-        append_event_message(&mut stream, "  udarjaješ orka  ", false);
-        append_event_message(&mut stream, "ork tę ne udarjaje!", false);
-        append_event_message(&mut stream, "to uže ima tȯčkų.", false);
+        append_event_message(&mut stream, "  удариаиеш орка  ", false);
+        append_event_message(&mut stream, "тоуръ тѧ не удариаие!", false);
+        append_event_message(&mut stream, "то оуже има тъчкѫ.", false);
 
         assert_eq!(
             stream.as_deref(),
-            Some("Udarjaješ orka. Ork tę ne udarjaje! To uže ima tȯčkų.")
+            Some("Удариаиеш орка. Тоуръ тѧ не удариаие! То оуже има тъчкѫ.")
         );
     }
 
     #[test]
     fn event_sentences_leave_parenthesized_and_preserved_case_endings_alone() {
         assert_eq!(
-            event_sentence("imaješ sejčas 25 zlåtnikov (cěna 25)", false).as_deref(),
-            Some("Imaješ sejčas 25 zlåtnikov (cěna 25)")
+            event_sentence("имаиеш сеичас 25 златников (цѣна 25)", false).as_deref(),
+            Some("Имаиеш сеичас 25 златников (цѣна 25)")
         );
         assert_eq!(
-            event_sentence("rogue verzija 5.4.5 izdańje", true).as_deref(),
-            Some("rogue verzija 5.4.5 izdańje")
+            event_sentence("рогуе образъ 5.4.5 образъ", true).as_deref(),
+            Some("рогуе образъ 5.4.5 образъ")
         );
     }
 
@@ -12965,7 +12996,7 @@ mod tests {
         let mut state = state(325);
         state.game.player.inventory = vec![pack_item(60_000, ItemKind::Potion, 0, 'a')];
         state.modal = select_item_menu(&mut state, Pending::Quaff);
-        state.visible_message = Some("Vse sę vrti.".into());
+        state.visible_message = Some("Вьсь сѧ врти.".into());
         assert_eq!(
             state.modal.as_ref().unwrap().presentation,
             ModalPresentation::FullScreen
@@ -12977,19 +13008,19 @@ mod tests {
     #[test]
     fn consecutive_messages_render_together_without_more_or_space_waiting() {
         let mut sequence = state(1161);
-        sequence.game.message("prva věsť");
-        sequence.game.message("druga věsť!");
+        sequence.game.message("прва вѣст");
+        sequence.game.message("друга вѣст!");
         collect_messages(&mut sequence);
 
         assert_eq!(
             sequence.visible_message.as_deref(),
-            Some("Prva věsť. Druga věsť!")
+            Some("Прва вѣст. Друга вѣст!")
         );
         let top = (0..EVENT_ROWS)
             .map(|row| display_row(&display(&sequence), row))
             .collect::<String>();
-        assert!(top.starts_with("Prva věsť. Druga věsť!"));
-        assert!(!top.contains("--Dalje--"));
+        assert!(top.starts_with("Прва вѣст. Друга вѣст!"));
+        assert!(!top.contains("--Далѣ--"));
     }
 
     #[test]
@@ -13032,19 +13063,19 @@ mod tests {
     fn pending_prompt_stays_visible_after_combined_events() {
         let mut prompted = state(1163);
         prompted.pending = Some(Pending::IdentifyGlyph);
-        prompted.modal = Some(Modal::inline_prompt("Čto hoćeš opoznati? "));
-        prompted.game.message("něčto sę stalo");
-        prompted.game.message("vse sę vrti");
+        prompted.modal = Some(Modal::inline_prompt("Чьто хочеш оузьрѣти? "));
+        prompted.game.message("чьто сѧ стало");
+        prompted.game.message("вьсь сѧ врти");
         collect_messages(&mut prompted);
 
-        assert_eq!(prompted.modal.as_deref(), Some("Čto hoćeš opoznati? "));
+        assert_eq!(prompted.modal.as_deref(), Some("Чьто хочеш оузьрѣти? "));
         assert_eq!(prompted.pending, Some(Pending::IdentifyGlyph));
         let buffer = display(&prompted);
         let top = (0..EVENT_ROWS)
             .map(|row| display_row(&buffer, row))
             .collect::<String>();
-        assert!(top.starts_with("Něčto sę stalo. Vse sę vrti. Čto hoćeš opoznati?"));
-        assert!(!top.contains("--Dalje--"));
+        assert!(top.starts_with("Чьто сѧ стало. Вьсь сѧ врти. Чьто хочеш оузьрѣти?"));
+        assert!(!top.contains("--Далѣ--"));
 
         let mut app = keyboard_app(prompted);
         press_keys(&mut app, &[KeyCode::ShiftLeft, KeyCode::KeyD]);
@@ -13092,7 +13123,7 @@ mod tests {
             }
             assert_eq!(state.pending, Some(pending));
             assert!(!menu.contains("* for list"));
-            assert!(!menu.contains("--Dalje--"));
+            assert!(!menu.contains("--Далѣ--"));
         }
 
         let mut drop_state = state(1152);
@@ -13143,7 +13174,7 @@ mod tests {
         assert_eq!(inappropriate.game.turn, turn);
         assert_eq!(
             inappropriate.game.messages.last().map(String::as_str),
-            Some("ne imaješ ničego prigodnogo")
+            Some("не примеши ничесоже подобьнаѥго")
         );
         assert!(inappropriate.pending.is_none());
     }
@@ -13208,7 +13239,7 @@ mod tests {
                 .modal
                 .as_deref()
                 .unwrap()
-                .contains("'z' ne jest praviľny prědmet")
+                .contains("'z' не ѥстъ истаꙗ вещь")
         );
         assert!(state.modal.as_deref().unwrap().contains("a) "));
         assert_eq!(state.game.turn, starting_turn);
@@ -13256,7 +13287,7 @@ mod tests {
             throw_direction
                 .modal
                 .as_deref()
-                .is_some_and(|modal| modal.starts_with("V ktorų strånų? \nh       vlěvo"))
+                .is_some_and(|modal| modal.starts_with("Въ кѫѭ странѫ? \nh       лѣво"))
         );
         press_keys(&mut throw_app, &[KeyCode::KeyH]);
         throw_app.update();
@@ -13322,7 +13353,7 @@ mod tests {
         call_app.update();
         let call_result = call_app.world().resource::<State>();
         assert_eq!(call_result.pending, Some(Pending::CallText(call_id)));
-        assert!(call_result.modal.as_deref().unwrap().contains("nazvati"));
+        assert!(call_result.modal.as_deref().unwrap().contains("зъвати"));
 
         let identify_id = 58_002;
         let mut identify_state = state(1163);
@@ -13357,7 +13388,7 @@ mod tests {
         game.options.save_file = "/tmp/rodney.save".into();
         assert_eq!(
             save_confirmation(&game),
-            "shråniti fajl (/tmp/rodney.save)? "
+            "оставити писмѧ (/tmp/rodney.save)? "
         );
     }
 
@@ -13366,7 +13397,7 @@ mod tests {
         for ch in ['n', 'x', '\u{1b}', ' '] {
             let mut state = state(340);
             state.pending = Some(Pending::QuitConfirm);
-            state.modal = Some(Modal::inline_prompt("istinno li ⟨v2:izhoditi⟩?"));
+            state.modal = Some(Modal::inline_prompt("истинно ли ⟨v2:изити⟩?"));
             resolve_quit_confirmation(&mut state, ch);
             assert_eq!(state.game.end, pustynnik::game::EndState::Playing);
             assert_eq!(state.pending, None);
@@ -13466,7 +13497,7 @@ mod tests {
         assert_eq!(state.modal.as_ref().unwrap().offset, 0);
         assert_eq!(state.pending, Some(Pending::Quaff));
         let modal = state.modal.as_deref().unwrap();
-        assert!(modal.contains("' ' ne jest praviľny prědmet"));
+        assert!(modal.contains("' ' не ѥстъ истаꙗ вещь"));
         assert!(modal.contains("a) "));
 
         press_keys(&mut app, &[KeyCode::KeyA]);
@@ -13481,15 +13512,18 @@ mod tests {
     fn direction_prompts_preserve_the_reference_forms_with_the_terse_typo_fixed() {
         let mut state = state(2070);
         let verbose = direction_prompt(&mut state, Pending::ZapDirection(1)).unwrap();
-        assert!(verbose.starts_with("V ktorų strånų? \nh       vlěvo"));
+        assert!(
+            verbose.starts_with("Въ кѫѭ странѫ? \nh       лѣво"),
+            "{verbose:?}"
+        );
         assert_eq!(verbose.lines().count(), 9);
-        assert_eq!(state.game.recall_message, "v ktorų strånų? ");
+        assert_eq!(state.game.recall_message, "въ кѫѭ странѫ? ");
 
         state.game.options.terse = true;
         let terse = direction_prompt(&mut state, Pending::ZapDirection(1)).unwrap();
-        assert!(terse.starts_with("Strana: \nh       vlěvo"));
+        assert!(terse.starts_with("Страна: \nh       лѣво"));
         assert_eq!(terse.lines().count(), 9);
-        assert_eq!(state.game.recall_message, "strana: ");
+        assert_eq!(state.game.recall_message, "страна: ");
     }
 
     #[test]

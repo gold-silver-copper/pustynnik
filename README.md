@@ -1,24 +1,24 @@
-# Пустыньникъ
+# Поустиньникъ
 
-Пустыньникъ (*Pustynnik*, “the hermit”) is an Old Church Slavonic reimagining
+Поустиньникъ (*Pustynnik*, “the hermit”) is an Old Church Slavonic reimagining
 of [mrzavec](https://github.com/gold-silver-copper/mrzavec), itself a faithful
 Rust/Bevy reconstruction of Rogue 5.4.5.
 
 The player descends from a desert monastery into a shifting cave beneath the
 wilderness. The prize on the twenty-sixth level is no longer the Amulet of
 Yendor but the **Cross of Saint Clement** (Крьстъ Климента). The dungeon is
-inhabited by beings from Slavic folklore, bestiaries, scripture, and medieval
-legend; its provisions and objects have likewise become prosphora, herbs,
-charters, relics, spears, mail, and gold coins.
+inhabited by source-backed creatures from scripture and the medieval natural
+world; its provisions and objects have likewise become unleavened bread, herbs,
+writings, relics, spears, garments, and gold coins.
 
-This is a first playable language version. Its high-value vocabulary is curated
-in historical Cyrillic and inflected at runtime with the
-[`old-church-slavonic`](https://crates.io/crates/old-church-slavonic) crate.
-Unconverted inherited sentence grammar remains backed by the upstream
-Interslavic templates and is projected into historical Cyrillic at the display
-boundary. That boundary is explicit: unsupported forms fall back
-conservatively instead of being presented as attested dictionary forms. See
-[THEME.md](THEME.md) for the language architecture and current limitations.
+Player-facing templates and lexical keys are written directly in historical
+Cyrillic Old Church Slavonic. Inflection markers carry OCS citation forms and
+are rendered at runtime with the
+[`old-church-slavonic`](https://crates.io/crates/old-church-slavonic) crate;
+there is no Interslavic vocabulary layer or display transliterator. The
+zero-unknown language gate accepts dictionary citations, exact source forms,
+metadata-generated forms, and pinned source-example attestations. See
+[THEME.md](THEME.md) for the language architecture.
 
 ## Run
 
@@ -69,6 +69,7 @@ cargo fmt --all -- --check
 cargo clippy --all-targets --all-features -- -D warnings
 cargo test --all-targets --all-features
 cargo check --target wasm32-unknown-unknown
+./scripts/check_lang.sh
 ```
 
 `examples/ocs_lexicon_probe.rs` is a small real-data probe for the dictionary
@@ -89,6 +90,6 @@ as a game face because the catalogue states that it is not a standalone font.
 See [THIRD_PARTY_FONTS.md](THIRD_PARTY_FONTS.md).
 
 Code is distributed under BSD-3-Clause. The derivation point and upstream
-attribution are recorded in [UPSTREAM.md](UPSTREAM.md). The inherited
-translation prompts and corpus tools remain in the repository as historical
-engineering records; they do not describe the current player-facing language.
+attribution are recorded in [UPSTREAM.md](UPSTREAM.md). Vocabulary provenance,
+stable Wiktionary sense IDs, and thematic substitutions are documented in
+[GLOSSARY.md](GLOSSARY.md) and `game-vocabulary.tsv`.
