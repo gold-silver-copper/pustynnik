@@ -3,7 +3,7 @@
 //! This is intentionally a maintenance tool: it makes additions to the
 //! hand-curated game lexicon reviewable against the pinned OCS dictionary.
 
-use old_church_slavonic::{Case, Number, PartOfSpeech, Person, lookup, noun, verb};
+use old_church_slavonic::{Case, Number, PartOfSpeech, Person, lookup, noun, present};
 use pustynnik::lang::{
     MONSTER_LEX, POTION, PronounStyle, WEAPON_LEX, comp_adv, counted, lex, lpart, pers, ph, phrase,
     poss, ppart, speak, v2, v3, v3pl, vimp,
@@ -79,8 +79,8 @@ fn main() {
     {
         println!(
             "verb={lemma}\t2sg={:?}\t3sg={:?}",
-            verb(lemma, Person::Second, Number::Singular),
-            verb(lemma, Person::Third, Number::Singular)
+            present(lemma, Person::Second, Number::Singular),
+            present(lemma, Person::Third, Number::Singular)
         );
     }
     println!("v2={}", v2("udarjati"));

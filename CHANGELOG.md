@@ -40,6 +40,9 @@ stream, so a given seed now produces a different — equally valid — dungeon;
 
 ### Changed
 
+- Updated to `old-church-slavonic` 0.5.0 and migrated the game-language layer
+  from specialist raw feature keys to the typed pronoun and determiner APIs.
+  The zero-unknown rendered-language corpus remains unchanged.
 - Corrected several high-frequency language errors against the compiled OCS
   dictionary: `златикъ` is now the gold coin, `пищꙗ` is generic food,
   `образъ` is the dungeon map image, and a ration is `опрѣснъкъ`, an attested

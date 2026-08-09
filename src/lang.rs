@@ -69,7 +69,7 @@ fn ocs_verb_lemma(key: &str) -> Option<&str> {
 
 fn ocs_present(key: &str, person: Person, number: Number) -> Option<String> {
     let lemma = ocs_verb_lemma(key)?;
-    ocs::verb(lemma, person, number)
+    ocs::present(lemma, person, number)
         .ok()
         .map(|forms| forms.primary_text().to_owned())
 }
@@ -217,7 +217,7 @@ fn fallback_ocs_adjective(citation: &str, l: &Lex, case: Case, number: Number) -
 /// Decline an adjective to agree with a lexicon noun.
 pub fn adj_for(a: &str, l: &Lex, case: Case, number: Number) -> String {
     if let Some(citation) = ocs_adjective_lemma(a) {
-        return ocs::adjective(citation, case, number, l.gender, l.animacy)
+        return ocs::long_adjective(citation, case, number, l.gender, l.animacy)
             .map(|forms| forms.primary_text().to_owned())
             .unwrap_or_else(|_| fallback_ocs_adjective(citation, l, case, number));
     }
@@ -373,7 +373,7 @@ pub fn pers(
     case: Case,
     style: PronounStyle,
 ) -> String {
-    let (lemma, person_feature, gender_feature) = if person == Person::Third {
+    let forms = if person == Person::Third {
         // `и` is an oblique-only third-person paradigm; OCS uses `тъ` for
         // the corresponding nominative cells.
         let lemma = if case == Case::Nominative {
@@ -381,20 +381,10 @@ pub fn pers(
         } else {
             "и"
         };
-        (lemma, None, Some(gender))
+        ocs::gendered_pronoun(lemma, case, number, gender)
     } else {
-        ("азъ", Some(person), None)
-    };
-    let forms = ocs::advanced::raw_features::closed_class(
-        lemma,
-        ocs::PartOfSpeech::Pronoun,
-        ocs::advanced::cells::ClosedClassCell {
-            case,
-            number,
-            gender: gender_feature,
-            person: person_feature,
-        },
-    )
+        ocs::personal_pronoun("азъ", case, number, person)
+    }
     .expect("template requests an unattested personal-pronoun cell");
     let selected = match style {
         PronounStyle::Clitic => forms.texts().last().unwrap_or(forms.primary_text()),
@@ -414,17 +404,8 @@ pub fn pers(
 pub fn poss(lemma: &str, l: &Lex, case: Case, number: Number) -> String {
     let cell = 40 + case as u8 * 12 + number as u8 * 6 + l.gender as u8 * 2 + l.animacy as u8;
     memo(4, lemma, cell, || {
-        ocs::advanced::raw_features::closed_class(
-            lemma,
-            ocs::PartOfSpeech::Pronoun,
-            ocs::advanced::cells::ClosedClassCell {
-                case,
-                number,
-                gender: Some(l.gender),
-                person: None,
-            },
-        )
-        .map_or_else(|_| lemma.to_string(), |forms| forms.into_primary_text())
+        ocs::gendered_pronoun(lemma, case, number, l.gender)
+            .map_or_else(|_| lemma.to_string(), |forms| forms.into_primary_text())
     })
 }
 
@@ -433,7 +414,7 @@ fn determiner(lemma: &str, l: &Lex, case: Case, number: Number) -> Option<String
         return Some(poss(lemma, l, case, number));
     }
     if lemma == "вьсь" {
-        return ocs::adjective("вьсь", case, number, l.gender, l.animacy)
+        return ocs::long_adjective("вьсь", case, number, l.gender, l.animacy)
             .ok()
             .map(|forms| forms.into_primary_text());
     }
@@ -444,27 +425,9 @@ fn determiner(lemma: &str, l: &Lex, case: Case, number: Number) -> Option<String
         _ => return None,
     };
     let forms = if citation == "кꙑи" {
-        ocs::advanced::raw_features::closed_class(
-            citation,
-            ocs::PartOfSpeech::Determiner,
-            ocs::advanced::cells::ClosedClassCell {
-                case,
-                number,
-                gender: Some(l.gender),
-                person: None,
-            },
-        )
+        ocs::determiner(citation, case, number, l.gender)
     } else {
-        ocs::advanced::raw_features::closed_class(
-            citation,
-            ocs::PartOfSpeech::Pronoun,
-            ocs::advanced::cells::ClosedClassCell {
-                case,
-                number,
-                gender: Some(l.gender),
-                person: None,
-            },
-        )
+        ocs::gendered_pronoun(citation, case, number, l.gender)
     };
     forms.ok().map(|forms| forms.into_primary_text())
 }
@@ -477,17 +440,7 @@ fn interrogative(lemma: &str, case: Case) -> Option<String> {
         "никътоже" => ("къто", true),
         _ => return None,
     };
-    let forms = ocs::advanced::raw_features::closed_class(
-        citation,
-        ocs::PartOfSpeech::Pronoun,
-        ocs::advanced::cells::ClosedClassCell {
-            case,
-            number: Number::Singular,
-            gender: None,
-            person: None,
-        },
-    )
-    .ok()?;
+    let forms = ocs::pronoun(citation, case, Number::Singular).ok()?;
     let form = forms.primary_text();
     Some(if negative {
         format!("ни{form}же")
@@ -1226,7 +1179,7 @@ fn render_marker(body: &str) -> Option<String> {
         // declined comparative agreeing with a registry noun
         "cmp" => {
             let lemma = ocs_adjective_lemma(arg(1)?)?;
-            ocs::comparative(lemma).ok()?.into_primary_text()
+            ocs::comparative_citation(lemma).ok()?.into_primary_text()
         }
         // OCS has no synthetic superlative paradigm in the source data. The
         // game uses a source-backed positive adjective in this ranking label.

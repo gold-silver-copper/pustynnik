@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: gold-silver-copper/church-slavonic
-          ref: 253e66c3849672b16e0a3f202365a9c40be280d8
+          ref: d127d66cd34fb716c151f8ade444d2b0dacd2448
           path: .tools/church-slavonic
       - uses: dtolnay/rust-toolchain@stable
         with:
