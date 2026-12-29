@@ -1,7 +1,7 @@
 # Task: Pointer controls and a full command bar for Поустиньникъ (one build, all platforms)
 
 You are working in `/Users/kisaczka/Desktop/code/rogue-rs/pustynnik`, deployed to
-https://grift.rs/pustynnik/ on every merge to `main`. Today the game is
+https://mogy.la/pustynnik/ on every merge to `main`. Today the game is
 keyboard-only. The goal: the game is fully playable by pointer alone — touch
 on phones, mouse on desktop and native — implemented **entirely inside the
 Bevy app**. One identical build: no DOM overlays, no web-only UI, no
