@@ -57,9 +57,9 @@ artifact. The browser version stores saves and score tables in
 
 ## Deployment
 
-The production game is published at <https://grift.rs/pustynnik/>. Every push
+The production game is published at <https://mogy.la/pustynnik/>. Every push
 to `main` runs the native and WebAssembly checks, builds the browser artifact,
-and deploys `web/` through GitHub Pages. The account-level `grift.rs` custom
+and deploys `web/` through GitHub Pages. The account-level `mogy.la` custom
 domain exposes that project site at the repository-name path.
 
 ## Verification
